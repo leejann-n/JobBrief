@@ -20,6 +20,7 @@ from jobbrief.analysis.company import (
 from jobbrief.db.connection import connect
 from jobbrief.llm.fake import FakeLLMClient
 from jobbrief.schemas.company import FinancialYear
+from jobbrief.schemas.report import RetrievedChunk
 
 CODE = "00000001"
 YEARS = {2023: (100, 10, 8), 2024: (120, 18, 14), 2025: (150, -5, -3)}  # 조 원 기준(매출, 영업, 순)
@@ -133,3 +134,59 @@ def test_snapshot_without_data_makes_no_llm_call(conn: sqlite3.Connection) -> No
     missing = build_company_snapshot("99999999", llm=llm, conn=conn)
     assert missing.available is False and missing.financials == []
     assert llm.calls == []
+
+
+class _OverviewRetriever:
+    def retrieve_overview(self, corp_code: str) -> list[RetrievedChunk]:
+        return [
+            RetrievedChunk(
+                chunk_id="2026:1:0",
+                text="당사는 반도체와 가전을 생산합니다.",
+                corp_code=corp_code,
+                corp_name="가상전자",
+                rcept_no="2026",
+                rcept_dt="20260310",
+                bsns_year=2025,
+                section_path="II. 사업의 내용 > 1. 사업의 개요",
+                score=0.9,
+            )
+        ]
+
+
+def _overview_llm(ids: list[str]) -> FakeLLMClient:
+    return FakeLLMClient(
+        [
+            json.dumps(
+                {
+                    "business_overview": "반도체와 가전을 만드는 회사입니다. 두 부문으로 나뉩니다.",
+                    "overview_chunk_ids": ids,
+                    "summary": "실적이 늘었습니다.",
+                    "talking_points": ["포인트"],
+                }
+            )
+        ]
+    )
+
+
+def test_snapshot_business_overview_with_citation(conn: sqlite3.Connection) -> None:
+    llm = _overview_llm(["2026:1:0", "bogus"])
+    snap = build_company_snapshot(CODE, llm=llm, conn=conn, retriever=_OverviewRetriever())
+    assert snap.business_overview.startswith("반도체와 가전")
+    assert [c.ref for c in snap.overview_citations] == ["2026:1:0"]
+    user = llm.calls[0][1]
+    assert "[2026:1:0]" in user and "업종코드" not in user  # 개황의 업종코드는 프롬프트에 안 보낸다
+    assert snap.profile["업종코드"] == "264"  # 저장된 개황에는 남아 있다
+
+
+def test_snapshot_drops_overview_without_valid_citation(conn: sqlite3.Connection) -> None:
+    snap = build_company_snapshot(
+        CODE, llm=_overview_llm(["bogus"]), conn=conn, retriever=_OverviewRetriever()
+    )
+    assert snap.business_overview == "" and snap.overview_citations == []
+    assert snap.summary == "실적이 늘었습니다."  # 재무 요약은 유지
+
+
+def test_snapshot_without_retriever_has_no_overview(conn: sqlite3.Connection) -> None:
+    llm = _overview_llm([])
+    snap = build_company_snapshot(CODE, llm=llm, conn=conn)
+    assert snap.business_overview == "" and "(없음)" in llm.calls[0][1]

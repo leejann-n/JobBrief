@@ -19,6 +19,7 @@ class RiskItem(BaseModel):
     title: str
     description: str
     relevance_to_job: str | None = None
+    category: Literal["business", "financial"] = "business"  # 사업위험 / 재무위험(환율·유동성 등)
     citations: list[Citation] = Field(min_length=1)
 
 
@@ -48,6 +49,21 @@ class GapAnalysis(BaseModel):
     fit_summary: str
 
 
+class KeyPoint(BaseModel):
+    """핵심 요약 한 항목. `basis`는 브리프 안의 근거 ID(company, news:1, risk:2, gap:Python …)."""
+
+    text: str
+    basis: list[str] = Field(min_length=1)
+
+
+class KeyPoints(BaseModel):
+    """이 지원에서 꼭 기억할 3가지. 근거가 없거나 데이터가 없는 항목은 None."""
+
+    company: KeyPoint | None = None  # 회사 상황
+    fit: KeyPoint | None = None  # 내 강점·약점
+    recent_issue: KeyPoint | None = None  # 면접에서 쓸 최근 이슈
+
+
 class JobBrief(BaseModel):
     """공고 + 경험 DB로 만든 지원 준비 브리프."""
 
@@ -61,6 +77,7 @@ class JobBrief(BaseModel):
     report_year: int | None = None  # 리스크·사업 방향의 근거가 된 사업보고서 연도
     gaps: list[GapItem] = Field(default_factory=list)
     fit_summary: str = ""
+    key_points: KeyPoints | None = None  # 핵심 요약(모든 노드 완료 후 생성)
     data_availability: dict[str, bool] = Field(
         default_factory=dict
     )  # dart, report, news, experiences

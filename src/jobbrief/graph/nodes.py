@@ -20,6 +20,7 @@ from langgraph.types import interrupt
 
 from jobbrief.analysis.company import build_company_snapshot
 from jobbrief.analysis.gap import analyze_gap, build_company_context
+from jobbrief.analysis.key_summary import build_evidence, build_key_points
 from jobbrief.analysis.news import build_news_digest
 from jobbrief.analysis.posting import parse_posting as parse_posting_text
 from jobbrief.analysis.risk import analyze_risks
@@ -170,7 +171,9 @@ def build_nodes(deps: BriefDeps) -> dict[str, NodeFn]:
     def company_snapshot_node(state: BriefState) -> dict[str, Any]:
         conn = deps.conn_factory()
         try:
-            snap = build_company_snapshot(state.get("corp_code"), llm=deps.llm, conn=conn)
+            snap = build_company_snapshot(
+                state.get("corp_code"), llm=deps.llm, conn=conn, retriever=deps.retriever
+            )
         finally:
             conn.close()
         return {"company": snap}
@@ -220,6 +223,19 @@ def build_nodes(deps: BriefDeps) -> dict[str, NodeFn]:
         result = analyze_gap(state["posting"], state.get("experiences", []), context, llm=deps.llm)
         return {"gaps": result.gaps, "fit_summary": result.fit_summary}
 
+    def key_summary_node(state: BriefState) -> dict[str, Any]:
+        news = state.get("news")
+        evidence = build_evidence(
+            state["posting"],
+            state.get("company"),
+            news,
+            state.get("risks", []),
+            state.get("business_direction", []),
+            state.get("gaps", []),
+            state.get("fit_summary", ""),
+        )
+        return {"key_points": build_key_points(state["posting"], evidence, llm=deps.llm)}
+
     def assemble_brief_node(state: BriefState) -> dict[str, Any]:
         posting = state["posting"]
         now = deps.now()
@@ -235,6 +251,7 @@ def build_nodes(deps: BriefDeps) -> dict[str, NodeFn]:
             report_year=state.get("report_year"),
             gaps=state.get("gaps", []),
             fit_summary=state.get("fit_summary", ""),
+            key_points=state.get("key_points"),
             data_availability={
                 "dart": state.get("corp_code") is not None,
                 "report": state.get("risk_available", False),
@@ -278,6 +295,9 @@ def build_nodes(deps: BriefDeps) -> dict[str, NodeFn]:
             "gap_analysis",
             gap_analysis_node,
             fallback=lambda s: {"gaps": [], "fit_summary": ""},
+        ),
+        "key_summary": node(
+            "key_summary", key_summary_node, fallback=lambda s: {"key_points": None}
         ),
         "assemble_brief": node("assemble_brief", assemble_brief_node, critical=True),
     }

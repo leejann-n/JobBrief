@@ -103,3 +103,16 @@ def test_report_year_is_most_common() -> None:
     )
     result = analyze_risks("1", "회사", POSTING, llm=_llm([], []), retriever=retriever)
     assert result.report_year == 2025
+
+
+def test_business_risks_come_before_financial_and_amounts_are_humanized() -> None:
+    retriever = FakeRetriever([_chunk("r:1:0"), _chunk("r:1:1"), _chunk("r:1:2")], [])
+    fx = {**_item("환율 변동", ["r:1:0"]), "category": "financial"}
+    fx["description"] = "환율 5% 변동 시 435,059백만원 영향"
+    price = {**_item("가격 경쟁", ["r:1:1"]), "category": "business"}
+    demand = _item("수요 위축", ["r:1:2"])  # category 누락 → business
+    liquidity = {**_item("유동성", ["r:1:0"]), "category": "financial"}
+    llm = _llm([fx, price, liquidity, demand], [])
+    result = analyze_risks("1", "삼성전자", POSTING, llm=llm, retriever=retriever)
+    assert [r.title for r in result.risks] == ["가격 경쟁", "수요 위축", "환율 변동", "유동성"]
+    assert result.risks[2].description == "환율 5% 변동 시 약 4,351억 원 영향"

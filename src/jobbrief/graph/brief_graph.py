@@ -1,6 +1,6 @@
 """브리프 그래프의 연결.
 
-공고 파싱 → 회사 식별 → 데이터 준비 → [스냅샷·뉴스·리스크] 병렬 → 경험 → 갭 → 조립.
+공고 파싱 → 회사 식별 → 데이터 준비 → [스냅샷·뉴스·리스크] 병렬 → 경험 → 갭 → 핵심 요약 → 조립.
 
 노드 구현은 `nodes.py`, 이 파일은 노드를 잇는 그래프 정의와 실행 헬퍼(`run_brief`)만 둔다.
 """
@@ -62,7 +62,8 @@ def make_brief_graph(deps: BriefDeps, checkpointer: Any | None = None):
         graph.add_edge("prepare_company_data", name)
     graph.add_edge(list(PARALLEL_NODES), "load_experiences")
     graph.add_edge("load_experiences", "gap_analysis")
-    graph.add_edge("gap_analysis", "assemble_brief")
+    graph.add_edge("gap_analysis", "key_summary")
+    graph.add_edge("key_summary", "assemble_brief")
     graph.add_edge("assemble_brief", END)
     return graph.compile(checkpointer=checkpointer or default_checkpointer())
 

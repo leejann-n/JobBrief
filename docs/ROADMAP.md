@@ -53,7 +53,8 @@
 ## 3주차: 서류·면접·UI
 
 ### Phase 6. 서류 준비 (2일) — `claude-code/phase-06_documents.md`
-- [ ] 문항 해석, 소재 추천, 구조 설계, 첨삭
+- [x] 문항 해석, 소재 추천, 구조 설계, 첨삭 (`documents/`, `graph/documents_graph.py`, `scripts/documents.py`)
+- [x] 가짜 공고(posting_a)·가짜 이력서·가짜 초안(`tests/fixtures/essays/draft_samsung_q2.txt`)으로 실제 LLM 검증
 
 ### Phase 7. 면접 준비 (1.5일) — `claude-code/phase-07_interview.md`
 - [ ] 예상 질문, 답변 피드백, (P2) 모의 면접

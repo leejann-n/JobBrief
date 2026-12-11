@@ -7,7 +7,7 @@ from typing import Annotated, Any, Literal, TypedDict
 
 from pydantic import BaseModel, Field
 
-from jobbrief.schemas.brief import GapItem, JobBrief, RiskItem
+from jobbrief.schemas.brief import GapItem, JobBrief, KeyPoints, RiskItem
 from jobbrief.schemas.company import CompanyCandidate, CompanySnapshot
 from jobbrief.schemas.experience import Experience
 from jobbrief.schemas.news import NewsDigest
@@ -41,6 +41,7 @@ class BriefState(TypedDict, total=False):
     experiences: list[Experience]
     gaps: list[GapItem]
     fit_summary: str
+    key_points: KeyPoints | None
     brief: JobBrief
     # 메타
     data_availability: dict[str, bool]
@@ -74,5 +75,9 @@ NODE_LABELS = {
     "risk_analysis": "리스크와 사업 방향",
     "load_experiences": "경험 DB 불러오기",
     "gap_analysis": "갭 분석",
+    "key_summary": "핵심 요약",
     "assemble_brief": "브리프 조립",
+    "interpret_questions": "문항 해석",
+    "match_materials": "소재 추천",
+    "design_outline": "문단 개요",
 }

@@ -2,14 +2,21 @@
 
 from __future__ import annotations
 
+import logging
+
+from jobbrief.analysis.amounts import find_raw_amounts
 from jobbrief.analysis.company import format_financials_table
-from jobbrief.schemas.brief import JobBrief, RiskItem
+from jobbrief.analysis.risk import order_risks
+from jobbrief.schemas.brief import JobBrief, KeyPoint, RiskItem
 from jobbrief.schemas.citation import Citation
 from jobbrief.schemas.news import DART_VIEWER_URL
 
 STRENGTH_LABEL = {"strong": "강함", "partial": "부분", "none": "없음"}
 NO_DATA = "데이터 없음"
 MAX_MARKS = 3  # 항목당 보여줄 각주 수. 나머지는 "외 N건"으로 줄인다
+NEWS_EXCERPT_CHARS = 80  # 뉴스 각주에 붙이는 description 길이
+
+logger = logging.getLogger(__name__)
 
 
 def citation_url(c: Citation) -> str | None:
@@ -18,6 +25,15 @@ def citation_url(c: Citation) -> str | None:
         return c.ref if c.ref.startswith("http") else None
     rcept_no = c.ref.split(":", 1)[0]
     return DART_VIEWER_URL.format(rcept_no=rcept_no) if rcept_no.isdigit() else None
+
+
+def _excerpt(c: Citation) -> str:
+    """뉴스 각주에 붙일 API description 앞부분(원문 저장 금지 원칙상 description만 사용)."""
+    if c.source_type != "news" or not c.snippet:
+        return ""
+    text = " ".join(c.snippet.split())
+    cut = text[:NEWS_EXCERPT_CHARS]
+    return f' · 요약: "{cut}{"…" if len(text) > len(cut) else ""}"'
 
 
 class _Footnotes:
@@ -46,7 +62,7 @@ class _Footnotes:
             url = citation_url(c)
             date = f" ({c.date})" if c.date else ""
             link = f" — {url}" if url else ""
-            out.append(f"[^{i}]: [{source[c.source_type]}] {c.title}{date}{link}")
+            out.append(f"[^{i}]: [{source[c.source_type]}] {c.title}{date}{link}{_excerpt(c)}")
         return out
 
 
@@ -64,7 +80,57 @@ def _risk_lines(items: list[RiskItem], notes: _Footnotes) -> list[str]:
     return lines
 
 
-def _section_company(brief: JobBrief) -> list[str]:
+def _basis_label(brief: JobBrief, basis: str, notes: _Footnotes) -> str | None:
+    """근거 ID를 '2장 「주제명」' 표기로. 뉴스는 그 주제의 각주를 붙인다. 못 찾으면 None."""
+    kind, _, key = basis.partition(":")
+    try:
+        if basis == "company":
+            return "1장 회사 한눈에 보기"
+        if kind == "news":
+            topic = brief.news.topics[int(key) - 1]
+            return f"2장 「{topic.headline}」{notes.mark(topic.citations)}"
+        if kind == "risk":
+            return f"3장 「{order_risks(brief.risks)[int(key) - 1].title}」"
+        if kind == "dir":
+            return f"3장 「{brief.business_direction[int(key) - 1].title}」"
+        if kind == "gap" and any(g.requirement == key for g in brief.gaps):
+            return f"4장 「{key}」"
+    except (ValueError, IndexError):
+        pass
+    return None
+
+
+def _key_point_lines(
+    brief: JobBrief, title: str, point: KeyPoint | None, why_empty: str, notes: _Footnotes
+) -> list[str]:
+    if point is None:
+        return [f"- **{title}**: {NO_DATA}: {why_empty}"]
+    labels = [lab for b in point.basis if (lab := _basis_label(brief, b, notes))]
+    out = [f"- **{title}**: {point.text}"]
+    if labels:
+        out.append(f"  - 근거: {', '.join(labels)}")
+    return out
+
+
+def _section_key_points(brief: JobBrief, notes: _Footnotes) -> list[str]:
+    out = ["## 핵심 요약 — 이 지원에서 꼭 기억할 3가지", ""]
+    kp = brief.key_points
+    if kp is None:
+        reason = brief.errors.get("key_summary") or "요약할 브리프 내용이 부족합니다."
+        return out + [f"{NO_DATA}: {reason}", ""]
+    out += _key_point_lines(brief, "회사 상황", kp.company, "회사 정보가 없습니다.", notes)
+    out += _key_point_lines(brief, "내 강점·약점", kp.fit, "갭 분석 결과가 없습니다.", notes)
+    out += _key_point_lines(
+        brief,
+        "면접에서 쓸 최근 이슈",
+        kp.recent_issue,
+        "근거가 되는 뉴스·리스크가 없습니다.",
+        notes,
+    )
+    return out + [""]
+
+
+def _section_company(brief: JobBrief, notes: _Footnotes) -> list[str]:
     out = ["## 1. 회사 한눈에 보기", ""]
     c = brief.company
     if not brief.data_availability.get("dart", False):
@@ -75,6 +141,8 @@ def _section_company(brief: JobBrief) -> list[str]:
         reason = brief.errors.get("company_snapshot") or "재무 데이터가 적재되어 있지 않습니다."
         out.append(f"{NO_DATA}: {reason}")
     else:
+        if c.business_overview:
+            out += [f"{c.business_overview} {notes.mark(c.overview_citations)}", ""]
         out.append(c.summary)
         out += ["", format_financials_table(c.financials)]
         basis = {"CFS": "연결", "OFS": "별도"}.get(c.fs_basis or "", "")
@@ -114,7 +182,7 @@ def _section_risks(brief: JobBrief, notes: _Footnotes) -> list[str]:
         return out + [f"{NO_DATA}: {why}", ""]
     year = f"{brief.report_year} 사업보고서 기준" if brief.report_year else "사업보고서 기준"
     out += [f"*{year}*", "", "### 리스크", ""]
-    out += _risk_lines(brief.risks, notes) or [NO_DATA]
+    out += _risk_lines(order_risks(brief.risks), notes) or [NO_DATA]
     out += ["", "### 사업 방향", ""]
     out += _risk_lines(brief.business_direction, notes) or [NO_DATA]
     return out + [""]
@@ -166,11 +234,14 @@ def render_markdown(brief: JobBrief) -> str:
         "",
     ]
     body = [
-        *_section_company(brief),
+        *_section_key_points(brief, notes),
+        *_section_company(brief, notes),
         *_section_news(brief, notes),
         *_section_risks(brief, notes),
         *_section_gap(brief),
     ]
+    for raw in find_raw_amounts("\n".join(body)):
+        logger.warning("읽기 어려운 금액 표기가 남아 있습니다: %s", raw)
     footer: list[str] = []
     if brief.errors:
         footer += ["## 생성 중 문제", ""]

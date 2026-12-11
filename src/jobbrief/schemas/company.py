@@ -4,7 +4,9 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
+
+from jobbrief.schemas.citation import Citation
 
 
 class CompanyCandidate(BaseModel):
@@ -48,6 +50,8 @@ class CompanySnapshot(BaseModel):
     profile: dict[str, str | None] = {}
     financials: list[FinancialYear] = []  # 최신 먼저
     fs_basis: Literal["CFS", "OFS"] | None = None
-    summary: str = ""
+    business_overview: str = ""  # 무슨 사업을 하는 회사인지(사업보고서 II.1 근거, 2문장)
+    overview_citations: list[Citation] = Field(default_factory=list)
+    summary: str = ""  # 실적 흐름 해석
     talking_points: list[str] = []
     available: bool = False  # 재무 데이터가 있어 요약했는지

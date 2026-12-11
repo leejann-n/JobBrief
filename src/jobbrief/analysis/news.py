@@ -13,6 +13,7 @@ from typing import Any
 
 from pydantic import BaseModel, Field, field_validator
 
+from jobbrief.analysis.amounts import humanize_amounts
 from jobbrief.analysis.disclosures import fetch_recent_disclosures
 from jobbrief.data.dart.client import DartClient
 from jobbrief.data.news.cleaner import (
@@ -180,8 +181,8 @@ def topics_from_response(
         topics.append(
             NewsTopic(
                 category=raw.category,  # type: ignore[arg-type]
-                headline=raw.headline.strip(),
-                summary=raw.summary.strip(),
+                headline=humanize_amounts(raw.headline.strip()),
+                summary=humanize_amounts(raw.summary.strip()),
                 citations=citations,
             )
         )

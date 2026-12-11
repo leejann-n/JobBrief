@@ -5,10 +5,11 @@ from __future__ import annotations
 import logging
 from collections import Counter
 from collections.abc import Sequence
-from typing import Protocol
+from typing import Literal, Protocol
 
 from pydantic import BaseModel
 
+from jobbrief.analysis.amounts import humanize_amounts
 from jobbrief.llm.client import LLMClient
 from jobbrief.llm.prompt_loader import load_prompt
 from jobbrief.schemas.brief import RiskAnalysis, RiskItem
@@ -36,6 +37,7 @@ class _RawItem(BaseModel):
     title: str
     description: str
     relevance_to_job: str | None = None
+    category: Literal["business", "financial"] = "business"
     chunk_ids: list[str]
 
 
@@ -77,13 +79,23 @@ def _items(
             continue
         out.append(
             RiskItem(
-                title=raw.title.strip(),
-                description=raw.description.strip(),
-                relevance_to_job=(raw.relevance_to_job or None) if with_relevance else None,
+                title=humanize_amounts(raw.title.strip()),
+                description=humanize_amounts(raw.description.strip()),
+                relevance_to_job=(
+                    humanize_amounts(raw.relevance_to_job) if raw.relevance_to_job else None
+                )
+                if with_relevance
+                else None,
+                category=raw.category,
                 citations=citations,
             )
         )
     return out
+
+
+def order_risks(items: list[RiskItem]) -> list[RiskItem]:
+    """사업위험(시장·가격·경쟁·수요·규제)을 앞에, 재무위험(환율·유동성)을 뒤에 둔다. 안정 정렬."""
+    return sorted(items, key=lambda item: item.category == "financial")
 
 
 def analyze_risks(
@@ -129,7 +141,7 @@ def analyze_risks(
     pool = {c.chunk_id: c for c in all_chunks}
     with_relevance = posting is not None
     return RiskAnalysis(
-        risks=_items(response.risks, pool, with_relevance=with_relevance),
+        risks=order_risks(_items(response.risks, pool, with_relevance=with_relevance)),
         business_direction=_items(response.business_direction, pool, with_relevance=with_relevance),
         available=True,
         report_year=report_year,
