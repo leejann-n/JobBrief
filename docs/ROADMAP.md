@@ -12,11 +12,12 @@
 - [x] 스모크 테스트
 
 ### Phase 1. DART 수집과 재무 DB (2일) — `claude-code/phase-01_dart_financials.md`
-- [ ] DART 클라이언트 (캐시, 재시도, 오류코드 처리)
-- [ ] 고유번호 적재 + 회사명 검색(정확 일치 → 유사도 후보)
-- [ ] 기업개황, 재무제표 3개년 적재
-- [ ] key_metrics 계산 (계정 매칭 규칙, 금융업 처리)
-- [ ] `scripts/ingest_dart.py`
+- [x] DART 클라이언트 (캐시, 재시도, 오류코드 처리)
+- [x] 고유번호 적재 + 회사명 검색(정확 일치 → 유사도 후보)
+- [x] 기업개황, 재무제표 3개년 적재
+- [x] key_metrics 계산 (계정 매칭 규칙, 금융업 처리)
+- [x] `scripts/ingest_dart.py`
+- [x] 출력 숫자를 DART 원문과 사람이 대조 (삼성전자 2025 연결 일치, `data/eval/financial_golden.csv`에 첫 골든셋 행)
 
 ### Phase 2. 사업보고서 RAG (2일) — `claude-code/phase-02_report_rag.md`
 - [ ] 사업보고서 접수번호 조회 + 원본 다운로드

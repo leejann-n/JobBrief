@@ -112,6 +112,11 @@ class FinancialYear(BaseModel):
     total_assets: int | None
     total_liabilities: int | None
     total_equity: int | None
+    net_income_owners: int | None    # 지배기업 소유주 귀속 당기순이익
+    net_interest_income: int | None  # 순이자이익(금융업일 때만)
+    fs_div: Literal["CFS", "OFS"]    # 연결/별도
+    revenue_is_proxy: bool           # 매출 대신 대체 계정(영업수익 등)을 썼는지
+    revenue_label: str | None        # 매출로 쓴 계정명 / "금융업: 매출 계정 없음"
     operating_margin: float | None   # 코드에서 계산 (LLM 계산 금지)
     debt_ratio: float | None
 
@@ -179,7 +184,8 @@ CREATE TABLE disclosures (
   rcept_dt TEXT, flr_nm TEXT, fetched_at TEXT
 );
 
-CREATE VIEW key_metrics AS ...  -- 연도별 매출/영업이익/순이익/자산/부채/자본 피벗
+-- key_metrics는 SQL 뷰가 아니라 db/metrics.py의 get_key_metrics()로 구현한다(계정 매칭 규칙이
+-- 코드 상수라서). SQL 도구(Phase 4)에 뷰가 필요해지면 그때 추가한다.
 ```
 
 ### 재무 조회 도구 (안전한 SQL)

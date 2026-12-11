@@ -16,10 +16,22 @@
 | 단일회사 전체 재무제표 | `fnlttSinglAcntAll.json` | `bsns_year`, `reprt_code`(11011=사업보고서), `fs_div`(CFS=연결, OFS=별도) |
 | 공시서류 원본 | `document.xml` | `rcept_no`로 조회. ZIP 안의 DART 전용 XML. 사업보고서 본문 RAG에 사용 |
 
+### 응답 상태코드 (`status`, 공식 개발가이드 확인)
+000 정상 · 010 미등록 키 · 011 사용 불가 키 · 012 허용되지 않은 IP · **013 조회 데이터 없음** · 014 파일 없음 · 020 요청 제한 초과(일반적으로 일 20,000건) · 021 조회 회사 수 초과(최대 100) · 100 부적절한 필드 값 · 101 부적절한 접근 · 800 시스템 점검 · 900 정의되지 않은 오류 · 901 계정 개인정보 보유기간 만료.
+- 013은 오류가 아니라 빈 결과로 처리하고 **캐시 유효기간 1일**을 둔다. 정상 응답은 영구 캐시, 오류 응답은 캐시하지 않는다.
+- `document.xml`/`corpCode.xml`은 오류도 JSON이 아니라 XML(`<result><status>`)로 온다.
+- opendart 서버는 중간 인증서를 보내지 않아 certifi 번들만으로는 TLS 검증이 실패한다 → OS 인증서 저장소를 쓰는 `ssl.create_default_context()`를 httpx에 넘긴다(검증은 끄지 않는다).
+- httpx INFO 로그는 URL(쿼리스트링의 `crtfc_key`)을 출력하므로 `setup_logging()`이 httpx 로거를 WARNING으로 올린다.
+
 ### 구현 팁
 - **연결 vs 별도**: 기본은 연결(CFS), 연결이 없으면 별도(OFS)로 대체하고 어느 쪽인지 기록한다.
 - **계정과목 매칭**: `account_nm`은 회사마다 표기가 다르다("매출액", "수익(매출액)", "영업수익"). `account_id`(예: `ifrs-full_Revenue`, `dart_OperatingIncomeLoss`, `ifrs-full_ProfitLoss`)를 우선 쓰고, 없으면 이름 후보 목록으로 대체한다. 매칭 규칙은 `db/metrics.py` 한 곳에 모은다.
-- **금융업**: 은행·보험·증권은 손익 구조가 달라 "매출액"이 없을 수 있다. 이 경우 영업수익 등 대체 계정을 쓰고 화면에 표시한다.
+- **금융업**: `induty_code`(KSIC)가 64·65·66으로 시작하면 금융업. 은행·보험·증권은 손익 구조가 달라 "매출액"이 없다. 합계형 계정(`영업수익`, `순영업수익`)이 있으면 그것을 매출로 쓰고 `revenue_is_proxy=True`로 표시, 없으면 `revenue=None`·`operating_margin=None`·`revenue_label="금융업: 매출 계정 없음"`. 이자수익·보험수익 같은 개별 항목은 회사마다 달라 매출로 쓰지 않는다. 대신 `net_interest_income`(순이자이익)을 채운다(`ifrs-full_InterestRevenueExpense`/`순이자손익`).
+  - KB금융지주 실응답(2025): 영업수익·순영업수익 없음, `보험수익`이 id가 다른 계정 2개(`dart_OperatingIncomeInsurance`, `ifrs-full_InsuranceRevenue`), 영업이익은 `ifrs-full_ProfitLossFromOperatingActivities`, "신용손실충당금 반영전 영업이익"(비표준 id)이 따로 있다 → 계정명은 정규화 후 **완전 일치**로만 매칭한다.
+  - 삼성생명(2025): 순이자손익 계정 없음(이자수익·이자비용만) → `net_interest_income=None`. 직접 계산하지 않는다.
+- **비금융 지주사**: 일반 매출 후보가 없고 `영업수익`만 있으면 그것으로 대체하고 플래그·라벨을 남긴다.
+- **순이익**: `net_income`은 총 당기순이익(`ProfitLoss`), `net_income_owners`는 지배기업 소유주 귀속분.
+- **비표준 account_id**(`-표준계정코드 미사용-` 등)는 id 매칭에서 제외하고 계정명 매칭으로 넘긴다.
 - **사업보고서 본문**: "II. 사업의 내용"이 핵심이다. 리스크는 표준 섹션이 따로 있지 않으므로 사업의 내용, 위험관리 및 파생거래, 우발부채, 경영진단 및 분석의견(MD&A) 등 여러 섹션에 흩어져 있다. 섹션 경로를 메타데이터로 남긴다.
 - **비상장사**: 외부감사 대상이면 감사보고서만 있을 수 있다. 사업보고서가 없으면 `data_availability.report = False`.
 

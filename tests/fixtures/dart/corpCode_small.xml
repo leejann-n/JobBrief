@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<result>
+  <list><corp_code>00126380</corp_code><corp_name>삼성전자</corp_name><corp_eng_name>SAMSUNG ELECTRONICS CO,.LTD</corp_eng_name><stock_code>005930</stock_code><modify_date>20240101</modify_date></list>
+  <list><corp_code>00999901</corp_code><corp_name>삼성전자</corp_name><corp_eng_name></corp_eng_name><stock_code> </stock_code><modify_date>20240101</modify_date></list>
+  <list><corp_code>00688996</corp_code><corp_name>(주)KB금융지주</corp_name><corp_eng_name>KB Financial Group Inc.</corp_eng_name><stock_code>105560</stock_code><modify_date>20240101</modify_date></list>
+  <list><corp_code>00555501</corp_code><corp_name>주식회사 한빛소프트</corp_name><corp_eng_name></corp_eng_name><stock_code>047080</stock_code><modify_date>20240101</modify_date></list>
+  <list><corp_code>00777701</corp_code><corp_name>대한물산</corp_name><corp_eng_name></corp_eng_name><stock_code>111111</stock_code><modify_date>20240101</modify_date></list>
+  <list><corp_code>00777702</corp_code><corp_name>대한물류</corp_name><corp_eng_name></corp_eng_name><stock_code>222222</stock_code><modify_date>20240101</modify_date></list>
+  <list><corp_code>00777703</corp_code><corp_name>융</corp_name><corp_eng_name></corp_eng_name><stock_code> </stock_code><modify_date>20240101</modify_date></list>
+  <list><corp_code>00555502</corp_code><corp_name>한빛소프트웨어</corp_name><corp_eng_name></corp_eng_name><stock_code> </stock_code><modify_date>20240101</modify_date></list>
+</result>

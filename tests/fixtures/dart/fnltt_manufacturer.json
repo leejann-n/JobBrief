@@ -1,0 +1,16 @@
+{
+  "status": "000",
+  "message": "정상",
+  "list": [
+    {"corp_code": "00000001", "bsns_year": "2025", "sj_div": "BS", "account_id": "ifrs-full_Assets", "account_nm": "자산총계", "thstrm_amount": "1,000,000", "currency": "KRW", "ord": "1"},
+    {"corp_code": "00000001", "bsns_year": "2025", "sj_div": "BS", "account_id": "ifrs-full_Liabilities", "account_nm": "부채총계", "thstrm_amount": "400,000", "currency": "KRW", "ord": "2"},
+    {"corp_code": "00000001", "bsns_year": "2025", "sj_div": "BS", "account_id": "ifrs-full_Equity", "account_nm": "자본총계", "thstrm_amount": "600,000", "currency": "KRW", "ord": "3"},
+    {"corp_code": "00000001", "bsns_year": "2025", "sj_div": "IS", "account_id": "ifrs-full_Revenue", "account_nm": "수익(매출액)", "thstrm_amount": "2,000,000", "currency": "KRW", "ord": "1"},
+    {"corp_code": "00000001", "bsns_year": "2025", "sj_div": "IS", "account_id": "-표준계정코드 미사용-", "account_nm": "신용손실충당금 반영전 영업이익", "thstrm_amount": "999", "currency": "KRW", "ord": "2"},
+    {"corp_code": "00000001", "bsns_year": "2025", "sj_div": "IS", "account_id": "dart_OperatingIncomeLoss", "account_nm": "영업이익", "thstrm_amount": "200,000", "currency": "KRW", "ord": "3"},
+    {"corp_code": "00000001", "bsns_year": "2025", "sj_div": "IS", "account_id": "ifrs-full_ProfitLoss", "account_nm": "당기순이익", "thstrm_amount": "150,000", "currency": "KRW", "ord": "4"},
+    {"corp_code": "00000001", "bsns_year": "2025", "sj_div": "IS", "account_id": "ifrs-full_ProfitLossAttributableToOwnersOfParent", "account_nm": "지배기업 소유주지분", "thstrm_amount": "140,000", "currency": "KRW", "ord": "5"},
+    {"corp_code": "00000001", "bsns_year": "2025", "sj_div": "IS", "account_id": "ifrs-full_BasicEarningsLossPerShare", "account_nm": "기본주당이익", "thstrm_amount": "1,234.5", "currency": "KRW", "ord": "6"},
+    {"corp_code": "00000001", "bsns_year": "2025", "sj_div": "CF", "account_id": "-표준계정코드 미사용-", "account_nm": "기타", "thstrm_amount": "-", "currency": "KRW", "ord": "7"}
+  ]
+}

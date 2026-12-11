@@ -38,3 +38,6 @@ def setup_logging(level: str | None = None, stream: TextIO | None = None) -> Non
     setattr(handler, _HANDLER_MARK, True)
     root.addHandler(handler)
     root.setLevel(level.upper())
+    # httpx는 INFO에서 요청 URL을 찍는데 쿼리스트링에 API 키(crtfc_key 등)가 들어 있다.
+    for noisy in ("httpx", "httpcore"):
+        logging.getLogger(noisy).setLevel(logging.WARNING)
