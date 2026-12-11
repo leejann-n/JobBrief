@@ -6,10 +6,10 @@
 ## 1주차: 데이터 기반
 
 ### Phase 0. 프로젝트 셋업 (0.5일) — `claude-code/phase-00_setup.md`
-- [ ] pyproject.toml, 패키지 구조, ruff/pytest 설정
-- [ ] config.py (pydantic-settings)
-- [ ] LLM 클라이언트 래퍼 + 프롬프트 로더 + JSON 출력 검증 + FakeLLM
-- [ ] 스모크 테스트
+- [x] pyproject.toml, 패키지 구조, ruff/pytest 설정
+- [x] config.py (pydantic-settings)
+- [x] LLM 클라이언트 래퍼 + 프롬프트 로더 + JSON 출력 검증 + FakeLLM
+- [x] 스모크 테스트
 
 ### Phase 1. DART 수집과 재무 DB (2일) — `claude-code/phase-01_dart_financials.md`
 - [ ] DART 클라이언트 (캐시, 재시도, 오류코드 처리)

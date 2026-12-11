@@ -205,7 +205,8 @@ CREATE VIEW key_metrics AS ...  -- 연도별 매출/영업이익/순이익/자�
 ```
 src/jobbrief/
 ├── config.py
-├── llm/        client.py, prompt_loader.py, json_output.py, fake.py(테스트용)
+├── logging_setup.py
+├── llm/        client.py(JSON 추출·검증·재시도 포함), prompt_loader.py, fake.py(테스트용)
 ├── schemas/    posting.py, experience.py, company.py, news.py, brief.py, documents.py, interview.py
 ├── data/dart/  client.py, corp_codes.py, ingest.py, report_fetcher.py
 ├── data/news/  client.py, cleaner.py

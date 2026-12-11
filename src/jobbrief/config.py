@@ -1,0 +1,77 @@
+"""애플리케이션 설정. `.env`(UTF-8)에서 값을 읽는다."""
+
+from __future__ import annotations
+
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic import SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    """`.env.example`의 모든 키를 담는 설정."""
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    anthropic_api_key: SecretStr | None = None
+    llm_model: str = "claude-sonnet-5-5"
+    llm_max_tokens: int = 4096
+
+    embedding_provider: str = "local"
+    embedding_model: str = "BAAI/bge-m3"
+    openai_api_key: SecretStr | None = None
+
+    dart_api_key: SecretStr | None = None
+    naver_client_id: str | None = None
+    naver_client_secret: SecretStr | None = None
+
+    data_dir: Path = Path("./data")
+    db_path: Path = Path("./data/processed/jobbrief.db")
+    chroma_dir: Path = Path("./data/processed/chroma")
+
+    log_level: str = "INFO"
+    news_lookback_days: int = 90
+
+    @property
+    def raw_dir(self) -> Path:
+        """API 원본 응답 캐시 디렉터리."""
+        return self.data_dir / "raw"
+
+    @property
+    def processed_dir(self) -> Path:
+        """가공 데이터(DB, 벡터DB) 디렉터리."""
+        return self.data_dir / "processed"
+
+    @property
+    def user_dir(self) -> Path:
+        """사용자 이력서·경험 디렉터리 (개인정보)."""
+        return self.data_dir / "user"
+
+    @property
+    def eval_dir(self) -> Path:
+        """평가 데이터셋 디렉터리."""
+        return self.data_dir / "eval"
+
+
+@lru_cache
+def get_settings() -> Settings:
+    """캐시된 Settings 인스턴스를 반환한다."""
+    return Settings()
+
+
+def ensure_dirs(settings: Settings) -> None:
+    """필요한 데이터 디렉터리가 없으면 생성한다."""
+    for path in (
+        settings.raw_dir,
+        settings.processed_dir,
+        settings.user_dir,
+        settings.eval_dir,
+        settings.db_path.parent,
+        settings.chroma_dir,
+    ):
+        path.mkdir(parents=True, exist_ok=True)

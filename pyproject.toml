@@ -1,0 +1,56 @@
+[project]
+name = "jobbrief"
+version = "0.1.0"
+description = "채용 공고와 이력서로 지원 준비 패키지(브리프)를 만드는 취업 준비 AI 에이전트"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.40",
+    "langgraph>=0.2",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "httpx>=0.27",
+    "tenacity>=8.3",
+    "chromadb>=0.5",
+    "sentence-transformers>=3.0",
+    "streamlit>=1.35",
+    "pypdf>=4.2",
+    "rapidfuzz>=3.9",
+    "sqlglot>=25.0",
+    "python-dotenv>=1.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.2",
+    "pytest-mock>=3.14",
+    "ruff>=0.5",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/jobbrief"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.format]
+exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["jobbrief"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not integration'"
+markers = [
+    "integration: 실제 외부 API/LLM을 호출하는 테스트 (기본 실행에서 제외)",
+]

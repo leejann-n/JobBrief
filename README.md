@@ -31,6 +31,14 @@ uv run python scripts/build_index.py --corp "삼성전자"
 uv run streamlit run src/jobbrief/ui/app.py
 ```
 
+## 문제 해결
+
+**`uv sync`가 `invalid peer certificate: UnknownIssuer`로 실패할 때** (회사망·보안 프로그램이 TLS 인증서를 바꾸는 환경): OS 인증서 저장소를 사용하도록 실행한다. 인증서 검증을 끄는 옵션이 아니다.
+
+```bash
+uv sync --system-certs
+```
+
 ## 문서
 
 - [PRD](docs/PRD.md): 무엇을, 왜 만드는가
