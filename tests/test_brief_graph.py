@@ -37,6 +37,7 @@ SNAP_KEY = "취업 준비생에게 회사를 설명하는 기업 분석가"
 NEWS_KEY = "기업 동향 브리퍼"
 RISK_KEY = "사업보고서를 읽고 지원자에게"
 GAP_KEY = "채용 담당자의 눈으로"
+KEY_KEY = "면접 직전의 지원자에게"
 
 
 def _posting_json(company: str = "가상전자") -> str:
@@ -95,6 +96,13 @@ RESPONSES = {
                 }
             ],
             "fit_summary": "적합합니다.",
+        }
+    ),
+    KEY_KEY: json.dumps(
+        {
+            "company": {"text": "투자를 늘리는 회사입니다.", "basis": ["company", "bogus"]},
+            "fit": {"text": "Python 경험이 강점입니다.", "basis": ["gap:Python"]},
+            "recent_issue": {"text": "투자 이슈를 꺼내 보세요.", "basis": ["news:1"]},
         }
     ),
 }
@@ -251,8 +259,12 @@ def test_full_flow_success(
         "news_digest",
         "risk_analysis",
         "gap_analysis",
+        "key_summary",
     }
-    assert len(llm.calls) == 5  # 공고, 스냅샷, 뉴스, 리스크, 갭
+    assert len(llm.calls) == 6  # 공고, 스냅샷, 뉴스, 리스크, 갭, 핵심 요약
+    assert brief.key_points is not None
+    assert brief.key_points.company.basis == ["company"]  # 없는 근거 ID는 제거
+    assert brief.key_points.recent_issue.basis == ["news:1"]
     assert (deps.briefs_dir / f"{brief.id}.json").exists()
     assert not [r for r in caplog.records if "unregistered type" in r.message]
 
@@ -264,9 +276,12 @@ def test_full_flow_success(
 
     md = render_markdown(brief)
     sections = [
-        md.index(h) for h in ("## 1. 회사 한눈에", "## 2. 요즘", "## 3. 리스크", "## 4. 공고")
+        md.index(h)
+        for h in ("## 핵심 요약", "## 1. 회사 한눈에", "## 2. 요즘", "## 3. 리스크", "## 4. 공고")
     ]
-    assert sections == sorted(sections)
+    assert sections == sorted(sections)  # 핵심 요약이 맨 위
+    assert "근거: 2장 「투자」" in md and "근거: 4장 「Python」" in md
+    assert '요약: "가상전자가 투자를 늘린다"' in md  # 뉴스 각주에 description 앞부분
     assert "[^1]" in md and "https://media.test/a" in md
     assert "dart.fss.or.kr/dsaf001/main.do?rcpNo=2026" in md  # 사업보고서 청크 → 접수번호 링크
 
@@ -279,7 +294,8 @@ def test_unlisted_company_skips_financials_and_risks(tmp_path: Path, listed_db: 
     assert brief.data_availability["report"] is False
     assert brief.company.available is False and brief.risks == []
     assert brief.gaps and brief.errors == {}  # 나머지는 정상
-    assert len(llm.calls) == 2  # 공고, 갭(뉴스는 기사가 없어 호출 없음)
+    assert len(llm.calls) == 3  # 공고, 갭, 핵심 요약(뉴스는 기사가 없어 호출 없음)
+    assert brief.key_points.company is None  # 회사 근거가 없으면 항목을 비움
     md = render_markdown(brief)
     assert md.count("데이터 없음") >= 3  # 회사·뉴스·리스크 섹션이 이유를 표시
 
@@ -322,7 +338,7 @@ def test_posting_override_skips_parsing(tmp_path: Path, listed_db: Path) -> None
     posting = parse_posting(POSTING_TEXT, llm=_llm())
     llm = _llm()
     brief = run_brief(make_brief_graph(_deps(tmp_path, llm)), posting=posting)
-    assert len(llm.calls) == 4 and brief.posting == posting
+    assert len(llm.calls) == 5 and brief.posting == posting  # 스냅샷, 뉴스, 리스크, 갭, 핵심 요약
 
 
 # ── 회사 후보 interrupt ──

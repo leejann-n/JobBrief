@@ -46,10 +46,13 @@ load_experiences
      │
 gap_analysis
      │
+key_summary   (브리프 전체 → "꼭 기억할 3가지", 근거 ID 검증)
+     │
 assemble_brief  → JobBrief (JSON) → 저장
 ```
 
-- 실제 노드 순서는 `parse_posting → resolve_company → prepare_company_data → [snapshot·news·risk 병렬] → load_experiences → gap_analysis → assemble_brief`이다. on-demand 적재·색인은 `resolve_company`가 아니라 별도 노드 `prepare_company_data`에 둔다(interrupt 재개 시 interrupt가 있던 노드가 처음부터 다시 실행되므로, 느린 작업을 그 안에 두면 반복된다).
+- 실제 노드 순서는 `parse_posting → resolve_company → prepare_company_data → [snapshot·news·risk 병렬] → load_experiences → gap_analysis → key_summary → assemble_brief`이다. `key_summary`는 비핵심 노드라 실패하면 핵심 요약만 비운다.
+- 금액 표기는 코드가 정리한다(`analysis/amounts.py`: 백만원 → 억/조 환산). 리스크는 `category`(business/financial)로 사업위험을 앞에 정렬하고, 회사 요약의 "무슨 회사인가"는 사업보고서 II.1 사업의 개요 청크(인용 포함)로 쓴다. on-demand 적재·색인은 `resolve_company`가 아니라 별도 노드 `prepare_company_data`에 둔다(interrupt 재개 시 interrupt가 있던 노드가 처음부터 다시 실행되므로, 느린 작업을 그 안에 두면 반복된다).
 - 공고 파싱·브리프 조립만 핵심 노드(실패 시 중단). 나머지는 실패해도 해당 섹션만 비우고 `errors`에 기록한다.
 - 노드는 시작/완료/오류 때 `BriefEvent`(`deps.on_event` 콜백)를 낸다. 완료 이벤트의 `update`에 그 섹션의 결과가 실려 UI가 섹션이 끝나는 대로 순차 표시할 수 있다(병렬 노드는 서로 다른 스레드에서 호출하므로 콜백은 스레드 안전해야 함).
 - 체크포인터는 개발 중 메모리(`InMemorySaver`)이고 `schemas`의 Pydantic 모델을 msgpack 허용 목록에 등록한다. interrupt 재개는 `thread_id`로 한다.

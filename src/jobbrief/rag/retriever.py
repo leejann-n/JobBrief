@@ -100,6 +100,18 @@ class ReportRetriever:
         """사업 방향(신규 사업·투자·연구개발·성장 전략) 질의를 모두 돌려 합친다."""
         return self._retrieve_many(DIRECTION_QUERIES, corp_code, k_per_query, rcept_no)
 
+    def retrieve_overview(
+        self, corp_code: str, k: int = 3, *, rcept_no: str | None = None
+    ) -> list[RetrievedChunk]:
+        """'II. 사업의 내용 > 1. 사업의 개요' 섹션에서 회사 소개 청크를 가져온다."""
+        return self.retrieve(
+            corp_code,
+            "회사의 사업 개요와 주요 제품 및 서비스",
+            k,
+            section_filter="II. 사업의 내용 > 1. 사업의 개요",
+            rcept_no=rcept_no,
+        )
+
     def _retrieve_many(
         self, queries: list[str], corp_code: str, k_per_query: int, rcept_no: str | None
     ) -> list[RetrievedChunk]:

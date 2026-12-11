@@ -6,14 +6,18 @@ import json
 import logging
 import re
 import sqlite3
+from typing import Any
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
+from jobbrief.analysis.amounts import humanize_amounts
 from jobbrief.data.dart.corp_codes import pick_unique_candidate, search_company
 from jobbrief.db.metrics import get_key_metrics
 from jobbrief.llm.client import LLMClient
 from jobbrief.llm.prompt_loader import load_prompt
+from jobbrief.schemas.citation import Citation
 from jobbrief.schemas.company import CompanySnapshot, FinancialYear
+from jobbrief.schemas.report import RetrievedChunk
 
 logger = logging.getLogger(__name__)
 
@@ -28,6 +32,8 @@ _TOLERANCE = 0.02  # 요약의 반올림 표기를 허용하는 상대 오차
 class _SnapshotResponse(BaseModel):
     summary: str
     talking_points: list[str]
+    business_overview: str = ""
+    overview_chunk_ids: list[str] = Field(default_factory=list)
 
 
 # ── 표 만들기(숫자는 모두 코드가 계산) ──────────────────────────────
@@ -194,15 +200,45 @@ def find_corp_code(name: str, conn: sqlite3.Connection | None = None) -> str | N
     return chosen.corp_code if chosen else None
 
 
+PROMPT_HIDDEN_PROFILE_KEYS = ("업종코드",)  # 의미 없는 코드가 요약에 새어 나오는 것을 막는다
+NO_CHUNKS = "(없음)"
+
+
+def _fetch_overview_chunks(retriever: Any | None, corp_code: str) -> list[RetrievedChunk]:
+    """사업의 개요 청크. 검색기가 없거나 `retrieve_overview`가 없거나 실패하면 빈 목록."""
+    fetch = getattr(retriever, "retrieve_overview", None)
+    if fetch is None:
+        return []
+    try:
+        return list(fetch(corp_code))
+    except Exception:  # 개요가 없어도 재무 요약은 만들어야 한다
+        logger.exception("사업의 개요 검색 실패(무시): %s", corp_code)
+        return []
+
+
+def _overview_citations(ids: list[str], chunks: list[RetrievedChunk]) -> list[Citation]:
+    """입력 청크에 있는 ID만 인용으로 바꾼다(중복 제거)."""
+    pool = {c.chunk_id: c for c in chunks}
+    out: list[Citation] = []
+    for chunk_id in dict.fromkeys(ids):
+        if chunk_id in pool:
+            out.append(pool[chunk_id].to_citation())
+        else:
+            logger.warning("LLM이 입력에 없는 chunk_id를 냈습니다: %r", chunk_id)
+    return out
+
+
 def build_company_snapshot(
     corp_code: str | None,
     *,
     llm: LLMClient,
     conn: sqlite3.Connection | None = None,
+    retriever: Any | None = None,
 ) -> CompanySnapshot:
     """기업 스냅샷을 만든다(LLM 1회).
 
     corp_code가 없거나 재무 데이터가 없으면 LLM 호출 없이 `available=False`.
+    `retriever`에 사업보고서가 색인되어 있으면 '사업의 개요'로 사업 설명(2문장, 인용 포함)을 쓴다.
     """
     if not corp_code:
         return CompanySnapshot(corp_code=None, available=False)
@@ -213,23 +249,40 @@ def build_company_snapshot(
 
     table = format_financials_table(financials)
     latest = max(financials, key=lambda f: f.year)
+    overview_chunks = _fetch_overview_chunks(retriever, corp_code)
+    prompt_profile = {k: v for k, v in profile.items() if k not in PROMPT_HIDDEN_PROFILE_KEYS}
     prompt = load_prompt(
         "analysis/company_snapshot.md",
-        profile_json=json.dumps(profile, ensure_ascii=False),
+        profile_json=json.dumps(prompt_profile, ensure_ascii=False),
+        overview_chunks="\n\n".join(
+            f"[{c.chunk_id}] ({c.location}) {c.text.strip()}" for c in overview_chunks
+        )
+        or NO_CHUNKS,
         financials_table=table,
         fs_basis=FS_LABEL[latest.fs_div],
         substitutions=describe_substitutions(financials),
     )
     response = llm.complete_json(prompt.system, prompt.user, _SnapshotResponse)
     # 개황(설립일·업종코드 등)의 숫자도 입력 근거이므로 함께 대조한다.
-    for token in find_untraceable_numbers(response.summary, f"{table}\n{json.dumps(profile)}"):
+    summary = humanize_amounts(response.summary.strip())
+    for token in find_untraceable_numbers(summary, f"{table}\n{json.dumps(profile)}"):
         logger.warning("요약의 숫자가 표에서 확인되지 않습니다: %s", token)
+    overview = humanize_amounts(response.business_overview.strip())
+    overview_cites = _overview_citations(response.overview_chunk_ids, overview_chunks)
+    if overview and not overview_cites:  # 근거 없는 주장 금지: 인용이 없으면 사업 설명을 버린다
+        logger.warning("사업 설명에 유효한 인용이 없어 제거합니다")
+        overview = ""
+    chunk_text = "\n".join(c.text for c in overview_chunks)
+    for token in find_untraceable_numbers(overview, chunk_text):
+        logger.warning("사업 설명의 숫자가 발췌에서 확인되지 않습니다: %s", token)
     return CompanySnapshot(
         corp_code=corp_code,
         profile=profile,
         financials=financials,
         fs_basis=latest.fs_div,
-        summary=response.summary.strip(),
-        talking_points=[p.strip() for p in response.talking_points if p.strip()],
+        business_overview=overview,
+        overview_citations=overview_cites if overview else [],
+        summary=summary,
+        talking_points=[humanize_amounts(p.strip()) for p in response.talking_points if p.strip()],
         available=True,
     )
