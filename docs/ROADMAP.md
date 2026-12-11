@@ -1,0 +1,71 @@
+# 로드맵 — JobBrief
+
+각 Phase에 대응하는 Claude Code 지시 프롬프트는 `claude-code/` 폴더에 있다.
+완료하면 체크하고, 실제로 걸린 기간과 메모를 남긴다.
+
+## 1주차: 데이터 기반
+
+### Phase 0. 프로젝트 셋업 (0.5일) — `claude-code/phase-00_setup.md`
+- [ ] pyproject.toml, 패키지 구조, ruff/pytest 설정
+- [ ] config.py (pydantic-settings)
+- [ ] LLM 클라이언트 래퍼 + 프롬프트 로더 + JSON 출력 검증 + FakeLLM
+- [ ] 스모크 테스트
+
+### Phase 1. DART 수집과 재무 DB (2일) — `claude-code/phase-01_dart_financials.md`
+- [ ] DART 클라이언트 (캐시, 재시도, 오류코드 처리)
+- [ ] 고유번호 적재 + 회사명 검색(정확 일치 → 유사도 후보)
+- [ ] 기업개황, 재무제표 3개년 적재
+- [ ] key_metrics 계산 (계정 매칭 규칙, 금융업 처리)
+- [ ] `scripts/ingest_dart.py`
+
+### Phase 2. 사업보고서 RAG (2일) — `claude-code/phase-02_report_rag.md`
+- [ ] 사업보고서 접수번호 조회 + 원본 다운로드
+- [ ] XML 파싱 → 섹션 트리
+- [ ] 청킹, 임베딩, Chroma 적재
+- [ ] 검색 + 인용 객체 반환
+- [ ] `scripts/build_index.py`
+
+## 2주차: 분석 에이전트
+
+### Phase 3. 최근 공시·뉴스 (1일) — `claude-code/phase-03_news_disclosures.md`
+- [ ] 네이버 뉴스 클라이언트 + 정제 + 중복·노이즈 제거
+- [ ] 최근 공시 목록
+- [ ] 주제별 요약 (news_digest)
+
+### Phase 4. 공고·경험·갭 분석 (2일) — `claude-code/phase-04_posting_experience_gap.md`
+- [ ] 공고 파싱
+- [ ] 이력서 → 경험 DB
+- [ ] 리스크 분석 모듈 (RAG + LLM)
+- [ ] 갭 분석
+
+### Phase 5. 브리프 그래프 (1.5일) — `claude-code/phase-05_brief_graph.md`
+- [ ] LangGraph brief_graph (병렬 분석, 데이터 없음 처리, 회사 후보 선택)
+- [ ] 브리프 저장/불러오기, 마크다운 렌더
+- [ ] `scripts/make_brief.py` CLI로 끝까지 동작
+
+## 3주차: 서류·면접·UI
+
+### Phase 6. 서류 준비 (2일) — `claude-code/phase-06_documents.md`
+- [ ] 문항 해석, 소재 추천, 구조 설계, 첨삭
+
+### Phase 7. 면접 준비 (1.5일) — `claude-code/phase-07_interview.md`
+- [ ] 예상 질문, 답변 피드백, (P2) 모의 면접
+
+### Phase 8. Streamlit UI (2일) — `claude-code/phase-08_ui.md`
+- [ ] 분석/서류/면접 탭, 진행 상태 표시, 출처 링크, 경험 DB 편집
+
+## 4주차: 평가와 마무리
+
+### Phase 9. 평가와 포트폴리오 정리 (3~4일) — `claude-code/phase-09_eval_polish.md`
+- [ ] 골든셋·질문셋·공고 라벨 구축 (사람 작업 포함)
+- [ ] `scripts/run_eval.py`
+- [ ] 실패 사례 개선 + EVAL_LOG
+- [ ] README 수치, 아키텍처 그림, 데모 GIF/영상
+
+## 이후 (P1/P2)
+- [ ] 재무 자연어 질의 (Text-to-SQL, 안전장치)
+- [ ] 브리프 PDF 내보내기
+- [ ] 모의 면접 꼬리 질문 루프
+- [ ] 고용24 직무 트렌드
+- [ ] 지원 현황 트래커
+- [ ] 배포 (Streamlit Community Cloud 또는 Docker)

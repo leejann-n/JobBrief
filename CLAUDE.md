@@ -1,0 +1,116 @@
+# CLAUDE.md — JobBrief 프로젝트 규칙
+
+이 파일은 Claude Code가 이 저장소에서 작업할 때 항상 따르는 규칙이다.
+
+## 1. 프로젝트 한 줄 요약
+
+**JobBrief**: 채용 공고 하나와 내 이력서를 넣으면 "지원 준비 패키지(브리프)"가 나오는 취업 준비 AI 에이전트.
+
+- 분석: 기업 개요·최근 3년 실적(DART), 최근 공시·뉴스, 사업보고서 기반 리스크(RAG), 공고 요구 역량, 내 경험과의 갭
+- 서류 준비: 자소서 문항 해석, 경험 소재 추천, 문단 구조 설계, 첨삭
+- 면접 준비: 예상 질문 생성, 답변 피드백, (2차) 모의 면접
+
+자세한 요구사항은 `docs/PRD.md`, 구조는 `docs/ARCHITECTURE.md`를 먼저 읽을 것.
+
+## 2. 기술 스택 (임의로 바꾸지 말 것)
+
+| 영역 | 선택 |
+|---|---|
+| 언어 | Python 3.11+ |
+| 패키지 관리 | uv (`pyproject.toml`) |
+| LLM | Anthropic Claude API (`anthropic` SDK). 모델명은 `.env`의 `LLM_MODEL`로만 지정 |
+| 오케스트레이션 | LangGraph |
+| 스키마/검증 | Pydantic v2 |
+| 정형 데이터 (재무) | SQLite (`data/processed/jobbrief.db`), 접근은 SQLAlchemy Core 또는 sqlite3 |
+| 벡터DB | ChromaDB (로컬 영속, `data/processed/chroma/`) |
+| 임베딩 | 기본 `BAAI/bge-m3` (sentence-transformers). `EMBEDDING_PROVIDER`로 교체 가능하게 추상화 |
+| HTTP | httpx + tenacity(재시도) |
+| UI | Streamlit |
+| 테스트/린트 | pytest, ruff |
+
+스택 변경이 필요하다고 판단되면 코드를 바꾸기 전에 이유를 설명하고 확인받을 것.
+
+## 3. 디렉터리 구조
+
+```
+jobbrief/
+├── CLAUDE.md                # 이 파일
+├── README.md
+├── .env.example
+├── docs/                    # 설계 문서 (PRD, 아키텍처, 데이터, 평가, 로드맵)
+├── claude-code/             # 단계별 작업 지시 프롬프트 (사람이 Claude Code에 붙여넣는 용도)
+├── prompts/                 # 런타임 LLM 프롬프트 (.md). 코드에 프롬프트 하드코딩 금지
+│   ├── shared/              # 공통 가드레일
+│   ├── analysis/            # 공고 파싱, 경험 추출, 기업 요약, 뉴스 요약, 리스크, 갭 분석
+│   ├── documents/           # 문항 해석, 소재 추천, 구조 설계, 첨삭
+│   └── interview/           # 예상 질문, 모의 면접, 답변 피드백
+├── src/jobbrief/
+│   ├── config.py            # 설정 (pydantic-settings, .env 로드)
+│   ├── llm/                 # LLM 클라이언트 래퍼, 프롬프트 로더, JSON 출력 파싱
+│   ├── schemas/             # Pydantic 모델 (Posting, Experience, Brief 등)
+│   ├── data/
+│   │   ├── dart/            # OpenDART 클라이언트, 수집, 적재
+│   │   └── news/            # 네이버 뉴스 클라이언트, 정제
+│   ├── db/                  # SQLite 스키마, 재무 조회 도구(안전한 SQL)
+│   ├── rag/                 # 사업보고서 파싱, 청킹, 임베딩, 검색
+│   ├── analysis/            # 분석 모듈 (공고, 경험, 기업, 뉴스, 리스크, 갭)
+│   ├── documents/           # 서류 준비 모듈
+│   ├── interview/           # 면접 준비 모듈
+│   ├── graph/               # LangGraph 그래프 정의 (brief, documents, interview)
+│   └── ui/                  # Streamlit 앱
+├── scripts/                 # 수집/색인/평가 실행 스크립트 (CLI)
+├── data/
+│   ├── raw/                 # API 원본 응답 캐시 (git 제외)
+│   ├── processed/           # DB, 벡터DB (git 제외)
+│   ├── user/                # 사용자 이력서·경험 DB (git 제외, 개인정보)
+│   └── eval/                # 평가 데이터셋 (git 포함)
+└── tests/
+```
+
+## 4. 자주 쓰는 명령어
+
+```bash
+uv sync                                   # 의존성 설치
+uv run pytest -q                          # 테스트
+uv run ruff check . && uv run ruff format .
+uv run python scripts/ingest_dart.py --corp "삼성전자" --years 3
+uv run python scripts/build_index.py --corp "삼성전자"
+uv run streamlit run src/jobbrief/ui/app.py
+uv run python scripts/run_eval.py
+```
+
+(스크립트는 해당 단계에서 만든다. 아직 없으면 만들고 이 목록을 최신으로 유지할 것.)
+
+## 5. 코딩 규칙
+
+- 모든 공개 함수에 타입 힌트와 짧은 docstring(한국어 가능)을 단다.
+- 모듈 간 데이터는 dict가 아니라 `src/jobbrief/schemas/`의 Pydantic 모델로 주고받는다.
+- LLM 출력은 반드시 JSON으로 받고 Pydantic으로 검증한다. 검증 실패 시 1회 재시도(오류 메시지를 프롬프트에 포함), 그래도 실패하면 명확한 예외를 낸다.
+- 프롬프트는 `prompts/` 폴더의 .md 파일에서 로드한다. `{{변수}}` 자리표시자를 쓰며, 로더는 누락된 변수가 있으면 예외를 낸다.
+- 외부 API 호출은 클라이언트 클래스 하나로 감싸고, 타임아웃·재시도·원본 캐시(`data/raw/`)를 처리한다.
+- 비밀키는 `.env`에서만 읽는다. 코드·로그·테스트 픽스처에 키를 남기지 않는다.
+- 로그는 `logging` 사용, `print` 금지(스크립트 최종 출력 제외).
+- 함수는 작게, 한 파일은 대략 300줄 이하를 목표로 한다.
+
+## 6. 데이터·윤리 규칙 (반드시 지킬 것)
+
+1. **뉴스 원문 저장 금지.** 네이버 뉴스 API가 주는 제목, 요약(description), 링크, 날짜만 사용·저장한다. 기사 본문 크롤링 금지.
+2. **민간 채용 사이트 크롤링 금지.** 공고는 사용자가 텍스트로 붙여넣는 방식을 기본으로 한다.
+3. **자소서 대필 금지.** 문항 해석, 소재 추천, 구조(개요) 설계, 첨삭 피드백까지만 한다. 완성된 자소서 본문을 생성하는 기능은 만들지 않는다. 첨삭은 문장 단위 수정 예시를 최대 몇 개 제시하는 수준으로 제한한다.
+4. **근거 없는 주장 금지.** 기업 리스크·뉴스 요약의 모든 항목은 출처(사업보고서 섹션/청크 ID, 공시 접수번호, 기사 링크)를 가져야 한다. 출처 없는 항목은 출력에서 제거한다.
+5. **데이터가 없으면 없다고 말한다.** DART에 없는 회사(비상장 등)는 재무·리스크 섹션을 "데이터 없음"으로 표시하고 나머지 분석은 계속한다. 숫자를 추정하거나 만들어내지 않는다.
+6. **개인정보.** `data/user/`는 git에 올리지 않는다. 테스트에는 가짜 이력서만 쓴다.
+
+## 7. 테스트 규칙
+
+- 단위 테스트는 외부 API·LLM을 실제로 호출하지 않는다. `data/raw/` 캐시 또는 `tests/fixtures/`의 샘플 응답과 가짜 LLM 클라이언트를 쓴다.
+- 실제 API를 부르는 테스트는 `@pytest.mark.integration`으로 표시하고 기본 실행에서 제외한다.
+- 새 모듈을 만들면 최소 1개의 테스트를 함께 만든다.
+
+## 8. 작업 방식
+
+- 작업은 `docs/ROADMAP.md`의 단계(Phase) 단위로 진행한다. 지시받은 단계 범위를 벗어난 기능을 미리 만들지 않는다.
+- 코드를 쓰기 전에 짧은 계획(만들/수정할 파일, 접근 방법)을 먼저 제시한다.
+- 단계를 마치면: 테스트 통과 확인 → `docs/ROADMAP.md` 체크박스 갱신 → 변경 요약과 다음 단계 제안.
+- 설계 문서와 실제 구현이 달라지면 해당 문서도 함께 수정한다.
+- 모호한 결정은 임의로 정하지 말고 선택지를 제시해 묻는다.
