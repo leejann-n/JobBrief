@@ -27,6 +27,13 @@
 {"id": "r01", "corp_name": "삼성전자", "question": "메모리 사업의 주요 위험 요인은?", "relevant_sections": ["II. 사업의 내용 > ..."], "key_facts": ["..."]}
 ```
 
+#### E3 추가 항목: 임베딩 모델 비교 (bge-m3 vs multilingual-e5-small)
+- 같은 질문셋·같은 청크로 `BAAI/bge-m3`(기본)와 `intfloat/multilingual-e5-small`을 비교한다. 모델마다 **`CHROMA_DIR`을 분리**해서 색인한다(저장소가 임베딩 모델 불일치를 거부한다).
+- 비교 지표: Recall@5, MRR(검색 품질) + 색인 시간(청크/초), 질의 지연, 로드 시간, 최대 메모리(속도·자원).
+- 사전 측정(Phase 2, CPU 전용 torch, i5-14450HX / RAM 15.6GB, 900자 청크 32개 배치 16): bge-m3 2.2청크/초·로드 후 0.8GB·인코딩 중 최대 2.3GB, e5-small 21청크/초·약 1.4GB. **검색 품질은 아직 비교 전**이다.
+- 결과는 `data/eval/results/{date}_rag_embedding.json`에 저장하고, e5-small 품질이 충분하면(Recall@5 차이 ≤ 0.03) 속도 이점을 근거로 기본 모델 재검토 여부를 `docs/EVAL_LOG.md`에 남긴다.
+- e5 계열은 질의 `query: `·문서 `passage: ` 접두어가 필요하며 `LocalEmbedder`가 모델명으로 자동 적용한다.
+
 ### E5 공고 라벨 (`data/eval/postings/*.json`)
 - 공고 원문 텍스트 + 정답 `requirements` 목록. 역량 이름은 정규화 사전(`data/eval/skill_aliases.json`)으로 매칭한다("파이썬" = "Python").
 
@@ -44,6 +51,14 @@ uv run python scripts/run_eval.py --all
 ```
 
 출력: 콘솔 요약 표 + `data/eval/results/{date}_{suite}.json` + 실패 사례 목록.
+
+## 향후 개선: GPU 임베딩
+
+- 현재 설치된 torch는 CPU 전용 빌드(`2.15.0+cpu`)라 RTX 5060(Blackwell, compute 12.0)이 있어도 임베딩이 CPU로 돈다. 사업보고서 1건 색인에 약 3~10분(삼성전자 374청크 639초, 이마트 457청크 약 5분대).
+- 후보안: CUDA 빌드 torch를 선택 설치(extra/dependency group)로 추가하고, GPU가 있으면 쓰고 없으면 CPU로 동작하게 한다.
+- 확인된 제약(2026-12-11 조사): PyTorch 공식 인덱스의 Windows cp311 CUDA 빌드는 cu130 기준 `torch 2.14.1`까지이고 PyPI의 `2.15.0`용은 없었다. 즉 버전 고정 변경이 필요하다. `uv`는 이 PC에서 `--system-certs` 없이는 TLS 검증에 실패한다.
+- 이번 Phase에서는 의존성을 바꾸지 않기로 했다. 색인 범위를 줄여(II·IV·XI 기본) 소요 시간을 낮추는 쪽을 택했다.
+- GPU 속도는 실측하지 않았다.
 
 ## 4. 개선 기록
 

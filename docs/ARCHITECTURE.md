@@ -196,8 +196,18 @@ CREATE TABLE disclosures (
 ### ChromaDB
 
 - 컬렉션: `business_reports`
-- 메타데이터: `corp_code, rcept_no, bsns_year, section_path, chunk_id`
-- 청킹: 섹션 경계 우선, 약 800~1,000자, 겹침 100~150자, 표는 텍스트로 평탄화
+- 메타데이터: `corp_code, corp_name, rcept_no, rcept_dt, bsns_year, section_path, subheading, chunk_id, embedding_model`
+  (`subheading`은 가장 가까운 굵은 소제목, 없으면 빈 문자열)
+- 파싱(`rag/report_parser.py`): DART XML은 이스케이프 안 된 `&`·`<제 목>` 때문에 `xml.etree`로 파싱되지 않아 `html.parser` 기반 트리를 쓴다. `SECTION-1/2/3` 계층, `LIBRARY`는 투명 래퍼, 굵은 `P`(`USERMARK`에 `B`)는 소제목.
+- 색인 범위: 기본 II(사업의 내용)·IV(경영진단)·XI(투자자 보호 사항). `INDEX_CHAPTERS` 또는 `--chapters II,IV,XI,III`/`all`로 변경하며 II는 항상 포함(보고서 검증용). 삼성전자 374→122, 이마트 457→226, 신한지주 889→527청크, 재색인 소요 639→169초, 452→206초, 1,160→470초
+- 항상 제외: `【…】` 확인서, 목차·첨부서류 목록. 기본 제외(`--include-financial-detail`로 포함): 재무제표 본문·주석, `XII. 상세표`
+- 소제목 계층: 굵은 `P`를 번호 체계 순위(`1.` > `가.` > `1)` > `가)` > `(1)` > `(가)` > `①` > 번호 없는 이름)로 쌓아 `나. 주요 재무위험관리 > (3) 유동성위험` 형태로 저장한다. 같거나 상위 단계가 나오면 하위를 걷어내며 섹션이 바뀌면 초기화한다
+- 표: `열1 | 열2` 텍스트로 평탄화, 50행 초과는 앞 50행만 남기고 생략 표시, 셀 3개·120자 이하의 레이아웃 표는 본문으로 합침
+- 청킹: 섹션 경계 우선, 목표 900자, 겹침 120자(`CHUNK_SIZE`, `CHUNK_OVERLAP`), 굵은 소제목 변경은 청크가 40% 이상 찼을 때 경계로 사용. 임베딩 입력은 `[회사 | 연도 | 섹션 경로 > 소제목]` 헤더 + 본문
+- 정정본: `[기재정정]`이 있으면 최신 정정본을 쓰되 핵심 섹션(II. 사업의 내용)이 없으면 원본으로 폴백. `[첨부정정]`·`[첨부추가]`는 무시
+- 검색: 색인된 보고서 중 최신 보고서만 대상(`rcept_no`로 지정 가능). 저장소는 하나의 임베딩 모델만 허용(불일치 시 예외)
+- 중복 제거(`rag/dedup.py`): 본문 단어 3-gram 겹침 계수 ≥ 0.8이면 점수 높은 청크만 남기고, 제거된 만큼 다음 후보로 k를 채운다
+- 리스크 검색(`retrieve_risks`): 사업위험(수요·가격·경쟁·고객·원재료) 5 + 규제·법적 3 + 재무위험 2 = 10개 쿼리. 문장형 질문에 "위험"이 들어가면 재무위험 청크로 쏠려 명사형 표현을 쓴다. 삼성전자 결과 25건: 사업 11 / 규제·법적 8 / 재무 6
 
 ## 5. LLM 호출 원칙
 
@@ -213,11 +223,11 @@ src/jobbrief/
 ├── config.py
 ├── logging_setup.py
 ├── llm/        client.py(JSON 추출·검증·재시도 포함), prompt_loader.py, fake.py(테스트용)
-├── schemas/    posting.py, experience.py, company.py, news.py, brief.py, documents.py, interview.py
+├── schemas/    citation.py, report.py, posting.py, experience.py, company.py, news.py, brief.py, documents.py, interview.py
 ├── data/dart/  client.py, corp_codes.py, ingest.py, report_fetcher.py
 ├── data/news/  client.py, cleaner.py
 ├── db/         schema.sql, connection.py, metrics.py, safe_sql.py
-├── rag/        report_parser.py, chunker.py, embedder.py, store.py, retriever.py
+├── rag/        report_parser.py, chunker.py, embedder.py, store.py, retriever.py, dedup.py, indexer.py
 ├── analysis/   posting.py, experience.py, company.py, news.py, risk.py, gap.py
 ├── documents/  interpret.py, materials.py, outline.py, review.py
 ├── interview/  questions.py, review.py, mock.py

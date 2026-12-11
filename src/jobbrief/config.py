@@ -25,6 +25,12 @@ class Settings(BaseSettings):
     embedding_provider: str = "local"
     embedding_model: str = "BAAI/bge-m3"
     openai_api_key: SecretStr | None = None
+    embedding_batch_size: int = 16
+    embedding_max_seq_length: int = 768  # 이보다 긴 입력은 잘린다(900자 ≈ 320토큰)
+
+    index_chapters: str = "II,IV,XI"  # 색인할 장(로마숫자, 쉼표 구분) 또는 all. II는 항상 포함
+    chunk_size: int = 900  # 청크 목표 글자 수
+    chunk_overlap: int = 120  # 같은 섹션 안 연속 청크의 겹침 글자 수
 
     dart_api_key: SecretStr | None = None
     naver_client_id: str | None = None
