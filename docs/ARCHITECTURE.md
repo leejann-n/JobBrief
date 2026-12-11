@@ -49,6 +49,10 @@ gap_analysis
 assemble_brief  → JobBrief (JSON) → 저장
 ```
 
+- 실제 노드 순서는 `parse_posting → resolve_company → prepare_company_data → [snapshot·news·risk 병렬] → load_experiences → gap_analysis → assemble_brief`이다. on-demand 적재·색인은 `resolve_company`가 아니라 별도 노드 `prepare_company_data`에 둔다(interrupt 재개 시 interrupt가 있던 노드가 처음부터 다시 실행되므로, 느린 작업을 그 안에 두면 반복된다).
+- 공고 파싱·브리프 조립만 핵심 노드(실패 시 중단). 나머지는 실패해도 해당 섹션만 비우고 `errors`에 기록한다.
+- 노드는 시작/완료/오류 때 `BriefEvent`(`deps.on_event` 콜백)를 낸다. 완료 이벤트의 `update`에 그 섹션의 결과가 실려 UI가 섹션이 끝나는 대로 순차 표시할 수 있다(병렬 노드는 서로 다른 스레드에서 호출하므로 콜백은 스레드 안전해야 함).
+- 체크포인터는 개발 중 메모리(`InMemorySaver`)이고 `schemas`의 Pydantic 모델을 msgpack 허용 목록에 등록한다. interrupt 재개는 `thread_id`로 한다.
 - `resolve_company`에서 DART 매칭 실패 시 `data_availability.dart = False`로 두고 재무·리스크 노드는 "데이터 없음"을 반환한다.
 - 회사가 DART에 있지만 아직 적재되지 않았으면 그 자리에서 적재(on-demand ingest)한다. 시간이 걸리므로 UI에 진행 상태를 보여준다.
 
@@ -164,12 +168,15 @@ class JobBrief(BaseModel):
     created_at: datetime
     posting: PostingAnalysis
     company: CompanySnapshot
-    news: list[NewsTopic]
+    news: NewsDigest                     # 주제(NewsTopic) + 실제 커버 기간(news_from~news_to)
     risks: list[RiskItem]
     business_direction: list[RiskItem]   # 같은 구조 재사용 (title, description, citations)
+    report_year: int | None              # 리스크·사업 방향 근거 사업보고서 연도
     gaps: list[GapItem]
     fit_summary: str
-    data_availability: dict[str, bool]   # dart, report, news
+    data_availability: dict[str, bool]   # dart, report, news, experiences
+    errors: dict[str, str]               # 실패한 노드 → 메시지 (부분 실패 허용)
+    timings: dict[str, float]            # 노드별 소요 시간(초)
 ```
 
 ## 4. 저장소 설계
@@ -243,6 +250,6 @@ src/jobbrief/
 ├── analysis/   posting.py, experience.py, company.py, news.py, disclosures.py, risk.py, gap.py
 ├── documents/  interpret.py, materials.py, outline.py, review.py
 ├── interview/  questions.py, review.py, mock.py
-├── graph/      brief_graph.py, documents_graph.py, interview_graph.py, state.py
+├── graph/      brief_graph.py, deps.py, render.py, state.py, documents_graph.py, interview_graph.py
 └── ui/         app.py, pages/ (분석, 서류, 면접), components.py
 ```

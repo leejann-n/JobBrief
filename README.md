@@ -15,6 +15,8 @@
 
 JobBrief는 자소서를 대신 써주지 않습니다. 더 잘 쓰도록 돕는 도구입니다.
 
+> 결과물 예시: [샘플 브리프(삼성전자, 가상 공고·가상 이력서 기반)](docs/samples/sample_brief_samsung.md)
+
 ## 기술적 특징
 
 - **SQL + RAG 하이브리드**: 재무제표는 SQLite에서 안전한 SQL로 조회하고, 사업보고서는 벡터 검색(RAG)으로 근거를 찾습니다.
@@ -33,6 +35,7 @@ uv run python scripts/news_digest.py --corp "삼성전자" --days 60
 uv run python scripts/parse_posting.py --file data/user/postings/공고.txt
 uv run python scripts/extract_experiences.py --resume data/user/resume.pdf
 uv run python scripts/analyze_gap.py --posting-json data/user/postings/공고.posting.json
+uv run python scripts/make_brief.py --posting-json data/user/postings/공고.posting.json
 uv run streamlit run src/jobbrief/ui/app.py
 ```
 

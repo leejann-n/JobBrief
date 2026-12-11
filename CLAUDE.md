@@ -79,6 +79,7 @@ uv run python scripts/news_digest.py --corp "삼성전자" --days 60
 uv run python scripts/parse_posting.py --file data/user/postings/공고.txt
 uv run python scripts/extract_experiences.py --resume data/user/resume.pdf
 uv run python scripts/analyze_gap.py --posting-json data/user/postings/공고.posting.json  # parse_posting.py가 저장한 JSON 재사용(--posting 공고.txt도 가능)
+uv run python scripts/make_brief.py --posting-json data/user/postings/공고.posting.json  # 브리프 전체(--posting 공고.txt, --corp-code, --no-ingest)
 uv run streamlit run src/jobbrief/ui/app.py
 uv run python scripts/run_eval.py
 ```

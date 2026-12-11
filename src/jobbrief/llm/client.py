@@ -5,8 +5,9 @@ from __future__ import annotations
 import json
 import logging
 import re
+import threading
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any, Protocol, TypeVar
 
 from pydantic import BaseModel, ValidationError
@@ -33,12 +34,15 @@ class UsageCounter:
     calls: int = 0
     input_tokens: int = 0
     output_tokens: int = 0
+    # 병렬 노드(LangGraph)에서 동시에 더해도 값이 어긋나지 않도록 한다.
+    _lock: threading.Lock = field(default_factory=threading.Lock, repr=False, compare=False)
 
     def add(self, input_tokens: int, output_tokens: int) -> None:
         """호출 1건의 사용량을 더한다."""
-        self.calls += 1
-        self.input_tokens += input_tokens
-        self.output_tokens += output_tokens
+        with self._lock:
+            self.calls += 1
+            self.input_tokens += input_tokens
+            self.output_tokens += output_tokens
 
     def reset(self) -> None:
         """카운터를 0으로 되돌린다."""

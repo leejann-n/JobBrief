@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import logging
 import math
+import threading
 import time
 from collections.abc import Callable, Sequence
 from typing import TYPE_CHECKING, Any, Protocol
@@ -64,12 +65,17 @@ class LocalEmbedder:
         self.max_seq_length = max_seq_length
         self.device = device
         self._model: Any = None
+        self._load_lock = threading.Lock()
         # e5 계열은 질의/문서 접두어("query: ", "passage: ")가 필요하다.
         is_e5 = "e5" in model_name.lower()
         self._query_prefix = "query: " if is_e5 else ""
         self._doc_prefix = "passage: " if is_e5 else ""
 
     def _load(self) -> Any:
+        with self._load_lock:  # 사전 로드 스레드와 검색 노드가 겹쳐도 한 번만 로드한다
+            return self._load_locked()
+
+    def _load_locked(self) -> Any:
         if self._model is None:
             started = time.perf_counter()
             logger.info(

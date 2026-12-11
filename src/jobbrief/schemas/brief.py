@@ -2,11 +2,15 @@
 
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Literal
 
 from pydantic import BaseModel, Field
 
 from jobbrief.schemas.citation import Citation
+from jobbrief.schemas.company import CompanySnapshot
+from jobbrief.schemas.news import NewsDigest
+from jobbrief.schemas.posting import PostingAnalysis
 
 
 class RiskItem(BaseModel):
@@ -42,3 +46,23 @@ class GapAnalysis(BaseModel):
 
     gaps: list[GapItem]
     fit_summary: str
+
+
+class JobBrief(BaseModel):
+    """공고 + 경험 DB로 만든 지원 준비 브리프."""
+
+    id: str
+    created_at: datetime
+    posting: PostingAnalysis
+    company: CompanySnapshot
+    news: NewsDigest  # 주제 + 실제 커버 기간("최근 N일 뉴스 기준" 표시용)
+    risks: list[RiskItem] = Field(default_factory=list)
+    business_direction: list[RiskItem] = Field(default_factory=list)
+    report_year: int | None = None  # 리스크·사업 방향의 근거가 된 사업보고서 연도
+    gaps: list[GapItem] = Field(default_factory=list)
+    fit_summary: str = ""
+    data_availability: dict[str, bool] = Field(
+        default_factory=dict
+    )  # dart, report, news, experiences
+    errors: dict[str, str] = Field(default_factory=dict)  # 실패한 노드 → 오류 메시지
+    timings: dict[str, float] = Field(default_factory=dict)  # 노드별 소요 시간(초)
