@@ -99,10 +99,60 @@ def test_prefix_multiple_listed_is_not_auto_picked(conn: sqlite3.Connection) -> 
 
 
 def test_pick_unique_candidate_rules(conn: sqlite3.Connection) -> None:
-    exact_multi = search_company(conn, "삼성전자")
-    assert pick_unique_candidate(exact_multi) is None  # 정확 일치가 2곳
+    exact_multi = search_company(conn, "삼성전자")  # 정확 일치 2곳 중 상장사 1곳
+    assert pick_unique_candidate(exact_multi).corp_code == "00126380"  # type: ignore[union-attr]
     assert pick_unique_candidate(search_company(conn, "한빛소프트")) is not None
     assert pick_unique_candidate([]) is None
+
+
+def test_exact_multiple_without_single_listed_is_not_auto_picked(
+    conn: sqlite3.Connection,
+) -> None:
+    conn.executemany(
+        "INSERT INTO companies (corp_code, corp_name, stock_code) VALUES (?, ?, ?)",
+        [
+            ("1", "동명상사", None),
+            ("2", "동명상사", None),
+            ("3", "신흥물산", "333333"),
+            ("4", "신흥물산", "444444"),
+        ],
+    )
+    assert pick_unique_candidate(search_company(conn, "동명상사")) is None  # 상장사 0곳
+    assert pick_unique_candidate(search_company(conn, "신흥물산")) is None  # 상장사 2곳
+
+
+def test_normalized_multiple_with_single_listed_is_auto_picked(
+    conn: sqlite3.Connection,
+) -> None:
+    conn.executemany(
+        "INSERT INTO companies (corp_code, corp_name, stock_code) VALUES (?, ?, ?)",
+        [("1", "(주)가나다", None), ("2", "가나다주식회사", "123456")],
+    )
+    result = search_company(conn, "가나다")
+    assert all(c.match_type == "normalized" for c in result)
+    assert pick_unique_candidate(result).corp_code == "2"  # type: ignore[union-attr]
+
+
+def test_single_unlisted_exact_with_listed_prefix_shows_candidates(
+    conn: sqlite3.Connection,
+) -> None:
+    conn.execute(
+        "INSERT INTO companies (corp_code, corp_name, stock_code) VALUES ('1', '한빛', NULL)"
+    )
+    result = search_company(conn, "한빛")
+    assert [(c.corp_code, c.match_type) for c in result] == [
+        ("1", "exact"),
+        ("00555501", "prefix"),  # 상장사만 덧붙고, 비상장 한빛소프트웨어는 제외
+    ]
+    assert pick_unique_candidate(result) is None
+
+
+def test_single_unlisted_exact_without_listed_prefix_is_auto_picked(
+    conn: sqlite3.Connection,
+) -> None:
+    result = search_company(conn, "한빛소프트웨어")  # 비상장 1곳, 접두 일치 상장사 없음
+    assert [c.corp_code for c in result] == ["00555502"]
+    assert pick_unique_candidate(result).corp_code == "00555502"  # type: ignore[union-attr]
 
 
 def test_single_char_query_skips_prefix(conn: sqlite3.Connection) -> None:
