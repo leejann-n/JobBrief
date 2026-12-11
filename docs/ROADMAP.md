@@ -57,7 +57,10 @@
 - [x] 가짜 공고(posting_a)·가짜 이력서·가짜 초안(`tests/fixtures/essays/draft_samsung_q2.txt`)으로 실제 LLM 검증
 
 ### Phase 7. 면접 준비 (1.5일) — `claude-code/phase-07_interview.md`
-- [ ] 예상 질문, 답변 피드백, (P2) 모의 면접
+- [x] 예상 질문, 답변 피드백 (`interview/questions.py`, `review.py`, `graph/interview_graph.py`, `scripts/interview.py`)
+- [x] (P2) 모의 면접: `interview/mock.py`의 `MockSession`(인터페이스와 최소 구현, 꼬리 질문 최대 2회 상한은 코드가 보장). CLI 대화 루프는 미구현
+- [x] 가짜 삼성전자 브리프·가짜 경험 DB·가짜 초안으로 실제 LLM 검증: 질문 15개(카테고리별 3개), 회사 이슈 질문 3개 모두 사업보고서 출처 2개씩 포함, 가짜 답변 2개(`tests/fixtures/answers/`) 피드백 확인
+- [ ] 본인 브리프·본인 답변으로 질문 15개 이상 생성, 회사 이슈 출처 링크 확인, 본인 답변 2개 피드백 확인
 
 ### Phase 8. Streamlit UI (2일) — `claude-code/phase-08_ui.md`
 - [ ] 분석/서류/면접 탭, 진행 상태 표시, 출처 링크, 경험 DB 편집

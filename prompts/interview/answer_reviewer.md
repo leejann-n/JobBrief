@@ -22,6 +22,11 @@ description: 면접 답변 피드백 (STAR, 구체성, 회사 연결)
 {{answer}}
 </answer>
 
+<answer_stats>
+{{answer_stats}}
+</answer_stats>
+(코드가 계산한 분량입니다. delivery 점수의 길이 판단은 이 값을 따르세요.)
+
 <experiences>
 {{experiences_json}}
 </experiences>

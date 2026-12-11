@@ -75,6 +75,11 @@ interpret_questions → match_materials → design_outline → (사용자 작성
 generate_questions → (사용자 답변) → review_answer → (P2) follow_up_question 루프
 ```
 
+- 그래프는 `generate_questions` 노드 하나(핵심 노드, 실패 시 중단)만 담는다(`run_interview`). `review_answer`는 답변이 생긴 뒤 `scripts/interview.py --answer`(또는 함수 직접 호출)로 따로 부르고, 모의 면접은 `interview/mock.py`의 `MockSession`이 맡는다(CLI 루프는 미구현).
+- 코드가 보장하는 것: 질문의 `related`는 브리프에 있는 출처(ref → Citation)·경험 ID·자소서 문항 ID만 허용, 회사 이슈 질문은 인용이 없으면 제거, gap_probe는 갭 분석의 partial/none 역량만 대상(역량당 최대 2개, 없으면 0개), 카테고리별 개수(부족분 1회 재요청·초과분 절단·그래도 모자라면 `notes`), 문자 2-gram 자카드 0.5 이상인 유사 질문 제거.
+- 답변 피드백: 분량(글자 수, 분당 300~350자 기준 낭독 시간, 적정 60~90초)은 코드가 계산해 프롬프트(`answer_stats`)에 준다. 꼬리 질문은 정확히 2개, 개선 포인트는 4개까지, 구조 제안이 문장형 답안이면 `notes`에 경고한다. 모범 답안은 만들지 않는다.
+- 모의 면접: 다음 준비 질문은 LLM이 바꾸지 않고 그대로 사용, 꼬리 질문 상한(2회)은 LLM 판단과 무관하게 코드가 적용, 종료 후 답변별 피드백을 모아 점수 평균·최약 항목·반복 지적을 집계한다.
+
 ### 상태(State)
 
 각 그래프는 TypedDict 또는 Pydantic 기반 state를 쓰며, 공통으로 `brief: JobBrief | None`, `experiences: list[Experience]`를 가진다.

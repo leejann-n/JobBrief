@@ -80,4 +80,5 @@ NODE_LABELS = {
     "interpret_questions": "문항 해석",
     "match_materials": "소재 추천",
     "design_outline": "문단 개요",
+    "generate_questions": "예상 질문 생성",
 }
