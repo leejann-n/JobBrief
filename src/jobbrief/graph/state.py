@@ -77,4 +77,7 @@ NODE_LABELS = {
     "gap_analysis": "갭 분석",
     "key_summary": "핵심 요약",
     "assemble_brief": "브리프 조립",
+    "interpret_questions": "문항 해석",
+    "match_materials": "소재 추천",
+    "design_outline": "문단 개요",
 }

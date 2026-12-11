@@ -65,6 +65,10 @@ assemble_brief  → JobBrief (JSON) → 저장
 interpret_questions → match_materials → design_outline → (사용자 작성) → review_essay
 ```
 
+- 그래프는 앞의 세 노드만 담고(`run_documents`), `review_essay`는 초안이 생긴 뒤 `scripts/documents.py --review`(또는 함수 직접 호출)로 따로 부른다. interrupt가 없어 체크포인터를 쓰지 않는다.
+- 문항 해석은 핵심 노드(실패 시 중단). 소재 추천이 실패하면 빈 계획으로 계속하고, 개요는 문항마다 실패를 `errors["outline:qN"]`에 따로 기록한다.
+- 코드가 보장하는 것: 문항 해석의 회사 연결 포인트는 브리프에 있는 출처 제목만 허용, 소재 추천의 경험 ID 검증과 1순위 중복 감지(1회 재배분 → 남으면 경고), 개요의 메모 길이·문장형 종결 비율 경고와 비율 합 100 보정, 첨삭의 글자 수 계산·수정 예시 3개 제한(초안에 없는 원문·200자 초과 제안은 제거).
+
 ### 2.3 interview_graph (면접)
 
 ```

@@ -78,6 +78,7 @@ uv run python scripts/build_index.py --corp "삼성전자"
 uv run python scripts/news_digest.py --corp "삼성전자" --days 60
 uv run python scripts/parse_posting.py --file data/user/postings/공고.txt
 uv run python scripts/extract_experiences.py --resume data/user/resume.pdf
+uv run python scripts/documents.py --brief <브리프id>  # 문항 해석·소재 추천·개요 (첨삭: --review draft.txt --question q1)
 uv run python scripts/analyze_gap.py --posting-json data/user/postings/공고.posting.json  # parse_posting.py가 저장한 JSON 재사용(--posting 공고.txt도 가능)
 uv run python scripts/make_brief.py --posting-json data/user/postings/공고.posting.json  # 브리프 전체(--posting 공고.txt, --corp-code, --no-ingest)
 uv run streamlit run src/jobbrief/ui/app.py
@@ -123,3 +124,4 @@ uv run python scripts/run_eval.py
 - 모호한 결정은 임의로 정하지 말고 선택지를 제시해 묻는다.
 - auto mode로 진행 중이라도 재무 계산 규칙(계정 매칭, 지표 산식, 대체 계정 등)이나 계획에 없던 설계 판단이 필요하면 멈추고 선택지를 보여준 뒤 승인받는다.
 - 새 파일은 Write, 기존 파일 수정은 Edit 도구로 한다. python 스크립트, sed, `cat >>` 등으로 파일을 고치지 않는다. 사용자가 diff를 보고 승인할 수 있어야 한다.
+- 1인 프로젝트라 main에 직접 커밋한다(브랜치·PR 없이). 커밋·push는 사용자가 요청할 때만 한다.
