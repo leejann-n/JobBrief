@@ -37,17 +37,27 @@
 
 ## 2. 네이버 검색 API: 뉴스
 
-- 문서: https://developers.naver.com (검색 > 뉴스)
-- 인증: 헤더 `X-Naver-Client-Id`, `X-Naver-Client-Secret`
-- 엔드포인트: `https://openapi.naver.com/v1/search/news.json`
-- 주요 파라미터: `query`, `display`, `start`, `sort`(`sim` 정확도 / `date` 최신순)
-- 응답 필드: `title`, `originallink`, `link`, `description`, `pubDate` (title/description에 `<b>` 태그와 HTML 엔티티가 섞여 있어 정제 필요)
+- **네이버 검색 API는 NAVER API HUB로 이관되었다.** 예전 `openapi.naver.com`(`X-Naver-Client-Id`/`X-Naver-Client-Secret`)은 같은 키로 `401 errorCode 024`(인증 실패)가 난다.
+- 엔드포인트: `https://naverapihub.apigw.ntruss.com/search/v1/news`
+- 인증: 헤더 `X-NCP-APIGW-API-KEY-ID`(Client ID), `X-NCP-APIGW-API-KEY`(Client Secret). 키는 `.env`의 `NAVER_CLIENT_ID`/`NAVER_CLIENT_SECRET`
+- 파라미터와 응답 필드는 기존과 같다: `query`, `display`, `start`, `sort`(`sim` 정확도 / `date` 최신순) → `lastBuildDate, total, start, display, items[{title, originallink, link, description, pubDate}]`
+
+### 실제 응답으로 확인한 사양 (2026-12-11)
+- 한도: `display` 1~100, `start` 1~1000. 벗어나면 `400`(`SE02` display, `SE03` start, `SE04` sort 오류). 인증 실패는 `401`(`024`).
+- `Content-Type`이 `text/plain;charset=UTF-8`이다 → 클라이언트는 content-type에 의존하지 말고 본문을 JSON으로 직접 파싱한다.
+- `pubDate`는 RFC 822 형식(`Fri, 11 Dec 2026 12:39:00 +0900`). `title`·`description` 모두 `<b>`(검색어 강조) 태그와 `&quot;` 같은 엔티티가 섞여 있다(샘플 100건 모두 `<b>` 포함).
+- `originallink`(매체 원문 URL)는 표본 600건 모두 채워져 있었고, `link`(네이버 뉴스 URL)와 같은 경우도 많다. `originallink`에 `?input=…` 같은 추적 파라미터가 붙기도 한다.
+- **기간 커버리지가 짧다.** `sort=date`로 1,000번째 기사까지 내려가도 삼성전자는 약 하루, 이마트는 약 4일, 신한지주는 약 10일 전까지다. 회사명 하나로는 `NEWS_LOOKBACK_DAYS`(60~90일)를 채울 수 없다. 이슈가 많은 대기업일수록 짧다.
+- 제외 연산자(`삼성전자 -코스피`)는 기대대로 동작하지 않았다(결과가 오히려 시황 기사로 채워짐). 서버 쪽 제외 필터에 기대지 않는다.
+- 주제어를 붙인 쿼리(`삼성전자 노조`, `삼성전자 투자` 등)는 시황 기사 비율이 낮고 다른 시기의 기사를 가져온다.
+- 회사명 하나로 받은 기사 중 시황·주가 기사가 많다(삼성전자 최신순 100건 중 제목 26건, 신한지주 45건이 시황 패턴). 신한지주는 제목·요약에 "신한지주"가 없는 기사가 40%였다(기사는 "신한금융지주"·"신한금융"으로 쓴다).
 
 ### 사용 원칙
-- **저장·사용 범위**: title, description, link, pubDate만. 기사 본문 크롤링 금지.
-- **검색 전략**: `"{회사명}"`(정확도순 + 최신순 각각) + 필요 시 `"{회사명} {직무 키워드}"`. 최근 `NEWS_LOOKBACK_DAYS`일 필터.
-- **노이즈 제거**: 같은 사건 중복(제목 유사도), 주가 시황 기사("특징주", "52주 신고가" 등 패턴), 동명 회사 기사.
-- **캐시**: 같은 쿼리는 하루 동안 `data/raw/news/`에 캐시.
+- **저장·사용 범위**: title, description, link, originallink, pubDate만. 기사 본문 크롤링 금지. `data/raw/news/` 캐시에도 이 5개 필드만 남긴다.
+- **검색 전략**: `"{회사명}"`(최신순 2페이지 + 정확도순 1페이지) + `"{회사명} {주제어}"`(실적·투자·인수·신사업·채용·노조·소송·규제·사고, **정확도순** 1페이지). 회사당 약 12회 호출. 주제어 검색을 최신순에서 정확도순으로 바꾸자 삼성전자 커버 기간이 4일 → 30일로 늘었고(신한지주 59일 유지, 이마트 57일 유지), 결과의 `NewsDigest.news_from/news_to/covered_days`로 실제 기간을 노출한다. 기간 필터는 수집 후 `NEWS_LOOKBACK_DAYS`로 적용하고, 실제로 커버한 기간을 로그로 남긴다.
+- **회사명 필터**: 제목·요약에 허용 이름이 하나는 있어야 한다. 허용 이름 = DART 정식명(`corp_name`, `(주)` 제거) + `stock_name`(기업개황) + 사용자가 입력한 검색어(+ 추가 별칭) + 접미사 제거형(`…지주회사`→`…지주`→`…`, 3글자 이상). 예: KB금융지주 → "KB금융", 신한지주(정식명 `신한금융지주회사`) → "신한금융지주"·"신한금융". 신한지주 기사 통과율이 43%→96%로 올랐다.
+- **노이즈 제거**: 같은 사건 중복(같은 `originallink` 또는 제목 유사도 ≥ 85), 주가 시황 패턴("특징주", "신고가", "목표주가" 등), 회사명 없는 기사.
+- **캐시**: 같은 쿼리는 하루 동안 `data/raw/news/{날짜}/`에 캐시.
 
 ## 3. 고용24 (P2, 선택)
 

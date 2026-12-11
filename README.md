@@ -29,6 +29,7 @@ uv sync
 cp .env.example .env        # API 키 입력
 uv run python scripts/ingest_dart.py --corp "삼성전자" --years 3
 uv run python scripts/build_index.py --corp "삼성전자"
+uv run python scripts/news_digest.py --corp "삼성전자" --days 60
 uv run streamlit run src/jobbrief/ui/app.py
 ```
 

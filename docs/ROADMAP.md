@@ -30,9 +30,9 @@
 ## 2주차: 분석 에이전트
 
 ### Phase 3. 최근 공시·뉴스 (1일) — `claude-code/phase-03_news_disclosures.md`
-- [ ] 네이버 뉴스 클라이언트 + 정제 + 중복·노이즈 제거
-- [ ] 최근 공시 목록
-- [ ] 주제별 요약 (news_digest)
+- [x] 네이버 뉴스 클라이언트(API HUB) + 정제 + 중복·노이즈 제거
+- [x] 최근 공시 목록 (제목 키워드로 우선순위·제외 분류)
+- [x] 주제별 요약 (news_digest) — 삼성전자·신한지주 실행 확인(각 6개 주제, 주제당 링크 ≥1)
 
 ### Phase 4. 공고·경험·갭 분석 (2일) — `claude-code/phase-04_posting_experience_gap.md`
 - [ ] 공고 파싱

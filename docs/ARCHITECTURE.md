@@ -228,7 +228,7 @@ src/jobbrief/
 ├── data/news/  client.py, cleaner.py
 ├── db/         schema.sql, connection.py, metrics.py, safe_sql.py
 ├── rag/        report_parser.py, chunker.py, embedder.py, store.py, retriever.py, dedup.py, indexer.py
-├── analysis/   posting.py, experience.py, company.py, news.py, risk.py, gap.py
+├── analysis/   posting.py, experience.py, company.py, news.py, disclosures.py, risk.py, gap.py
 ├── documents/  interpret.py, materials.py, outline.py, review.py
 ├── interview/  questions.py, review.py, mock.py
 ├── graph/      brief_graph.py, documents_graph.py, interview_graph.py, state.py

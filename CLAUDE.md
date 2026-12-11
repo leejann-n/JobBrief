@@ -75,6 +75,7 @@ uv run pytest -q                          # 테스트
 uv run ruff check . && uv run ruff format .
 uv run python scripts/ingest_dart.py --corp "삼성전자" --years 3
 uv run python scripts/build_index.py --corp "삼성전자"
+uv run python scripts/news_digest.py --corp "삼성전자" --days 60
 uv run streamlit run src/jobbrief/ui/app.py
 uv run python scripts/run_eval.py
 ```
@@ -101,6 +102,7 @@ uv run python scripts/run_eval.py
 4. **근거 없는 주장 금지.** 기업 리스크·뉴스 요약의 모든 항목은 출처(사업보고서 섹션/청크 ID, 공시 접수번호, 기사 링크)를 가져야 한다. 출처 없는 항목은 출력에서 제거한다.
 5. **데이터가 없으면 없다고 말한다.** DART에 없는 회사(비상장 등)는 재무·리스크 섹션을 "데이터 없음"으로 표시하고 나머지 분석은 계속한다. 숫자를 추정하거나 만들어내지 않는다.
 6. **개인정보.** `data/user/`는 git에 올리지 않는다. 테스트에는 가짜 이력서만 쓴다.
+7. **네이버 검색은 API HUB 엔드포인트를 쓴다.** `https://naverapihub.apigw.ntruss.com/search/v1/news`, 헤더 `X-NCP-APIGW-API-KEY-ID`/`X-NCP-APIGW-API-KEY` (구 `openapi.naver.com`은 인증 실패). 자세한 사양은 `docs/DATA_SOURCES.md` 2장.
 
 ## 7. 테스트 규칙
 
