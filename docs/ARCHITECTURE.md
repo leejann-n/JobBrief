@@ -94,9 +94,10 @@ class PostingAnalysis(BaseModel):
     keywords: list[str]
 
 class Experience(BaseModel):
-    id: str
+    id: str                     # 한 번 부여되면 불변. 삭제 후에도 재사용하지 않음(experiences.json의 next_id)
+    source_excerpt: str | None  # 근거가 된 이력서 원문 일부(환각 확인용)
     title: str
-    type: Literal["project", "internship", "work", "activity", "education", "award", "other"]
+    type: Literal["project", "internship", "work", "activity", "education", "certificate", "award", "other"]  # certificate = 자격증·어학
     period: str | None
     role: str | None
     situation: str | None
@@ -126,7 +127,8 @@ class CompanySnapshot(BaseModel):
     financials: list[FinancialYear]
     fs_basis: Literal["CFS", "OFS"] | None   # 연결/별도
     summary: str                # LLM 요약 (숫자는 financials에서만 인용)
-    available: bool
+    talking_points: list[str]   # 면접·자소서에서 활용할 포인트
+    available: bool             # 재무 데이터가 있어 요약했는지
 
 class NewsTopic(BaseModel):
     category: Literal["business", "finance", "people_org", "risk_issue", "esg", "other"]
@@ -140,12 +142,22 @@ class RiskItem(BaseModel):
     relevance_to_job: str | None
     citations: list[Citation]   # 최소 1개 필수
 
+class RiskAnalysis(BaseModel):  # analyze_risks() 반환. 보고서가 없으면 available=False + 빈 목록
+    risks: list[RiskItem]
+    business_direction: list[RiskItem]
+    available: bool
+    report_year: int | None
+
 class GapItem(BaseModel):
     requirement: str
     strength: Literal["strong", "partial", "none"]
     evidence_experience_ids: list[str]
     reasoning: str
     suggestion: str | None      # partial/none일 때 보완 방법
+
+class GapAnalysis(BaseModel):   # analyze_gap() 반환
+    gaps: list[GapItem]
+    fit_summary: str
 
 class JobBrief(BaseModel):
     id: str

@@ -30,6 +30,9 @@ cp .env.example .env        # API 키 입력
 uv run python scripts/ingest_dart.py --corp "삼성전자" --years 3
 uv run python scripts/build_index.py --corp "삼성전자"
 uv run python scripts/news_digest.py --corp "삼성전자" --days 60
+uv run python scripts/parse_posting.py --file data/user/postings/공고.txt
+uv run python scripts/extract_experiences.py --resume data/user/resume.pdf
+uv run python scripts/analyze_gap.py --posting-json data/user/postings/공고.posting.json
 uv run streamlit run src/jobbrief/ui/app.py
 ```
 

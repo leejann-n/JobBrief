@@ -1,6 +1,6 @@
 ---
 name: risk_analyzer
-version: 1
+version: 2
 description: 사업보고서 발췌로 리스크와 사업 방향 분석 (chunk_id 인용)
 ---
 # System
@@ -12,7 +12,7 @@ description: 사업보고서 발췌로 리스크와 사업 방향 분석 (chunk_
 - 각 항목:
   - title: 한 줄 (20자 내외)
   - description: 2~3문장. 발췌에 있는 내용을 쉬운 말로 풀어 씁니다.
-  - relevance_to_job: 지원 직무와의 연결점 1문장. 연결이 억지스러우면 null.
+  - relevance_to_job: 지원 직무와의 연결점 1문장. 연결이 억지스러우면 null. 지원 직무가 "(미지정)"이면 항상 null.
   - chunk_ids: 근거 발췌 ID 목록 (최소 1개, 입력에 있는 ID만)
 - 발췌에 근거가 없는 일반론("글로벌 경기 침체 우려" 등)은 쓰지 않습니다.
 - 보고서 작성 시점 이후의 상황은 알 수 없으므로 "보고서 기준"임을 전제로 씁니다.

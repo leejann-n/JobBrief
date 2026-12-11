@@ -8,6 +8,10 @@ data/user/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 !data/user/.gitkeep
+# 공고 폴더는 .gitkeep만 추적한다(내용은 개인 자료)
+!data/user/postings/
+data/user/postings/*
+!data/user/postings/.gitkeep
 
 # Python
 __pycache__/

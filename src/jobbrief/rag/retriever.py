@@ -30,6 +30,13 @@ RISK_QUERIES = [
     "환율 이자율 등 시장위험 관리",
     "유동성 및 신용 위험",
 ]
+# 사업 방향 검색 쿼리(신규 사업·투자·연구개발·성장 전략)
+DIRECTION_QUERIES = [
+    "신규 사업 추진 계획",
+    "시설 투자 계획",
+    "연구개발 활동 및 성과",
+    "향후 성장 전략",
+]
 FILTER_OVERFETCH = 5  # section_filter 사용 시 k의 몇 배를 가져와 거를지
 FILTER_MIN_FETCH = 30
 DEDUP_OVERFETCH = 3  # 중복 제거로 줄어들 것에 대비해 k의 몇 배를 가져올지
@@ -85,8 +92,19 @@ class ReportRetriever:
         self, corp_code: str, k_per_query: int = 3, *, rcept_no: str | None = None
     ) -> list[RetrievedChunk]:
         """리스크 질의를 모두 돌려 합친다. 본문이 거의 같은 청크는 점수 높은 것만 남긴다."""
+        return self._retrieve_many(RISK_QUERIES, corp_code, k_per_query, rcept_no)
+
+    def retrieve_direction(
+        self, corp_code: str, k_per_query: int = 3, *, rcept_no: str | None = None
+    ) -> list[RetrievedChunk]:
+        """사업 방향(신규 사업·투자·연구개발·성장 전략) 질의를 모두 돌려 합친다."""
+        return self._retrieve_many(DIRECTION_QUERIES, corp_code, k_per_query, rcept_no)
+
+    def _retrieve_many(
+        self, queries: list[str], corp_code: str, k_per_query: int, rcept_no: str | None
+    ) -> list[RetrievedChunk]:
         merged: list[RetrievedChunk] = []
-        for query in RISK_QUERIES:
+        for query in queries:
             merged.extend(self.retrieve(corp_code, query, k_per_query, rcept_no=rcept_no))
         return dedup_chunks(merged, self.dedup_threshold)
 

@@ -39,3 +39,15 @@ class FinancialYear(BaseModel):
     debt_ratio: float | None = None
     revenue_is_proxy: bool = False  # 매출액 대신 대체 계정(영업수익 등)을 썼는지
     revenue_label: str | None = None  # 매출로 사용한 계정명, 금융업 매출 없음이면 안내 문구
+
+
+class CompanySnapshot(BaseModel):
+    """기업 요약: 기업개황 + 최근 재무 + LLM 요약(숫자는 `financials`에서만 인용)."""
+
+    corp_code: str | None = None
+    profile: dict[str, str | None] = {}
+    financials: list[FinancialYear] = []  # 최신 먼저
+    fs_basis: Literal["CFS", "OFS"] | None = None
+    summary: str = ""
+    talking_points: list[str] = []
+    available: bool = False  # 재무 데이터가 있어 요약했는지
