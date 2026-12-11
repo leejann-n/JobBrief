@@ -92,6 +92,13 @@ def test_untraceable_numbers_tolerates_rounding() -> None:
     assert find_untraceable_numbers("매출은 500조 원", table) == ["500"]
 
 
+def test_untraceable_numbers_splits_yyyymmdd_dates() -> None:
+    source = '| 매출액 | 100조 원 |\n{"설립일": "19671229", "업종코드": "30121"}'
+    assert find_untraceable_numbers("1967년 12월 29일에 설립되었고 매출은 100조 원", source) == []
+    # 개황에 없는 날짜는 여전히 걸러진다
+    assert find_untraceable_numbers("3월 15일에 설립", source) == ["15"]
+
+
 def test_snapshot_uses_db_and_llm_once(conn: sqlite3.Connection) -> None:
     llm = FakeLLMClient(
         [

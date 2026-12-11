@@ -21,6 +21,7 @@ SNAPSHOT_YEARS = 3
 NO_DATA = "데이터 없음"
 FS_LABEL = {"CFS": "연결재무제표", "OFS": "별도재무제표"}
 _NUM_RE = re.compile(r"\d[\d,]*\.?\d*")
+_YMD_RE = re.compile(r"(?<!\d)(?:19|20)\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])(?!\d)")
 _TOLERANCE = 0.02  # 요약의 반올림 표기를 허용하는 상대 오차
 
 
@@ -128,6 +129,10 @@ def find_untraceable_numbers(summary: str, table: str) -> list[str]:
         return out
 
     table_values = values(table)
+    # 개황의 YYYYMMDD(예: 설립일 19671229)는 요약에서 "12월 29일"처럼 쪼개 쓰이므로
+    # 연·월·일도 허용한다.
+    for ymd in _YMD_RE.findall(table):
+        table_values.extend([float(ymd[:4]), float(ymd[4:6]), float(ymd[6:])])
     missing = []
     for tok in _NUM_RE.findall(summary):
         try:
