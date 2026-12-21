@@ -1,4 +1,7 @@
 # 신문 컨셉 테마. 색 값은 src/jobbrief/ui/theme.py 토큰과 같아야 한다(tests/test_theme.py).
+[server]
+address = "localhost"  # 이 PC에서만 접속된다(같은 네트워크의 다른 기기는 접속 불가)
+
 [client]
 toolbarMode = "minimal"  # Deploy 버튼과 ⋮ 메뉴를 감춘다
 
