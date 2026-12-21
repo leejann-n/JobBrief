@@ -1277,10 +1277,14 @@ dependencies = [
     { name = "pypdf" },
     { name = "python-dotenv" },
     { name = "rapidfuzz" },
-    { name = "sentence-transformers" },
     { name = "sqlglot" },
     { name = "streamlit" },
     { name = "tenacity" },
+]
+
+[package.optional-dependencies]
+local-embedding = [
+    { name = "sentence-transformers" },
 ]
 
 [package.dev-dependencies]
@@ -1301,11 +1305,12 @@ requires-dist = [
     { name = "pypdf", specifier = ">=4.2" },
     { name = "python-dotenv", specifier = ">=1.0" },
     { name = "rapidfuzz", specifier = ">=3.9" },
-    { name = "sentence-transformers", specifier = ">=3.0" },
+    { name = "sentence-transformers", marker = "extra == 'local-embedding'", specifier = ">=3.0" },
     { name = "sqlglot", specifier = ">=25.0" },
     { name = "streamlit", specifier = ">=1.68" },
     { name = "tenacity", specifier = ">=8.3" },
 ]
+provides-extras = ["local-embedding"]
 
 [package.metadata.requires-dev]
 dev = [

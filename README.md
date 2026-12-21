@@ -193,10 +193,18 @@ flowchart TD
 실행에는 Anthropic·DART API 키가 필요합니다(`.env`). 네이버 키는 "뉴스 검색" 탭에만 필요하며, 없어도 나머지는 모두 동작합니다. 브리프 1건 생성에는 LLM 호출 약 5회가 들고, E8 실측(2026-12-17, 가상 공고, 전체 경로 8회)은 회당 평균 약 $0.22, p50 93.05초였습니다(측정 조건 변경: 뉴스 노드 제거, 이전 값과 직접 비교 불가).
 
 ```bash
-uv sync
-cp .env.example .env          # Windows: copy .env.example .env
+uv sync --extra local-embedding   # 브리프 생성·색인까지 쓰는 설치(bge-m3 로컬 임베딩, torch 포함)
+cp .env.example .env              # Windows: copy .env.example .env
 # .env에 API 키를 입력합니다
 ```
+
+임베딩 모델(sentence-transformers → torch)은 선택 설치(`local-embedding` extra)입니다. 테스트와 저장된 브리프 열람에는 필요 없어서, 아래처럼 extra 없이 설치하면 그만큼 가볍습니다(리눅스에서 torch는 CUDA 패키지까지 약 3GB).
+
+```bash
+uv sync                           # 테스트·UI 열람용(임베딩 모델 없음)
+```
+
+> **주의: 이미 `--extra local-embedding`으로 설치한 환경에서 extra 없이 `uv sync`를 실행하면 torch와 sentence-transformers가 지워집니다.** `uv sync`는 환경을 락 파일과 설정에 정확히 맞추기 때문입니다. 브리프를 생성·색인하는 환경에서는 항상 `--extra local-embedding`을 붙이세요. 없는 채로 로컬 임베딩을 쓰면 설치 방법을 알려 주는 오류(`ImportError`)가 납니다. `uv run`은 설치된 패키지를 지우지 않습니다.
 
 ### 가상 데이터로 바로 해 보기
 
@@ -230,10 +238,10 @@ uv run streamlit run src/jobbrief/ui/app.py
 **`uv sync`가 `invalid peer certificate: UnknownIssuer`로 실패할 때** (회사망·보안 프로그램이 TLS 인증서를 바꾸는 환경): OS 인증서 저장소를 사용하도록 실행합니다. 인증서 검증을 끄는 옵션이 아닙니다.
 
 ```bash
-uv sync --system-certs
+uv sync --system-certs --extra local-embedding
 ```
 
-**시스템 파이썬이 깨졌을 때** (`No module named 'difflib'` 등): `uv python install 3.11` 후 `.venv`를 지우고 `uv sync`(필요하면 `--system-certs`)로 재생성합니다. 루트의 `.python-version`이 uv 관리 파이썬을 쓰도록 고정합니다.
+**시스템 파이썬이 깨졌을 때** (`No module named 'difflib'` 등): `uv python install 3.11` 후 `.venv`를 지우고 `uv sync --extra local-embedding`(필요하면 `--system-certs`도)으로 재생성합니다. 루트의 `.python-version`이 uv 관리 파이썬을 쓰도록 고정합니다.
 
 ## 문서
 

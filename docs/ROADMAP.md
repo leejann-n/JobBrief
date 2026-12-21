@@ -193,10 +193,13 @@
 
 - [x] Phase 10. CI (GitHub Actions: push·PR마다 테스트·ruff 검사) — 승인된 계획(2026-12-21), 첫 실행 통과(커밋 `c61626b`): 작업 41초(의존성 설치 4초, ruff 1초 미만, pytest 25초), 실행 전체 약 49초. 계획 단계의 예상(약 2분)보다 짧았다. 이 값은 캐시가 없는 첫 실행
   - `.github/workflows/ci.yml`: push(main)·PR, ubuntu-latest, Python 3.11, `uv sync --locked` → `ruff check` → `ruff format --check` → `pytest -q`(기본 마커, 통합 제외). 비밀키(secrets) 미사용, `HF_HUB_OFFLINE=1`
-  - torch·sentence-transformers·CUDA 계열(`nvidia-*`, `triton`, `cuda-*`, 리눅스에서 약 3GB)은 설치에서 제외한다(**A안**). 테스트는 가짜 임베더를 쓰고 `LocalEmbedder`는 지연 로딩이라 필요 없음(제거한 채 650개 통과 확인). torch를 올리면 이 제외 목록을 `uv.lock`과 다시 맞춘다
-  - README 상단 CI 배지. pre-commit 훅은 넣지 않음(CI가 같은 검사를 함)
-- [ ] Phase 11. 온라인 데모 (읽기 전용) — 기존 "이후"의 **배포(Streamlit Community Cloud 또는 Docker)** 를 여기로 옮김
-  - 계획 때 함께 검토: torch·sentence-transformers를 선택 설치 그룹(extras 또는 dependency group)으로 분리하는 안. Streamlit Cloud도 리눅스라 같은 약 3GB 문제가 생기고, 읽기 전용 데모는 임베딩이 필요 없다. 분리하면 Phase 10의 CI 제외 목록도 그룹 선택 한 줄로 줄일 수 있다
+  - torch·sentence-transformers·CUDA 계열(`nvidia-*`, `triton`, `cuda-*`, 리눅스에서 약 3GB)은 설치에서 제외한다(**A안**; Phase 11 1단계에서 extra 분리로 대체, 제외 목록은 없앰). 테스트는 가짜 임베더를 쓰고 `LocalEmbedder`는 지연 로딩이라 필요 없음(제거한 채 650개 통과 확인)  - README 상단 CI 배지. pre-commit 훅은 넣지 않음(CI가 같은 검사를 함)
+- [ ] Phase 11. 온라인 데모 (읽기 전용) — 기존 "이후"의 **배포(Streamlit Community Cloud 또는 Docker)** 를 여기로 옮김. 계획 승인(2026-12-21), 단계별 커밋
+  - [x] 1단계: torch·sentence-transformers를 `local-embedding` extra로 분리(`uv lock` 재잠금에서 패키지 163개 버전 변동 0). 기본 `uv sync`에는 torch·CUDA 계열이 없다(Streamlit Cloud도 리눅스라 같은 약 3GB 문제가 생기고 읽기 전용 데모는 임베딩이 필요 없음). Phase 10의 CI 제외 목록(`--no-install-package` 21줄)은 없애고 `uv sync --locked` + "기본 설치에 torch 계열 없음" 검사로 바꿨다. 로컬은 `uv sync --extra local-embedding`(extra 없이 `uv sync`하면 torch가 지워짐 — README·CLAUDE.md에 주의 기재). extra 없이 로컬 임베딩을 쓰면 설치 방법을 알려 주는 `ImportError`
+  - [ ] 2단계: 데모 모드(`DEMO_MODE`, 기본 꺼짐) — `data/demo/` 예시만 읽기 전용, 클라이언트 미생성(네트워크 차단 테스트), 생성·첨삭·피드백 버튼 비활성화, 뉴스 탭·이력서 업로드 숨김, 4면은 읽기 전용 표, 상단 "데모 모드 · 가상 공고 · 예시 화면" 고정
+  - [ ] 3단계(유료, 시작 전 사용자 확인): 예시 데이터 재생성(posting_a 전체 + posting_b 브리프, 비용 추정 $0.7~0.9, 상한 $1.5). 저장소에는 불러올 수 있는 예시 브리프 JSON이 없어서 새로 만든다. 인용은 조각당 200자 이하로 검사
+  - [ ] 4단계: 진입 파일 `streamlit_app.py`(`DEMO_MODE`를 코드에서 설정), README 데모 링크·안내, `DATA_SOURCES.md`·README에 인용 길이 적용 범위 구분(평가 결과 파일의 AI 인용 최대 70자 / 데모 데이터와 앱 화면의 인용 원문 조각당 200자 이하)
+  - [ ] 5단계: Streamlit Community Cloud 배포(사용자가 클릭, `server.address = "localhost"`는 첫 배포에서 그대로 두고 확인), 링크 반영
 - [ ] Phase 12. 재무 자연어 질의 (E2) — 기존 "이후"의 **재무 자연어 질의(Text-to-SQL, 안전장치)** 를 여기로 옮김
 - [ ] Phase 17. 실제 사용 + E5
 - [ ] Phase 14. 평가 데이터 분석 (반복 변동·신뢰구간·judge-사람 일치도·비용/속도/품질 관계, 노트북 + 대시보드)

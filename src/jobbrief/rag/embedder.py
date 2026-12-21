@@ -82,7 +82,13 @@ class LocalEmbedder:
                 "임베딩 모델 로드 시작: %s (첫 실행은 다운로드로 오래 걸릴 수 있음)",
                 self.model_name,
             )
-            from sentence_transformers import SentenceTransformer
+            try:
+                from sentence_transformers import SentenceTransformer
+            except ImportError as exc:
+                raise ImportError(
+                    "로컬 임베딩에는 sentence-transformers(torch 포함)가 필요합니다. "
+                    "`uv sync --extra local-embedding`으로 설치하세요."
+                ) from exc
 
             model = SentenceTransformer(self.model_name, device=self.device)
             model.max_seq_length = self.max_seq_length

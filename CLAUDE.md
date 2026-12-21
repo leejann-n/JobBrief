@@ -23,7 +23,7 @@
 | 스키마/검증 | Pydantic v2 |
 | 정형 데이터 (재무) | SQLite (`data/processed/jobbrief.db`), 접근은 SQLAlchemy Core 또는 sqlite3 |
 | 벡터DB | ChromaDB (로컬 영속, `data/processed/chroma/`) |
-| 임베딩 | 기본 `BAAI/bge-m3` (sentence-transformers). `EMBEDDING_PROVIDER`로 교체 가능하게 추상화 |
+| 임베딩 | 기본 `BAAI/bge-m3` (sentence-transformers). `EMBEDDING_PROVIDER`로 교체 가능하게 추상화. sentence-transformers(torch)는 선택 설치 `local-embedding` extra(기본 설치에 없음: 테스트·CI·읽기 전용 데모에 불필요, 리눅스에서 약 3GB) |
 | HTTP | httpx + tenacity(재시도) |
 | UI | Streamlit |
 | 테스트/린트 | pytest, ruff |
@@ -69,7 +69,8 @@ jobbrief/
 ## 4. 자주 쓰는 명령어
 
 ```bash
-uv sync                                   # 의존성 설치 (시스템 파이썬이 깨지면: uv python install 3.11 후 .venv 재생성)
+uv sync --extra local-embedding           # 의존성 설치 (브리프 생성·색인용, torch 포함). 시스템 파이썬이 깨지면: uv python install 3.11 후 .venv 재생성
+uv sync                                   # 테스트·UI 열람용(torch 없음). 주의: extra를 설치한 환경에서 extra 없이 실행하면 torch가 지워진다
 uv run pytest -q                          # 테스트
 uv run ruff check . && uv run ruff format .
 uv run python scripts/ingest_dart.py --corp "삼성전자" --years 3

@@ -14,13 +14,17 @@ dependencies = [
     "httpx>=0.27",
     "tenacity>=8.3",
     "chromadb>=0.5",
-    "sentence-transformers>=3.0",
     "streamlit>=1.68",
     "pypdf>=4.2",
     "rapidfuzz>=3.9",
     "sqlglot>=25.0",
     "python-dotenv>=1.0",
 ]
+
+[project.optional-dependencies]
+# 로컬 임베딩(bge-m3). torch를 끌고 와서 리눅스에서는 CUDA 패키지까지 약 3GB다.
+# 브리프 생성·사업보고서 색인에만 필요하고, 테스트·CI·읽기 전용 데모에는 필요 없다.
+local-embedding = ["sentence-transformers>=3.0"]
 
 [dependency-groups]
 dev = [

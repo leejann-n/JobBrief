@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import sys
 
 import httpx
 import pytest
@@ -47,6 +48,16 @@ def test_local_embedder_e5_prefixes_without_loading_model() -> None:
     bge = LocalEmbedder("BAAI/bge-m3")
     assert bge._query_prefix == "" and bge._doc_prefix == ""
     assert bge.name == "local:BAAI/bge-m3"
+
+
+def test_local_embedder_without_extra_explains_how_to_install(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """sentence-transformers(local-embedding extra)가 없으면 설치 방법을 알려 준다."""
+    monkeypatch.setitem(sys.modules, "sentence_transformers", None)  # import하면 ImportError
+    emb = LocalEmbedder("BAAI/bge-m3")
+    with pytest.raises(ImportError, match=r"uv sync --extra local-embedding"):
+        emb.embed_query("환율")
 
 
 def test_openai_embedder_batches_and_orders_by_index() -> None:
