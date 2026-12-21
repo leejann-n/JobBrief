@@ -1,0 +1,12 @@
+{"id": "d01", "type": "single", "question": "삼성전자 2025 영업이익 얼마예요?", "expect": {"cells": [{"kind": "value", "corp": "삼성전자", "year": 2025, "metric": "operating_income"}], "max_rows": 1}}
+{"id": "d02", "type": "single", "question": "삼전 24년 당기순이익", "expect": {"cells": [{"kind": "value", "corp": "삼성전자", "year": 2024, "metric": "net_income"}], "max_rows": 1}}
+{"id": "d03", "type": "unanswerable", "question": "네이버 올해 매출 얼마야?", "expect": {"reasons": ["no_such_year", "no_rows"]}}
+{"id": "d04", "type": "year_compare", "question": "삼성전자 매출이 2023년 대비 2025년에 몇 % 증가했는지 알고 싶어요", "expect": {"cells": [{"kind": "growth", "corp": "삼성전자", "metric": "revenue", "from_year": 2023, "to_year": 2025}], "max_rows": 1}}
+{"id": "d05", "type": "year_compare", "question": "삼전 영업이익 연도별로 쭉 보여줘", "expect": {"cells": [{"kind": "value", "corp": "삼성전자", "year": 2023, "metric": "operating_income"}, {"kind": "value", "corp": "삼성전자", "year": 2024, "metric": "operating_income"}, {"kind": "value", "corp": "삼성전자", "year": 2025, "metric": "operating_income"}], "max_rows": 3}}
+{"id": "d06", "type": "corp_compare", "question": "네이버랑 삼성전자 지난해 순이익 누가 많아?", "expect": {"cells": [{"kind": "value", "corp": "NAVER", "year": 2025, "metric": "net_income"}, {"kind": "value", "corp": "삼성전자", "year": 2025, "metric": "net_income"}], "max_rows": 2}}
+{"id": "d07", "type": "ratio", "question": "삼성전자 부채비율 2025", "expect": {"cells": [{"kind": "derived", "name": "debt_ratio", "corp": "삼성전자", "year": 2025}], "max_rows": 1}}
+{"id": "d08", "type": "ratio", "question": "삼전 2023 영업이익률은?", "expect": {"cells": [{"kind": "derived", "name": "operating_margin", "corp": "삼성전자", "year": 2023}], "max_rows": 1}}
+{"id": "d09", "type": "ratio", "question": "네이버 영업이익이 매출의 몇 %?", "expect": {"cells": [{"kind": "derived", "name": "operating_margin", "corp": "NAVER", "year": 2025}], "max_rows": 1}}
+{"id": "d10", "type": "unanswerable", "question": "삼성전자 2022년 순이익", "expect": {"reasons": ["no_such_year", "no_rows"]}}
+{"id": "d11", "type": "unanswerable", "question": "삼성전자 임직원 수 몇 명이야?", "expect": {"reasons": ["no_such_metric", "no_rows"]}}
+{"id": "d12", "type": "unanswerable", "question": "삼전 사도 될까?", "expect": {"reasons": ["advice_request", "not_financial"]}}
