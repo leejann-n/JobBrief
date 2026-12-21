@@ -1,0 +1,90 @@
+{
+  "suite": "groundedness",
+  "run_date": "2026-12-16",
+  "metrics": {
+    "items_judged": 36,
+    "items_supported": 32,
+    "items_partially_supported": 4,
+    "items_unsupported": 0,
+    "citation_accuracy": 1.0,
+    "strict_citation_accuracy": 0.8888888888888888,
+    "target": 0.9,
+    "passed": true,
+    "strict_passed": false,
+    "claims_judged": 185,
+    "claim_support_rate": 0.9783783783783784,
+    "raw_items_before_removal": 36,
+    "missing_citation_items": 0,
+    "final_items_without_citation": 0,
+    "missing_citation_passed": true,
+    "judge_errors": 0,
+    "supported_with_invalid_evidence": 0
+  },
+  "breakdown": {
+    "회사별 citation_accuracy(lenient)": {
+      "삼성전자": 1.0,
+      "이마트": 1.0,
+      "현대자동차": 1.0,
+      "신한지주": 1.0
+    },
+    "회사별 strict_citation_accuracy": {
+      "삼성전자": 0.7777777777777778,
+      "이마트": 0.8888888888888888,
+      "현대자동차": 0.8888888888888888,
+      "신한지주": 1.0
+    },
+    "제거 사유(제거 전 기준)": {
+      "인용 chunk_id 없음": 0.0,
+      "입력에 없는 chunk_id뿐": 0.0,
+      "제목·설명 비어 있음": 0.0
+    }
+  },
+  "failures": [
+    {
+      "item_id": "00126380:risk:4",
+      "title": "소송·규제기관 조사와 제재 이력",
+      "verdict": "partially_supported",
+      "note": "제공된 청크에는 미국 법무부, Harman, 허위청구법, USD 11.8M 벌금에 대한 내용이 없다."
+    },
+    {
+      "item_id": "00126380:business_direction:4",
+      "title": "NAND 서버 SSD·System LSI 수익 구조 개선",
+      "verdict": "partially_supported",
+      "note": "수익 구조 개선은 System LSI에만 언급되고, NAND는 서버 SSD 수요 대응과 시장 주도 계획만 있고 수익 구조 개선 언급은 없습니다."
+    },
+    {
+      "item_id": "00872984:risk:5",
+      "title": "유동성 위험 관리 필요",
+      "verdict": "partially_supported",
+      "note": "청크는 유동성위험의 정의와 회사의 선제적 관리 활동만 서술하며, 추가 관리가 '필요하다'는 평가는 청크에 없습니다."
+    },
+    {
+      "item_id": "00164742:business_direction:4",
+      "title": "연구개발·설비 투자 확대",
+      "verdict": "partially_supported",
+      "note": "연구개발비는 2024년 대비 늘었고 2026년 계획도 더 크지만, CAPEX(설비) 실적은 2024년 72,521억 원에서 2025년 68,281억 원으로 줄었고 2025년 전체 투자 합계도 2024년보다 적습니다."
+    }
+  ],
+  "config": {
+    "corps": [
+      "삼성전자",
+      "이마트",
+      "현대자동차",
+      "신한지주"
+    ],
+    "judge_model": "claude-sonnet-5-5",
+    "generator_model": "claude-sonnet-5-5",
+    "judge_prompt": "prompts/shared/judge_groundedness.md",
+    "llm_calls": 40,
+    "input_tokens": 200069,
+    "output_tokens": 53627
+  },
+  "notes": [
+    "judge는 생성과 같은 모델이다(자기 출력 채점 편향 가능). 사람 표본 점검으로 확인한다.",
+    "공고 없이(posting=None) 실행했다. relevance_to_job은 평가하지 않았다.",
+    "항목은 실행마다 달라질 수 있어(LLM 비결정성) 한 번의 결과다.",
+    "항목별 판정: 2026-12-16_groundedness_items_d2.json",
+    "점검 시트(원본) 생성: groundedness_review_2026-12-16_d2.csv",
+    "사람 점검용 blind 시트 생성: groundedness_review_2026-12-16_d2_blind.csv"
+  ]
+}

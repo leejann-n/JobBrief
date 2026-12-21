@@ -1,0 +1,17 @@
+{
+  "status": "000",
+  "message": "정상",
+  "list": [
+    {"corp_code": "00688996", "bsns_year": "2025", "sj_div": "BS", "account_id": "ifrs-full_Assets", "account_nm": "자산총계", "thstrm_amount": "797,923,033,000,000", "currency": "KRW", "ord": "1"},
+    {"corp_code": "00688996", "bsns_year": "2025", "sj_div": "BS", "account_id": "ifrs-full_Liabilities", "account_nm": "부채총계", "thstrm_amount": "737,093,044,000,000", "currency": "KRW", "ord": "2"},
+    {"corp_code": "00688996", "bsns_year": "2025", "sj_div": "BS", "account_id": "ifrs-full_Equity", "account_nm": "자본총계", "thstrm_amount": "60,829,989,000,000", "currency": "KRW", "ord": "3"},
+    {"corp_code": "00688996", "bsns_year": "2025", "sj_div": "CIS", "account_id": "dart_OperatingIncomeInsurance", "account_nm": "보험수익", "thstrm_amount": "12,376,546,000,000", "currency": "KRW", "ord": "11"},
+    {"corp_code": "00688996", "bsns_year": "2025", "sj_div": "CIS", "account_id": "ifrs-full_InsuranceRevenue", "account_nm": "보험수익", "thstrm_amount": "11,651,881,000,000", "currency": "KRW", "ord": "13"},
+    {"corp_code": "00688996", "bsns_year": "2025", "sj_div": "CIS", "account_id": "-표준계정코드 미사용-", "account_nm": "신용손실충당금 반영전 영업이익", "thstrm_amount": "10,880,589,000,000", "currency": "KRW", "ord": "18"},
+    {"corp_code": "00688996", "bsns_year": "2025", "sj_div": "CIS", "account_id": "ifrs-full_InterestRevenueExpense", "account_nm": "순이자손익", "thstrm_amount": "13,073,093,000,000", "currency": "KRW", "ord": "31"},
+    {"corp_code": "00688996", "bsns_year": "2025", "sj_div": "CIS", "account_id": "ifrs-full_RevenueFromInterest", "account_nm": "이자수익", "thstrm_amount": "29,156,100,000,000", "currency": "KRW", "ord": "35"},
+    {"corp_code": "00688996", "bsns_year": "2025", "sj_div": "CIS", "account_id": "ifrs-full_ProfitLoss", "account_nm": "당기순이익", "thstrm_amount": "5,840,715,000,000", "currency": "KRW", "ord": "53"},
+    {"corp_code": "00688996", "bsns_year": "2025", "sj_div": "CIS", "account_id": "ifrs-full_ProfitLossAttributableToOwnersOfParent", "account_nm": "지배기업소유주지분", "thstrm_amount": "5,833,162,000,000", "currency": "KRW", "ord": "54"},
+    {"corp_code": "00688996", "bsns_year": "2025", "sj_div": "CIS", "account_id": "ifrs-full_ProfitLossFromOperatingActivities", "account_nm": "영업이익", "thstrm_amount": "8,517,711,000,000", "currency": "KRW", "ord": "58"}
+  ]
+}

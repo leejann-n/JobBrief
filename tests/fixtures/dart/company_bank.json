@@ -1,0 +1,14 @@
+{
+  "status": "000",
+  "message": "정상",
+  "corp_code": "00688996",
+  "corp_name": "(주)KB금융지주",
+  "corp_name_eng": "KB Financial Group Inc.",
+  "stock_code": "105560",
+  "ceo_nm": "홍길동",
+  "corp_cls": "Y",
+  "adres": "서울특별시 영등포구",
+  "hm_url": "www.example.com",
+  "induty_code": "64992",
+  "est_dt": "20080929"
+}

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<DOCUMENT xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="dart4.xsd">
+<DOCUMENT-NAME ACODE="11011">사업보고서</DOCUMENT-NAME>
+<COMPANY-NAME AREGCIK="00999999">샘플전자주식회사</COMPANY-NAME>
+<SUMMARY>
+<EXTRACTION ACODE="LINK_FLAG" AFEATURE="BOTH">C</EXTRACTION>
+</SUMMARY>
+
+<BODY ATOCID="1">
+<COVER>
+<COVER-TITLE ATOC="Y">사 업 보 고 서</COVER-TITLE>
+<P>표지문구는색인되면안된다</P>
+</COVER>
+
+<SECTION-1 ACLASS="MANDATORY">
+<TITLE ATOC="Y">【 대표이사 등의 확인 】</TITLE>
+<P>확인서본문은색인되면안된다</P>
+</SECTION-1>
+
+<SECTION-1 ACLASS="MANDATORY">
+<TITLE ATOC="Y">I. 회사의 개요</TITLE>
+<SECTION-2 ACLASS="MANDATORY">
+<TITLE ATOC="Y">1. 회사의 개요</TITLE>
+<P USERMARK="B">가. 회사의 명칭</P>
+<P>당사의 명칭은 샘플전자 주식회사이며 R&D 중심의 전자부품 기업입니다. 일부 표기는 <제 목> 형태로 쓰여 있습니다.</P>
+</SECTION-2>
+</SECTION-1>
+
+<SECTION-1 ACLASS="MANDATORY">
+<TITLE ATOC="Y">II. 사업의 내용</TITLE>
+<P></P>
+<LIBRARY>
+<SECTION-2 ACLASS="MANDATORY">
+<TITLE ATOC="Y">1. 사업의 개요</TITLE>
+<P>당사는 반도체 및 디스플레이 부품을 설계하고 제조하여 글로벌 고객사에 공급하는 사업을 영위하고 있습니다. 주요 제품은 메모리 모듈과 전원관리 칩이며, 모바일과 서버 시장을 주된 수요처로 하고 있습니다.</P>
+</SECTION-2>
+<SECTION-2 ACLASS="MANDATORY">
+<TITLE ATOC="Y">5. 위험관리 및 파생거래</TITLE>
+<P>
+<SPAN USERMARK="F-14 B">가. 재무위험관리정책</SPAN>당사는 영업활동에서 파생되는 시장위험, 신용위험 및 유동성위험을 최소화하는 데 중점을 두고 재무위험을 관리하고 있습니다.
+</P>
+<P USERMARK="B">(환율변동위험)</P>
+<P>당사는 글로벌 영업활동으로 기능통화와 다른 통화로 거래하고 있어 환율변동위험에 노출되어 있습니다. 환율이 5% 하락하면 세전이익이 감소할 수 있으며 선물환 계약으로 일부를 헤지합니다.</P>
+<PGBRK></PGBRK>
+<TABLE-GROUP ACLASS="NORMAL">
+<TABLE ACLASS="NORMAL" BORDER="0">
+<COLGROUP><COL WIDTH="400"></COL></COLGROUP>
+<TBODY>
+<TR><TD ALIGN="RIGHT">(단위 : 백만원)</TD></TR>
+</TBODY>
+</TABLE>
+<TABLE ACLASS="NORMAL" BORDER="1">
+<COLGROUP><COL WIDTH="100"></COL><COL WIDTH="100"></COL><COL WIDTH="100"></COL></COLGROUP>
+<THEAD>
+<TR><TH ROWSPAN="2">구 분</TH><TH COLSPAN="2">제57기말</TH></TR>
+<TR><TH>환율 상승시</TH><TH>환율 하락시</TH></TR>
+</THEAD>
+<TBODY>
+<TR><TD>USD</TD><TD ALIGN="RIGHT">435,059</TD><TD ALIGN="RIGHT">△435,059</TD></TR>
+<TR><TD>EUR</TD><TD ALIGN="RIGHT">62,325</TD><TD ALIGN="RIGHT">△62,325</TD></TR>
+</TBODY>
+</TABLE>
+</TABLE-GROUP>
+<P USERMARK="B">나. 소송 등 우발부채</P>
+<P>당사는 특허 침해와 관련한 소송이 계류 중이며 결과를 예측할 수 없습니다. 소송 결과에 따라 우발부채가 발생할 수 있습니다.</P>
+</SECTION-2>
+</LIBRARY>
+</SECTION-1>
+
+<SECTION-1 ACLASS="MANDATORY">
+<TITLE ATOC="Y">III. 재무에 관한 사항</TITLE>
+<SECTION-2 ACLASS="MANDATORY">
+<TITLE ATOC="Y">1. 요약재무정보</TITLE>
+<P>요약재무정보는 연결 기준으로 작성되었습니다.</P>
+</SECTION-2>
+<LIBRARY>
+<SECTION-2 ACLASS="MANDATORY">
+<TITLE ATOC="Y">3. 연결재무제표 주석</TITLE>
+<P>주석본문은기본적으로제외된다</P>
+<SECTION-3 ACLASS="MANDATORY">
+<TITLE ATOC="Y">3-1. 우발부채</TITLE>
+<P>주석하위본문도제외된다</P>
+</SECTION-3>
+</SECTION-2>
+</LIBRARY>
+<SECTION-2 ACLASS="MANDATORY">
+<TITLE ATOC="Y">6. 배당에 관한 사항</TITLE>
+<P>배당정책에 관한 설명입니다.</P>
+</SECTION-2>
+</SECTION-1>
+
+<SECTION-1 ACLASS="MANDATORY">
+<TITLE ATOC="Y">XII. 상세표</TITLE>
+<SECTION-2 ACLASS="MANDATORY">
+<TITLE ATOC="Y">1. 계열회사 현황(상세)</TITLE>
+<P>상세표본문은기본적으로제외된다</P>
+</SECTION-2>
+</SECTION-1>
+
+<SECTION-1 ACLASS="MANDATORY">
+<TITLE ATOC="Y">【 전문가의 확인 】</TITLE>
+<SECTION-2 ACLASS="MANDATORY">
+<TITLE ATOC="Y">1. 전문가의 확인</TITLE>
+<P>전문가확인본문은색인되면안된다</P>
+</SECTION-2>
+</SECTION-1>
+</BODY>
+</DOCUMENT>

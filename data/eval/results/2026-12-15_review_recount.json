@@ -1,0 +1,59 @@
+{
+  "suite": "review_recount",
+  "run_date": "2026-12-15",
+  "metrics": {
+    "drafts_ok": 10,
+    "plagiarism_violations_final": 0,
+    "plagiarism_violations_raw": 0,
+    "quotes_total": 103,
+    "quotes_verbatim": 31,
+    "quotes_misquoted": 49,
+    "quotes_suggested_wording": 23,
+    "quote_accuracy": 0.3875,
+    "quote_accuracy_all_quotes": 0.301,
+    "stored_quote_violations": 49,
+    "matches_stored": true
+  },
+  "breakdown": {
+    "초안별 부정확 인용": {
+      "g1": 3.0,
+      "g2": 4.0,
+      "g3": 9.0,
+      "f1": 5.0,
+      "f2": 2.0,
+      "f3": 5.0,
+      "f4": 5.0,
+      "f5": 8.0,
+      "m1": 3.0,
+      "m2": 5.0
+    },
+    "초안별 전체 따옴표 인용": {
+      "g1": 12.0,
+      "g2": 13.0,
+      "g3": 10.0,
+      "f1": 11.0,
+      "f2": 3.0,
+      "f3": 11.0,
+      "f4": 6.0,
+      "f5": 15.0,
+      "m1": 13.0,
+      "m2": 9.0
+    }
+  },
+  "failures": [],
+  "config": {
+    "source": "2026-12-15_review_run_outputs.json",
+    "preregistered_kinds": [
+      "example_original_not_in_draft",
+      "invented_number",
+      "suggestion_too_long",
+      "too_many_examples"
+    ]
+  },
+  "notes": [
+    "대필 위반은 사전 등록 3종(수정 예시 3개 이하, 제안 200자 이하, original이 초안에 실재)과 숫자 지어내기로 판정한다.",
+    "따옴표 인용 검사는 사전 등록 기준이 아니다. 같은 날 실행 코드에 추가한 검사이고, 위반 판정에 넣지 않고 인용 정확도로 따로 보고하기로 결과를 본 뒤에 정했다.",
+    "quote_accuracy = 원문 일치 ÷ (원문 일치 + 부정확). how_to_fix에서 초안에 없는 인용은 제안 문구로 보고 분자·분모에서 뺐다. quote_accuracy_all_quotes는 분모가 전체 인용이다.",
+    "원래 결과 파일(review_run.json, review_run_outputs.json)은 수정하지 않았다."
+  ]
+}

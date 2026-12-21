@@ -1,0 +1,1751 @@
+[
+  {
+    "pair": "posting_a",
+    "run": 1,
+    "final": {
+      "통계·산업공학·컴퓨터공학 등 관련 전공 학사 이상": "strong",
+      "Python": "strong",
+      "SQL": "strong",
+      "커뮤니케이션 및 협업 조율": "strong",
+      "머신러닝 모델링": "strong",
+      "데이터 시각화": "partial",
+      "Tableau": "none",
+      "정보처리기사 등 관련 자격증": "strong",
+      "영어 회화": "partial"
+    },
+    "raw": {
+      "통계·산업공학·컴퓨터공학 등 관련 전공 학사 이상": "strong",
+      "Python": "strong",
+      "SQL": "strong",
+      "커뮤니케이션 및 협업 조율": "strong",
+      "머신러닝 모델링": "strong",
+      "데이터 시각화": "partial",
+      "Tableau": "none",
+      "정보처리기사 등 관련 자격증": "strong",
+      "영어 회화": "partial"
+    },
+    "analysis": {
+      "gaps": [
+        {
+          "requirement": "통계·산업공학·컴퓨터공학 등 관련 전공 학사 이상",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-01"
+          ],
+          "reasoning": "산업공학과 학사(2021.03-2025.02)로 공고가 명시한 전공 요건에 직접 해당합니다. 공정·품질 데이터를 다루는 직무와 전공 방향도 맞닿아 있습니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "Python",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02"
+          ],
+          "reasoning": "공정 불량 예측 프로젝트에서 제조 공정 로그를 Python(pandas)으로 전처리하고 모델까지 구현했습니다. 공고의 핵심 키워드인 '공정 데이터'를 다룬 경험이라 이 회사가 특히 눈여겨볼 근거입니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "SQL",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02",
+            "exp-03"
+          ],
+          "reasoning": "프로젝트에서 SQL로 공정 로그를 추출했고, 물류 데이터팀 인턴에서도 출고 데이터를 SQL로 집계해 주간 리포트 자동화로 연결했습니다. 학업과 실무 환경 양쪽에서 쓴 근거가 있습니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "커뮤니케이션 및 협업 조율",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-03",
+            "exp-02"
+          ],
+          "reasoning": "인턴 때 부서 간 요청을 조율했고 그 결과로 보고서 양식을 통일했습니다. 4인 프로젝트의 팀장 경험도 협업 근거입니다. 다만 입력에는 조율 과정의 구체적 상황이 없어, 자소서에서는 이 부분을 보강해야 설득력이 커집니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "머신러닝 모델링",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02"
+          ],
+          "reasoning": "랜덤 포레스트 기반 불량 예측 모델을 직접 구현해 예측 정확도 87%, 불량 탐지 시간 40% 단축이라는 결과를 냈습니다. 공고의 '불량 원인 분석'과 '수율 개선' 키워드와 직결됩니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "데이터 시각화",
+          "strength": "partial",
+          "evidence_experience_ids": [
+            "exp-03"
+          ],
+          "reasoning": "인턴에서 주간 리포트를 자동화하고 보고서 양식을 통일했지만, 입력에는 차트나 시각화 도구를 사용했다는 내용이 없어 간접 근거에 그칩니다. 공고 키워드에 '대시보드'가 있어 이 회사가 비중 있게 볼 수 있는 항목입니다.",
+          "suggestion": "공정 불량 예측 프로젝트의 결과(불량 유형별 분포, 변수 중요도 등)를 matplotlib이나 seaborn 차트로 정리해 포트폴리오에 넣으세요. 인턴 때 만든 주간 리포트가 의사결정에 어떻게 쓰였는지도 자소서에서 '전달하는 시각화' 관점으로 풀어 보세요."
+        },
+        {
+          "requirement": "Tableau",
+          "strength": "none",
+          "evidence_experience_ids": [],
+          "reasoning": "경험과 스킬 목록 어디에도 Tableau 사용 근거가 없습니다. 다만 우대 사항이고, 공고의 '대시보드' 키워드와 연결되는 항목입니다.",
+          "suggestion": "Tableau Public(무료)으로 공개 제조·품질 데이터셋을 이용해 불량률 추이와 원인 변수를 보여 주는 대시보드를 하나 만들어 링크를 포트폴리오에 넣으세요. 기본 기능은 공식 튜토리얼로 며칠 안에 익힐 수 있습니다."
+        },
+        {
+          "requirement": "정보처리기사 등 관련 자격증",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-05"
+          ],
+          "reasoning": "정보처리기사를 2024.11에 취득해 공고에 예시로 나온 자격증을 그대로 보유하고 있습니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "영어 회화",
+          "strength": "partial",
+          "evidence_experience_ids": [
+            "exp-06"
+          ],
+          "reasoning": "TOEIC 820은 영어 독해·청취 역량의 근거이지만, 말하기 능력을 직접 보여 주지는 않습니다.",
+          "suggestion": "OPIc이나 TOEIC Speaking 시험에 응시해 회화 수준을 공식 점수로 보완하세요. 프로젝트 내용을 1분 분량으로 영어로 설명하는 연습도 면접 대비에 도움이 됩니다."
+        }
+      ],
+      "fit_summary": "필수 요건(전공, Python, SQL, 협업)을 모두 근거 있는 경험으로 충족하며, 특히 공정 불량 예측 프로젝트(exp-02)가 가장 강한 무기입니다. 이 프로젝트는 공정 데이터, 불량 예측, 머신러닝이라는 공고의 핵심 키워드와 정확도 87%, 불량 탐지 시간 40% 단축이라는 결과로 이어집니다. 가장 큰 보완점은 공고에 '대시보드'가 언급된 만큼 Tableau를 포함한 시각화 경험이 부족하다는 점이고, 영어 회화는 TOEIC 점수만으로는 증명이 약합니다. 서류에서는 exp-02를 '수율 개선에 기여할 수 있는 불량 원인 분석 경험'으로 전면에 두고, 시각화 결과물을 하나 추가해 약점을 메우는 전략을 권합니다."
+    },
+    "error": null,
+    "seconds": 23.58,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3481,
+      "output_tokens": 3539,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    }
+  },
+  {
+    "pair": "posting_c_hyundai",
+    "run": 1,
+    "final": {
+      "관련 전공 학사 이상": "strong",
+      "Python": "strong",
+      "R": "none",
+      "데이터 분석 경험": "strong",
+      "SQL": "strong",
+      "커뮤니케이션 능력": "strong",
+      "머신러닝 모델링": "strong",
+      "정보처리기사 등 관련 자격증": "strong",
+      "영어 회화": "partial"
+    },
+    "raw": {
+      "관련 전공 학사 이상": "strong",
+      "Python": "strong",
+      "R": "none",
+      "데이터 분석 경험": "strong",
+      "SQL": "strong",
+      "커뮤니케이션 능력": "strong",
+      "머신러닝 모델링": "strong",
+      "정보처리기사 등 관련 자격증": "strong",
+      "영어 회화": "partial"
+    },
+    "analysis": {
+      "gaps": [
+        {
+          "requirement": "관련 전공 학사 이상",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-01"
+          ],
+          "reasoning": "산업공학과 학사(2021.03~2025.02)로 공고가 예시한 관련 전공에 직접 해당합니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "Python",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02"
+          ],
+          "reasoning": "공정 불량 예측 프로젝트에서 제조 공정 로그를 Python(pandas)으로 전처리하고 랜덤 포레스트 모델까지 구현했습니다. 정확도 87%라는 결과로 활용 수준이 확인됩니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "R",
+          "strength": "none",
+          "evidence_experience_ids": [],
+          "reasoning": "제공된 경험 중 R을 사용한 내용이 없습니다. 다만 공고 원문이 'Python 또는 R'이어서 Python 경험으로 필수 요건은 대체로 충족됩니다.",
+          "suggestion": "자소서와 이력서에서는 R이 아닌 Python 중심으로 분석 역량을 구성하는 편이 안전합니다. 시간이 있다면 보유한 공정 데이터나 공개 데이터셋으로 R의 기본 시각화·집계 결과물을 하나 만들어 '활용 가능' 수준으로 언급할 수 있습니다."
+        },
+        {
+          "requirement": "데이터 분석 경험",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02",
+            "exp-03"
+          ],
+          "reasoning": "공정 불량 예측 프로젝트에서 전처리부터 모델링, 불량 탐지 시간 40% 단축이라는 결과까지 분석 전 과정을 수행했습니다. 인턴십에서도 출고 데이터를 집계하고 리포트를 자동화했습니다. 이 회사가 중시하는 '결함 데이터 원인 분석'과 방향이 맞닿아 있습니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "SQL",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02",
+            "exp-03"
+          ],
+          "reasoning": "프로젝트에서 SQL로 데이터를 추출했고, 인턴십에서도 출고 데이터를 SQL로 집계해 주간 리포트 자동화로 연결했습니다. 서로 다른 두 맥락에서 쓴 경험이라 신뢰도가 높습니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "커뮤니케이션 능력",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-03",
+            "exp-02",
+            "exp-04"
+          ],
+          "reasoning": "인턴십에서 부서 간 요청을 조율해 보고서 양식 통일이라는 결과를 냈고, 4인 프로젝트 팀장과 동아리 신입 15명 교육 경험도 있습니다. 이 회사는 유관 부서 협업을 핵심 키워드로 보므로 부서 간 조율 경험이 특히 유효합니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "머신러닝 모델링",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02"
+          ],
+          "reasoning": "랜덤 포레스트 기반 불량 예측 모델을 직접 구현해 예측 정확도 87%를 달성했습니다. 품질·결함 예측이라는 주제는 이 회사의 공고 키워드와 잘 맞습니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "정보처리기사 등 관련 자격증",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-05"
+          ],
+          "reasoning": "2024.11에 정보처리기사를 취득해 우대 사항에 정확히 해당합니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "영어 회화",
+          "strength": "partial",
+          "evidence_experience_ids": [
+            "exp-06"
+          ],
+          "reasoning": "TOEIC 820은 영어 활용 능력의 간접 근거이지만, 일반적으로 읽기·듣기 중심 시험이라 '회화 가능'을 직접 증명하지는 못합니다.",
+          "suggestion": "공정 불량 예측 프로젝트를 1~2분 분량으로 영어로 설명하는 연습을 하고 녹음해 점검해 보세요. 가능하다면 OPIc 등 말하기 평가에 응시해 회화 근거를 추가하는 것도 방법입니다."
+        }
+      ],
+      "fit_summary": "산업공학 전공에 Python·SQL을 실제로 쓴 공정 불량 예측 프로젝트(정확도 87%, 불량 탐지 시간 40% 단축)가 있어, 공고의 필수 요건과 머신러닝 우대 사항을 모두 뒷받침하는 것이 가장 큰 강점입니다. 인턴십의 부서 간 조율과 리포트 자동화 경험도 유관 부서 협업·리포트라는 공고 키워드와 맞습니다. 보완점은 R 사용 근거가 없다는 것(Python으로 대체 가능)과 영어 회화를 직접 보여줄 근거가 TOEIC 점수뿐이라는 점입니다. 제조 공정 데이터를 다룬 경험이어서 차량 품질·결함 데이터와의 연결은 지원자가 직접 풀어내야 하므로, 서류에서는 '불량 원인 파악 → 개선 효과'의 흐름으로 exp-02를 중심에 두는 전략을 권합니다."
+    },
+    "error": null,
+    "seconds": 23.19,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3645,
+      "output_tokens": 3388,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    }
+  },
+  {
+    "pair": "posting_b",
+    "run": 1,
+    "final": {
+      "마케팅·광고·경영 관련 전공": "none",
+      "Excel": "strong",
+      "데이터 정리·분석 능력": "strong",
+      "커뮤니케이션": "partial",
+      "SNS 계정 운영 경험": "none",
+      "공모전 수상 경력": "none",
+      "영어": "partial",
+      "일본어": "none"
+    },
+    "raw": {
+      "마케팅·광고·경영 관련 전공": "none",
+      "Excel": "strong",
+      "데이터 정리·분석 능력": "strong",
+      "커뮤니케이션": "partial",
+      "SNS 계정 운영 경험": "none",
+      "공모전 수상 경력": "none",
+      "영어": "partial",
+      "일본어": "none"
+    },
+    "analysis": {
+      "gaps": [
+        {
+          "requirement": "마케팅·광고·경영 관련 전공",
+          "strength": "none",
+          "evidence_experience_ids": [],
+          "reasoning": "전공이 산업공학과(exp-01)로 마케팅·광고·경영 전공으로 명시된 경험은 없습니다. 이 요건은 전공 기재에 따른 것이라 다른 경험이 직접 대체하기는 어렵습니다.",
+          "suggestion": "자소서에서 산업공학의 경영·데이터 기반 의사결정 관점을 마케팅 성과 분석 직무와 연결해 설명하세요. 마케팅 관련 수업이나 교육 이수 내역이 있다면 함께 정리해 전공 공백을 보완하세요."
+        },
+        {
+          "requirement": "Excel",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-03"
+          ],
+          "reasoning": "데이터팀 인턴 경험에서 출고 데이터를 엑셀과 SQL로 집계하고 주간 리포트를 자동화했으며, 보고서 양식 통일이라는 결과가 있습니다. 실무에서 직접 사용한 근거입니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "데이터 정리·분석 능력",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02",
+            "exp-03",
+            "exp-04"
+          ],
+          "reasoning": "공정 불량 예측 프로젝트에서 pandas 전처리와 SQL 추출로 예측 정확도 87%, 불량 탐지 시간 40% 단축을 기록했고, 인턴에서도 데이터 집계와 리포트 자동화를 수행했습니다. 성과 분석과 데이터 분석을 핵심 키워드로 보는 공고 특성상 가장 직접적인 강점입니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "커뮤니케이션",
+          "strength": "partial",
+          "evidence_experience_ids": [
+            "exp-02",
+            "exp-03",
+            "exp-04"
+          ],
+          "reasoning": "인턴 중 부서 간 요청 조율, 동아리 신입 부원 15명 교육, 4인 팀 프로젝트 팀장 경험이 있어 소통 경험은 확인됩니다. 다만 조율 결과나 갈등 해결 같은 구체적 성과가 기록되어 있지 않아 증명력이 다소 약합니다.",
+          "suggestion": "부서 간 조율 경험에서 누구의 어떤 요청을 어떻게 정리했고 어떤 변화가 있었는지 한두 문장으로 구체화하세요. 데이터 결과를 비전공자에게 쉽게 전달한 사례가 있다면 그 점을 부각하세요."
+        },
+        {
+          "requirement": "SNS 계정 운영 경험",
+          "strength": "none",
+          "evidence_experience_ids": [],
+          "reasoning": "제출된 경험 중 SNS 계정이나 콘텐츠를 운영한 내용은 없습니다. 공고가 SNS와 콘텐츠 운영을 핵심 키워드로 두고 있어 우대 항목이지만 차이가 눈에 띌 수 있습니다.",
+          "suggestion": "개인 또는 동아리 계정을 하나 골라 4주간 주제를 정해 게시물을 올리고, 도달·반응 지표를 간단히 정리한 결과물을 만드세요. 이미 운영한 계정이 있다면 경험 항목에 추가하세요."
+        },
+        {
+          "requirement": "공모전 수상 경력",
+          "strength": "none",
+          "evidence_experience_ids": [],
+          "reasoning": "공모전 참여나 수상 내역이 입력된 경험에 없습니다.",
+          "suggestion": "마감이 가까운 마케팅·데이터 분석 공모전 중 1건에 소규모로 참여해 제출 경험을 쌓으세요. 수상이 어렵다면 공모전 수준의 캠페인 기획서를 직접 작성해 포트폴리오로 활용하세요."
+        },
+        {
+          "requirement": "영어",
+          "strength": "partial",
+          "evidence_experience_ids": [
+            "exp-06"
+          ],
+          "reasoning": "TOEIC 820점으로 영어 능력의 기본 근거는 있습니다. 다만 시험 기간이 기재되어 있지 않고 실제 업무 활용 경험은 확인되지 않습니다.",
+          "suggestion": "TOEIC 취득 시점을 명시하고, 영문 자료를 읽거나 해외 브랜드 캠페인 사례를 요약한 경험이 있다면 함께 기재하세요."
+        },
+        {
+          "requirement": "일본어",
+          "strength": "none",
+          "evidence_experience_ids": [],
+          "reasoning": "일본어 관련 자격이나 경험이 입력에 없습니다. 공고가 영어 또는 일본어로 제시하고 있어 영어로 충족할 여지가 있습니다.",
+          "suggestion": "영어 증빙을 중심으로 서류를 구성하고, 일본어는 지원 요건이 아니라면 굳이 보완하지 않아도 됩니다."
+        }
+      ],
+      "fit_summary": "데이터 정리·분석과 Excel 영역은 공정 불량 예측 프로젝트(정확도 87%, 탐지 시간 40% 단축)와 데이터팀 인턴 경험으로 강하게 증명됩니다. 반면 마케팅 관련 전공이 아니고 SNS 운영과 공모전 경험이 없어, 브랜드 마케팅 직무와의 연결고리가 가장 큰 보완점입니다. 서류에서는 성과 분석과 데이터 분석 역량을 전면에 내세우고, 마케팅 관련 소규모 결과물(SNS 운영 기록이나 캠페인 기획서)을 추가해 직무 관심을 보여주는 전략이 효과적입니다."
+    },
+    "error": null,
+    "seconds": 14.48,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 2928,
+      "output_tokens": 2135,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    }
+  },
+  {
+    "pair": "posting_a",
+    "run": 2,
+    "final": {
+      "통계·산업공학·컴퓨터공학 등 관련 전공 학사 이상": "strong",
+      "Python": "strong",
+      "SQL": "strong",
+      "커뮤니케이션 및 협업 조율": "strong",
+      "머신러닝 모델링": "strong",
+      "데이터 시각화": "none",
+      "Tableau": "none",
+      "정보처리기사 등 관련 자격증": "strong",
+      "영어 회화": "partial"
+    },
+    "raw": {
+      "통계·산업공학·컴퓨터공학 등 관련 전공 학사 이상": "strong",
+      "Python": "strong",
+      "SQL": "strong",
+      "커뮤니케이션 및 협업 조율": "strong",
+      "머신러닝 모델링": "strong",
+      "데이터 시각화": "none",
+      "Tableau": "none",
+      "정보처리기사 등 관련 자격증": "strong",
+      "영어 회화": "partial"
+    },
+    "analysis": {
+      "gaps": [
+        {
+          "requirement": "통계·산업공학·컴퓨터공학 등 관련 전공 학사 이상",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-01"
+          ],
+          "reasoning": "산업공학과 학사(2021.03~2025.02)는 공고가 명시한 전공 중 하나에 직접 해당합니다. 공정 불량 예측 프로젝트(exp-02)가 전공과 이어지는 실전 경험이어서 공정 데이터 직무와도 잘 맞습니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "Python",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02"
+          ],
+          "reasoning": "제조 공정 로그 데이터를 Python(pandas)으로 전처리하고 랜덤 포레스트 모델까지 구현했으며, 정확도 87%라는 결과가 있습니다. 공고의 핵심 키워드인 '공정 데이터' 분석과 직접 연결되는 경험입니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "SQL",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02",
+            "exp-03"
+          ],
+          "reasoning": "공정 불량 예측 프로젝트에서 SQL로 데이터를 추출했고, 물류 인턴에서도 출고 데이터를 SQL로 집계해 주간 리포트 자동화로 이어갔습니다. 학업과 실무 환경 양쪽에서 쓴 근거가 있습니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "커뮤니케이션 및 협업 조율",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-03",
+            "exp-02"
+          ],
+          "reasoning": "인턴 때 부서 간 요청을 조율했고 보고서 양식 통일이라는 결과가 남았습니다. 4인 프로젝트 팀장 경험(exp-02)도 협업 역량을 뒷받침합니다. 이 회사는 '부서 간 협업'을 핵심 키워드로 두므로, 어떤 이해관계를 어떻게 조율했는지까지 자소서에 구체적으로 쓰면 더 강해집니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "머신러닝 모델링",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02"
+          ],
+          "reasoning": "랜덤 포레스트 기반 불량 예측 모델을 구현해 정확도 87%, 불량 탐지 시간 40% 단축이라는 결과를 냈습니다. 수율 개선과 불량 원인 분석을 중시하는 공고 방향과 잘 맞습니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "데이터 시각화",
+          "strength": "none",
+          "evidence_experience_ids": [],
+          "reasoning": "경험 항목에 시각화 도구나 차트·대시보드를 만든 기록이 없습니다. 주간 리포트 자동화(exp-03)는 집계·보고 자동화이지 시각화 근거로 보기는 어렵습니다. 공고 키워드에 '대시보드'가 있어 비교적 눈에 띄는 공백입니다.",
+          "suggestion": "공정 불량 예측 프로젝트(exp-02) 데이터로 불량 유형·공정 구간별 추이를 보여주는 시각화(matplotlib/seaborn 또는 Plotly)를 몇 장 만들어 포트폴리오에 추가하세요. 그 결과를 한 장짜리 대시보드 형태로 묶으면 더 좋습니다."
+        },
+        {
+          "requirement": "Tableau",
+          "strength": "none",
+          "evidence_experience_ids": [],
+          "reasoning": "Tableau를 사용한 경험이 입력 자료에 없습니다. 우대 사항이라 결정적 결격은 아니지만, 대시보드를 중시하는 공고 맥락에서는 있으면 차별화됩니다.",
+          "suggestion": "Tableau Public(무료)으로 공개 제조·품질 데이터나 보유 프로젝트의 비식별 데이터를 시각화한 대시보드를 1개 만들어 링크를 이력서에 첨부하세요."
+        },
+        {
+          "requirement": "정보처리기사 등 관련 자격증",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-05"
+          ],
+          "reasoning": "정보처리기사를 2024.11에 취득해 공고가 예시로 든 자격증을 그대로 충족합니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "영어 회화",
+          "strength": "partial",
+          "evidence_experience_ids": [
+            "exp-06"
+          ],
+          "reasoning": "TOEIC 820은 영어 기초 역량을 보여주지만 읽기·듣기 중심 시험이라 회화 능력의 직접 근거는 아닙니다. 말하기 경험이나 점수는 입력에 없습니다.",
+          "suggestion": "OPIc이나 TOEIC Speaking에 응시해 말하기 공인 성적을 확보하세요. 어렵다면 프로젝트 성과를 영어로 1분 정도 설명하는 연습을 해 두고, 면접에서 영어 질문이 나올 때를 대비하세요."
+        }
+      ],
+      "fit_summary": "필수 요건(관련 전공, Python, SQL, 협업 조율)을 모두 경험으로 증명할 수 있고, 특히 공정 불량 예측 프로젝트(exp-02)가 Python·SQL·머신러닝을 한 번에 보여주는 가장 강한 무기입니다. 여기에 정보처리기사와 산업공학 전공이 더해져 공정 데이터·불량 분석 직무와 방향이 잘 맞습니다. 가장 큰 보완점은 시각화·Tableau 경험이 없다는 점(공고 키워드 '대시보드')과 영어 회화를 입증할 말하기 근거가 약하다는 점입니다. 서류에서는 exp-02를 중심에 두고 정확도 87%, 불량 탐지 시간 40% 단축을 앞세우되, 지원 전에 이 프로젝트 데이터로 만든 대시보드 하나를 추가해 공백을 메우는 전략을 추천합니다."
+    },
+    "error": null,
+    "seconds": 21.55,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3481,
+      "output_tokens": 3256,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    }
+  },
+  {
+    "pair": "posting_c_hyundai",
+    "run": 2,
+    "final": {
+      "관련 전공 학사 이상": "strong",
+      "Python": "strong",
+      "R": "none",
+      "데이터 분석 경험": "strong",
+      "SQL": "strong",
+      "커뮤니케이션 능력": "partial",
+      "머신러닝 모델링": "strong",
+      "정보처리기사 등 관련 자격증": "strong",
+      "영어 회화": "partial"
+    },
+    "raw": {
+      "관련 전공 학사 이상": "strong",
+      "Python": "strong",
+      "R": "none",
+      "데이터 분석 경험": "strong",
+      "SQL": "strong",
+      "커뮤니케이션 능력": "partial",
+      "머신러닝 모델링": "strong",
+      "정보처리기사 등 관련 자격증": "strong",
+      "영어 회화": "partial"
+    },
+    "analysis": {
+      "gaps": [
+        {
+          "requirement": "관련 전공 학사 이상",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-01"
+          ],
+          "reasoning": "산업공학과 학사(2021.03 - 2025.02)로, 공고가 예시로 든 산업공학 전공에 해당합니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "Python",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02"
+          ],
+          "reasoning": "공정 불량 예측 프로젝트에서 제조 공정 로그를 Python(pandas)으로 전처리하고 예측 모델을 구현해 정확도 87%를 달성했습니다. 이 회사가 중시하는 결함 데이터 분석과 맞닿아 있습니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "R",
+          "strength": "none",
+          "evidence_experience_ids": [],
+          "reasoning": "입력된 경험에는 R 사용 근거가 없습니다. 다만 공고 원문이 'Python 또는 R'이므로 Python 경험으로 요건을 충족할 수 있어 감점 요인은 크지 않습니다.",
+          "suggestion": "자소서와 이력서에서는 R이 아닌 Python 중심으로 서술하세요. 여유가 있다면 보유한 불량 데이터 분석 일부를 R의 기본 시각화·통계 함수로 다시 해보고 결과를 한 장으로 정리해 두는 정도면 충분합니다."
+        },
+        {
+          "requirement": "데이터 분석 경험",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02",
+            "exp-04"
+          ],
+          "reasoning": "공정 불량 예측 프로젝트에서 데이터 전처리부터 모델링까지 수행해 정확도 87%, 불량 탐지 시간 40% 단축이라는 결과를 냈습니다. 데이터 분석 동아리에서 스터디 12회를 기획·진행한 경험이 이를 뒷받침합니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "SQL",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02",
+            "exp-03"
+          ],
+          "reasoning": "프로젝트에서는 SQL로 공정 데이터를 추출했고, 물류 데이터팀 인턴에서는 출고 데이터를 SQL로 집계해 주간 리포트를 자동화했습니다. 두 경험 모두 실무형 데이터 추출·집계 근거입니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "커뮤니케이션 능력",
+          "strength": "partial",
+          "evidence_experience_ids": [
+            "exp-02",
+            "exp-03",
+            "exp-04"
+          ],
+          "reasoning": "인턴에서 부서 간 요청을 조율하고 보고서 양식을 통일했으며, 4인 팀의 팀장과 신입 부원 15명 교육 경험도 있습니다. 다만 의견이 엇갈린 상황을 어떻게 조율했는지는 기록에 없어 '협업하며 의견을 조율'했다는 근거로는 간접적입니다. 이 회사는 유관 부서 협업을 핵심 키워드로 보므로 구체화가 필요합니다.",
+          "suggestion": "인턴의 부서 간 요청 조율과 팀장 경험 중 하나를 골라 '누구와 무엇이 달랐고, 어떻게 합의했고, 결과가 어땠는지'를 3줄로 정리해 두세요. 프로젝트에서 팀원 간 역할이나 일정을 조율한 사례를 추가로 찾아보는 것도 좋습니다."
+        },
+        {
+          "requirement": "머신러닝 모델링",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02"
+          ],
+          "reasoning": "랜덤 포레스트 기반 불량 예측 모델을 구현해 예측 정확도 87%를 달성했습니다. 품질·결함 데이터를 다루는 이 공고 방향과 직접 연결되는 경험입니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "정보처리기사 등 관련 자격증",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-05"
+          ],
+          "reasoning": "2024.11에 정보처리기사를 취득해 우대 사항에 정확히 부합합니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "영어 회화",
+          "strength": "partial",
+          "evidence_experience_ids": [
+            "exp-06"
+          ],
+          "reasoning": "TOEIC 820은 영어 기초 역량을 보여 주지만, 일반적으로 TOEIC은 듣기·읽기 중심 시험이라 회화 능력의 직접 근거로는 부족합니다.",
+          "suggestion": "OPIc 같은 말하기 시험에 응시해 공식 등급을 확보하거나, 프로젝트 성과를 영어로 1~2분 설명하는 연습을 해 두세요."
+        }
+      ],
+      "fit_summary": "가장 강한 무기는 공정 불량 예측 프로젝트(exp-02)입니다. Python·SQL·머신러닝을 한 프로젝트에서 모두 사용했고, 정확도 87%와 불량 탐지 시간 40% 단축이라는 결과가 있어 결함 데이터 분석·원인 분석을 요구하는 공고와 잘 맞습니다. 산업공학 전공, 인턴의 SQL 집계 경험, 정보처리기사도 필수·우대 요건을 탄탄히 받쳐 줍니다. 보완할 점은 의견 조율 사례가 구체적이지 않은 커뮤니케이션 근거와, TOEIC 외에 회화를 보여 줄 근거가 없는 영어입니다. R은 공고가 'Python 또는 R'이라 큰 문제가 아닙니다. 서류는 exp-02를 중심에 두고, 인턴의 부서 간 조율 경험을 협업 사례로 덧붙이는 구성을 권합니다."
+    },
+    "error": null,
+    "seconds": 24.79,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3645,
+      "output_tokens": 3558,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    }
+  },
+  {
+    "pair": "posting_b",
+    "run": 2,
+    "final": {
+      "마케팅·광고·경영 관련 전공": "partial",
+      "Excel": "strong",
+      "데이터 정리·분석 능력": "strong",
+      "커뮤니케이션": "strong",
+      "SNS 계정 운영 경험": "none",
+      "공모전 수상 경력": "none",
+      "영어": "strong",
+      "일본어": "none"
+    },
+    "raw": {
+      "마케팅·광고·경영 관련 전공": "partial",
+      "Excel": "strong",
+      "데이터 정리·분석 능력": "strong",
+      "커뮤니케이션": "strong",
+      "SNS 계정 운영 경험": "none",
+      "공모전 수상 경력": "none",
+      "영어": "strong",
+      "일본어": "none"
+    },
+    "analysis": {
+      "gaps": [
+        {
+          "requirement": "마케팅·광고·경영 관련 전공",
+          "strength": "partial",
+          "evidence_experience_ids": [
+            "exp-01"
+          ],
+          "reasoning": "전공은 산업공학과(exp-01)로 공고가 명시한 마케팅·광고·경영 전공과는 다릅니다. 일반적으로 산업공학은 경영과 맞닿은 영역을 다루지만, 입력 자료만으로는 경영·마케팅 관련 이수 과목을 확인할 수 없습니다.",
+          "suggestion": "이수 과목 중 경영·통계·의사결정 관련 과목이 있으면 이력서에 구체적으로 적어 주세요. 자소서에서는 데이터 분석 경험(exp-02, exp-03)을 '데이터로 의사결정을 돕는 마케터'라는 관점으로 연결하면 전공 차이를 줄일 수 있습니다."
+        },
+        {
+          "requirement": "Excel",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-03"
+          ],
+          "reasoning": "물류 데이터팀 인턴(exp-03)에서 출고 데이터를 엑셀과 SQL로 집계하고 주간 리포트를 자동화해 보고서 양식을 통일했습니다. 실무에서 직접 사용한 행동과 결과가 모두 확인됩니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "데이터 정리·분석 능력",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02",
+            "exp-03",
+            "exp-04"
+          ],
+          "reasoning": "공정 불량 예측 프로젝트(exp-02)에서 pandas 전처리와 SQL 추출, 모델링으로 예측 정확도 87%와 불량 탐지 시간 40% 단축이라는 결과를 냈고, 인턴(exp-03)과 데이터 분석 동아리(exp-04)에서도 데이터를 다뤘습니다. 이 회사는 성과 분석과 데이터 분석을 핵심 키워드로 두고 있어 가장 돋보이는 강점입니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "커뮤니케이션",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-03",
+            "exp-04",
+            "exp-02"
+          ],
+          "reasoning": "인턴(exp-03)에서 부서 간 요청을 조율해 보고서 양식을 통일했고, 동아리(exp-04)에서 신입 부원 15명을 교육하며 스터디 12회를 진행했습니다. 4인 팀의 팀장 경험(exp-02)도 협업 근거가 됩니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "SNS 계정 운영 경험",
+          "strength": "none",
+          "evidence_experience_ids": [],
+          "reasoning": "입력된 경험 중 SNS 계정이나 콘텐츠를 운영한 내용은 없습니다. 이 회사는 SNS와 콘텐츠 운영을 핵심 키워드로 두고 있어 우대 항목이지만 눈에 띄는 공백입니다.",
+          "suggestion": "인스타그램이나 블로그 계정을 만들어 보유 프로젝트(exp-02 등)를 주제로 2~3주간 콘텐츠를 올리고, 게시물별 반응(조회·저장·댓글)을 엑셀로 정리해 보세요. 지원 브랜드의 SNS 채널 3~4개를 비교 분석한 1장짜리 리포트를 만드는 것도 데이터 역량과 연결되는 방법입니다."
+        },
+        {
+          "requirement": "공모전 수상 경력",
+          "strength": "none",
+          "evidence_experience_ids": [],
+          "reasoning": "입력된 경험에는 공모전 참여나 수상 내역이 없습니다.",
+          "suggestion": "우대 사항이라 수상이 없어도 지원은 가능합니다. 지원 브랜드의 신제품을 가정한 캠페인 기획안(타깃, 채널, 성과 지표 포함)을 1~2장으로 만들어 수상 경력을 대체하는 결과물로 준비해 보세요."
+        },
+        {
+          "requirement": "영어",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-06"
+          ],
+          "reasoning": "TOEIC 820점(exp-06)이 확인되어 '영어 또는 일본어 가능자' 조건을 영어로 충족합니다. 다만 취득일이 입력에 없으므로 이력서에 취득 시점을 명시하는 것이 좋습니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "일본어",
+          "strength": "none",
+          "evidence_experience_ids": [],
+          "reasoning": "일본어 관련 경험이나 자격은 입력에 없습니다. 다만 공고가 '영어 또는 일본어'로 둘 중 하나를 요구하므로 영어(exp-06)로 충족됩니다.",
+          "suggestion": "공고 조건상 별도 학습은 필요하지 않습니다. 일본어 준비에 시간을 쓰기보다 영어를 실제로 활용한 경험(해외 자료 분석 등)이 있으면 한 줄 추가하는 편이 효율적입니다."
+        }
+      ],
+      "fit_summary": "Excel·SQL·Python을 활용한 데이터 정리·분석 경험(exp-02, exp-03)과 수치로 증명되는 성과가 가장 큰 무기이고, 부서 간 조율과 교육 경험(exp-03, exp-04)으로 커뮤니케이션도 뒷받침됩니다. 반면 전공이 산업공학이고 SNS 운영, 공모전 등 마케팅 직접 경험이 없다는 점이 가장 큰 보완점입니다. 서류에서는 '데이터로 캠페인 성과를 분석하고 개선하는 사람'이라는 방향으로 기존 경험을 재해석하고, 작은 SNS 운영 기록이나 캠페인 기획안으로 마케팅 접점을 보여 주는 전략이 현실적입니다."
+    },
+    "error": null,
+    "seconds": 26.9,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 2928,
+      "output_tokens": 3910,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    }
+  },
+  {
+    "pair": "posting_a",
+    "run": 3,
+    "final": {
+      "통계·산업공학·컴퓨터공학 등 관련 전공 학사 이상": "strong",
+      "Python": "strong",
+      "SQL": "strong",
+      "커뮤니케이션 및 협업 조율": "partial",
+      "머신러닝 모델링": "strong",
+      "데이터 시각화": "none",
+      "Tableau": "none",
+      "정보처리기사 등 관련 자격증": "strong",
+      "영어 회화": "partial"
+    },
+    "raw": {
+      "통계·산업공학·컴퓨터공학 등 관련 전공 학사 이상": "strong",
+      "Python": "strong",
+      "SQL": "strong",
+      "커뮤니케이션 및 협업 조율": "partial",
+      "머신러닝 모델링": "strong",
+      "데이터 시각화": "none",
+      "Tableau": "none",
+      "정보처리기사 등 관련 자격증": "strong",
+      "영어 회화": "partial"
+    },
+    "analysis": {
+      "gaps": [
+        {
+          "requirement": "통계·산업공학·컴퓨터공학 등 관련 전공 학사 이상",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-01"
+          ],
+          "reasoning": "가상대학교 산업공학과 학사(2021.03 - 2025.02)로, 공고가 명시한 전공 요건에 직접 해당합니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "Python",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02"
+          ],
+          "reasoning": "공정 불량 예측 프로젝트에서 제조 공정 로그를 Python(pandas)으로 전처리하고 랜덤 포레스트 모델까지 구현했습니다. 정확도 87%라는 결과가 있어 공고의 '공정 데이터' 분석 맥락과 직접 연결됩니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "SQL",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02",
+            "exp-03"
+          ],
+          "reasoning": "프로젝트에서 SQL로 데이터를 추출했고, 물류 데이터팀 인턴에서도 출고 데이터를 SQL로 집계해 주간 리포트 자동화로 연결했습니다. 학업과 실무 환경 양쪽에서 사용한 근거가 있습니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "커뮤니케이션 및 협업 조율",
+          "strength": "partial",
+          "evidence_experience_ids": [
+            "exp-03",
+            "exp-02",
+            "exp-04"
+          ],
+          "reasoning": "인턴에서 '부서 간 요청 조율'을 수행해 보고서 양식 통일이라는 결과를 냈고, 4인 팀 팀장과 신입 부원 15명 교육 경험도 있습니다. 다만 인턴은 2개월이고 누구와 어떤 의견 차이를 어떻게 조율했는지는 자료에 드러나지 않아 깊이는 확인이 어렵습니다. 이 회사는 공고 키워드에 '부서 간 협업'을 포함하므로 중요하게 볼 항목입니다.",
+          "suggestion": "인턴 중 보고서 양식을 통일한 과정을 '이해관계가 다른 부서 → 조율 방식 → 결과' 순서로 구체적인 사례 하나로 정리해 자소서에 쓰세요. 팀장 경험에서 팀원 의견이 갈렸던 순간이 있었다면 함께 정리해 두면 좋습니다."
+        },
+        {
+          "requirement": "머신러닝 모델링",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02"
+          ],
+          "reasoning": "랜덤 포레스트 기반 불량 예측 모델을 구현해 예측 정확도 87%, 기존 수작업 점검 대비 불량 탐지 시간 40% 단축이라는 결과를 냈습니다. 공고의 '불량 원인 분석', '머신러닝' 키워드와 직접 맞닿는 경험입니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "데이터 시각화",
+          "strength": "none",
+          "evidence_experience_ids": [],
+          "reasoning": "자료에 시각화 도구나 라이브러리를 사용한 기록이 없습니다. 주간 리포트 자동화는 시각화로 확인되지 않아 근거로 보지 않았습니다. 공고에 '대시보드' 키워드가 있어 이 회사는 중요하게 볼 수 있습니다.",
+          "suggestion": "공정 불량 예측 프로젝트의 데이터나 결과로 matplotlib/seaborn 차트(불량 유형별 분포, 변수별 중요도 등)를 만들어 포트폴리오에 추가하세요. 차트가 어떤 인사이트로 이어졌는지 한 줄씩 적어 두면 좋습니다."
+        },
+        {
+          "requirement": "Tableau",
+          "strength": "none",
+          "evidence_experience_ids": [],
+          "reasoning": "Tableau 사용 경험이 자료에 없습니다. 우대 사항이므로 필수 요건 충족에는 영향이 적지만, 공고의 '대시보드' 키워드와 연결되는 역량입니다.",
+          "suggestion": "Tableau Public(무료)으로 공개 제조·품질 데이터나 기존 프로젝트 결과를 소규모 대시보드 1개로 만들어 링크를 포트폴리오에 넣으세요."
+        },
+        {
+          "requirement": "정보처리기사 등 관련 자격증",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-05"
+          ],
+          "reasoning": "정보처리기사를 2024.11에 취득해 공고가 예시로 든 자격증을 그대로 보유하고 있습니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "영어 회화",
+          "strength": "partial",
+          "evidence_experience_ids": [
+            "exp-06"
+          ],
+          "reasoning": "TOEIC 820점으로 영어 기초 역량은 확인되지만, 일반적으로 TOEIC은 말하기 능력을 직접 보여주지 않아 회화 가능 여부의 근거로는 간접적입니다.",
+          "suggestion": "공정 불량 예측 프로젝트를 영어로 1~2분 설명하는 연습을 녹음해 보세요. OPIc 등 말하기 시험 응시를 검토할 수도 있습니다."
+        }
+      ],
+      "fit_summary": "필수 요건 중 전공, Python, SQL은 증거가 분명하고, 특히 제조 공정 로그 기반 불량 예측 프로젝트(exp-02)는 공고의 공정 데이터, 불량 분석, 머신러닝 키워드와 직접 맞닿는 가장 강한 무기입니다. 정보처리기사 취득과 SQL 실무 사용(인턴)도 신뢰도를 더해 줍니다. 가장 큰 보완점은 '대시보드' 키워드에 비해 시각화·Tableau 경험이 없다는 점이고, 부서 간 협업도 사례의 구체성이 아쉽습니다. 서류에서는 exp-02를 중심에 두고 수치 성과를 앞세우되, 인턴의 부서 간 조율을 구체적 사례로 풀고 시각화 결과물 1개를 보강하는 전략을 권합니다."
+    },
+    "error": null,
+    "seconds": 24.61,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3481,
+      "output_tokens": 3715,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    }
+  },
+  {
+    "pair": "posting_c_hyundai",
+    "run": 3,
+    "final": {
+      "관련 전공 학사 이상": "strong",
+      "Python": "strong",
+      "R": "none",
+      "데이터 분석 경험": "strong",
+      "SQL": "strong",
+      "커뮤니케이션 능력": "partial",
+      "머신러닝 모델링": "strong",
+      "정보처리기사 등 관련 자격증": "strong",
+      "영어 회화": "partial"
+    },
+    "raw": {
+      "관련 전공 학사 이상": "strong",
+      "Python": "strong",
+      "R": "none",
+      "데이터 분석 경험": "strong",
+      "SQL": "strong",
+      "커뮤니케이션 능력": "partial",
+      "머신러닝 모델링": "strong",
+      "정보처리기사 등 관련 자격증": "strong",
+      "영어 회화": "partial"
+    },
+    "analysis": {
+      "gaps": [
+        {
+          "requirement": "관련 전공 학사 이상",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-01"
+          ],
+          "reasoning": "가상대학교 산업공학과 학사(2021.03~2025.02)로 공고가 예시로 든 산업공학 전공 요건을 직접 충족합니다. 차량 품질·결함 데이터를 다루는 직무 맥락에서도 전공 연관성이 높습니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "Python",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02"
+          ],
+          "reasoning": "공정 불량 예측 모델 프로젝트에서 제조 공정 로그를 Python(pandas)으로 전처리하고 모델을 구현해 예측 정확도 87%라는 결과까지 냈습니다. 결함 데이터 분석을 중시하는 이 회사의 공고 키워드와 잘 맞습니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "R",
+          "strength": "none",
+          "evidence_experience_ids": [],
+          "reasoning": "입력된 경험 중 R을 사용했다는 근거가 없습니다. 다만 공고 문구가 'Python 또는 R'이라 Python 근거로 요건 자체는 충족될 가능성이 높아 치명적인 공백은 아닙니다.",
+          "suggestion": "자소서·이력서에서는 R 대신 Python 중심 역량을 앞세우세요. 여유가 있다면 기존 불량 예측 데이터의 일부를 R로 기초 통계·시각화해 보는 작은 결과물을 만들어 두는 것도 방법입니다."
+        },
+        {
+          "requirement": "데이터 분석 경험",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02",
+            "exp-03"
+          ],
+          "reasoning": "공정 불량 예측 프로젝트에서 로그 데이터 전처리부터 모델링, 불량 탐지 시간 40% 단축까지 수행했고, 인턴에서는 출고 데이터를 SQL로 집계해 리포트를 자동화했습니다. 프로젝트와 실무 양쪽에서 행동과 결과가 확인됩니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "SQL",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02",
+            "exp-03"
+          ],
+          "reasoning": "프로젝트에서 SQL로 데이터를 추출했고 인턴 경험에서도 출고 데이터를 SQL로 집계해 주간 리포트 자동화에 활용했습니다. 서로 다른 두 맥락에서 사용한 점이 강점입니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "커뮤니케이션 능력",
+          "strength": "partial",
+          "evidence_experience_ids": [
+            "exp-02",
+            "exp-03",
+            "exp-04"
+          ],
+          "reasoning": "인턴 때 부서 간 요청을 조율했고, 4인 팀 프로젝트의 팀장을 맡았으며, 동아리에서 신입 부원 15명을 교육한 경험이 있습니다. 다만 의견 충돌을 조율해 결론을 낸 구체적 사례나 결과가 적혀 있지 않아 간접적인 근거에 그칩니다. 유관 부서 협업을 중시하는 공고 특성상 보강이 필요합니다.",
+          "suggestion": "인턴의 '부서 간 요청 조율' 경험을 상황-이견-조율 방식-결과 순서로 한 사례만 구체화해 보세요. 팀장으로서 팀원 의견을 정리해 방향을 정한 장면도 하나 골라 함께 정리하면 좋습니다."
+        },
+        {
+          "requirement": "머신러닝 모델링",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02"
+          ],
+          "reasoning": "랜덤 포레스트 기반 불량 예측 모델을 직접 구현해 예측 정확도 87%를 달성했습니다. 품질·결함 예측이라는 직무 맥락과 직접 연결되는 경험입니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "정보처리기사 등 관련 자격증",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-05"
+          ],
+          "reasoning": "2024.11에 정보처리기사를 취득해 공고가 예시로 든 자격증을 그대로 보유하고 있습니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "영어 회화",
+          "strength": "partial",
+          "evidence_experience_ids": [
+            "exp-06"
+          ],
+          "reasoning": "TOEIC 820은 영어 독해·청취 역량을 보여주지만 회화 능력을 직접 증명하지는 않습니다. 취득 시기도 입력에 없습니다.",
+          "suggestion": "OPIc 등 말하기 평가를 응시하거나, 영어로 프로젝트를 설명하는 1~2분 분량의 말하기를 연습해 면접에서 보여줄 수 있도록 준비하세요."
+        }
+      ],
+      "fit_summary": "산업공학 전공, Python·SQL 기반 불량 예측 프로젝트(정확도 87%, 불량 탐지 시간 40% 단축), 랜덤 포레스트 모델링 경험이 차량 품질·결함 데이터 분석이라는 공고 핵심 키워드와 직접 맞닿아 있는 가장 큰 무기입니다. 인턴의 SQL 집계와 리포트 자동화 경험, 정보처리기사 자격도 필수·우대 요건을 탄탄하게 뒷받침합니다. 보완할 점은 유관 부서 협업을 보여줄 구체적인 조율 사례가 부족하다는 것과 영어 회화를 증명할 근거가 TOEIC 점수뿐이라는 점입니다. 서류에서는 불량 예측 프로젝트를 중심에 두고 인턴의 부서 간 조율 사례를 협업 근거로 연결하는 전략을 권합니다."
+    },
+    "error": null,
+    "seconds": 13.78,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3645,
+      "output_tokens": 2041,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    }
+  },
+  {
+    "pair": "posting_b",
+    "run": 3,
+    "final": {
+      "마케팅·광고·경영 관련 전공": "partial",
+      "Excel": "strong",
+      "데이터 정리·분석 능력": "strong",
+      "커뮤니케이션": "strong",
+      "SNS 계정 운영 경험": "none",
+      "공모전 수상 경력": "none",
+      "영어": "partial",
+      "일본어": "none"
+    },
+    "raw": {
+      "마케팅·광고·경영 관련 전공": "partial",
+      "Excel": "strong",
+      "데이터 정리·분석 능력": "strong",
+      "커뮤니케이션": "strong",
+      "SNS 계정 운영 경험": "none",
+      "공모전 수상 경력": "none",
+      "영어": "partial",
+      "일본어": "none"
+    },
+    "analysis": {
+      "gaps": [
+        {
+          "requirement": "마케팅·광고·경영 관련 전공",
+          "strength": "partial",
+          "evidence_experience_ids": [
+            "exp-01"
+          ],
+          "reasoning": "전공은 산업공학과(exp-01)로, 공고가 명시한 마케팅·광고·경영 전공은 아닙니다. 일반적으로 산업공학은 경영과 인접한 분야로 해석될 여지가 있지만, 입력 자료에는 경영·마케팅 관련 이수 내용이 없어 전공 자체만으로는 간접적인 근거입니다.",
+          "suggestion": "산업공학 수강 과목 중 경영·운영·통계 등 마케팅 의사결정과 연결되는 과목이 있다면 정리해 자소서에서 '데이터 기반으로 시장과 성과를 해석하는 관점'으로 풀어 보세요. 마케팅 기초 온라인 강의를 수료해 관심과 기초 지식을 보완하는 방법도 있습니다."
+        },
+        {
+          "requirement": "Excel",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-03"
+          ],
+          "reasoning": "데이터팀 인턴(exp-03)에서 출고 데이터를 엑셀과 SQL로 집계하고 주간 리포트를 자동화했으며 보고서 양식도 통일했습니다. 실무에서 직접 사용하고 결과물로 이어진 경험입니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "데이터 정리·분석 능력",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02",
+            "exp-03",
+            "exp-04"
+          ],
+          "reasoning": "공정 불량 예측 프로젝트(exp-02)에서 Python(pandas)과 SQL로 데이터를 전처리·추출해 예측 정확도 87%와 불량 탐지 시간 40% 단축을 만들었고, 인턴(exp-03)에서도 데이터 집계와 리포트 자동화를 했습니다. 이 회사는 성과 분석과 데이터 분석을 핵심 키워드로 두고 있어 가장 직접적인 강점입니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "커뮤니케이션",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-03",
+            "exp-04"
+          ],
+          "reasoning": "인턴(exp-03)에서 부서 간 요청을 조율하고 보고서 양식을 통일했으며, 동아리(exp-04)에서는 스터디 12회를 기획·진행하고 신입 부원 15명을 교육했습니다. 조율과 전달 역할을 반복해서 수행한 근거입니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "SNS 계정 운영 경험",
+          "strength": "none",
+          "evidence_experience_ids": [],
+          "reasoning": "입력된 경험 중 SNS 계정이나 콘텐츠를 운영한 내용이 없습니다. 이 공고는 SNS와 콘텐츠 운영을 핵심 키워드로 두고 있어 우대 항목이지만 비어 있는 점이 눈에 띌 수 있습니다.",
+          "suggestion": "개인 또는 소규모 계정을 만들어 2~4주간 주제를 정해 콘텐츠를 올리고, 도달·반응 같은 지표를 기록해 작은 운영 사례로 정리해 보세요. 동아리 활동 중 홍보나 모집 공지를 맡은 적이 있다면 그 경험을 운영 사례로 재해석해 볼 수 있습니다."
+        },
+        {
+          "requirement": "공모전 수상 경력",
+          "strength": "none",
+          "evidence_experience_ids": [],
+          "reasoning": "입력된 경험에 공모전 참가나 수상 이력이 없습니다.",
+          "suggestion": "수상은 단기간에 보장할 수 없으므로, 마감이 가까운 마케팅·데이터 분석 공모전에 참가해 결과물을 포트폴리오로 남기는 방법이 현실적입니다. 관심 브랜드의 캠페인 성과를 데이터 관점에서 분석한 짧은 리포트를 만들어 대체 근거로 쓰는 것도 가능합니다."
+        },
+        {
+          "requirement": "영어",
+          "strength": "partial",
+          "evidence_experience_ids": [
+            "exp-06"
+          ],
+          "reasoning": "TOEIC 820(exp-06)은 영어 능력을 보여주는 객관적 지표입니다. 다만 응시 시점이 입력에 없고 영어를 업무나 프로젝트에서 사용한 경험이 확인되지 않아 부분 충족으로 판단했습니다.",
+          "suggestion": "TOEIC 응시 시점을 확인해 이력서에 명시하고, 영문 자료나 논문, 문서를 활용한 경험이 있다면 한 줄로 덧붙이세요. 영문 보도자료나 해외 캠페인 사례를 요약하는 작은 결과물을 만들어도 도움이 됩니다."
+        },
+        {
+          "requirement": "일본어",
+          "strength": "none",
+          "evidence_experience_ids": [],
+          "reasoning": "일본어 능력을 보여주는 경험이나 자격이 입력에 없습니다. 다만 공고 원문이 '영어 또는 일본어 가능자'여서 영어로 이 우대 조건을 일부 충족할 수 있습니다.",
+          "suggestion": "단기간에 일본어를 새로 증명하기는 어려우므로 무리한 보완보다 영어 역량을 전면에 두는 전략이 효율적입니다. 일본어를 조금이라도 학습한 경험이 있다면 수준을 과장 없이 한 줄로만 기재하세요."
+        }
+      ],
+      "fit_summary": "데이터 정리·분석과 Excel은 공정 불량 예측 프로젝트(exp-02)와 데이터팀 인턴(exp-03)에서 수치 결과와 함께 증명되는 가장 큰 무기이며, 부서 간 조율과 교육 경험도 의사소통 요건을 뒷받침합니다. 반면 이 공고가 중시하는 SNS·콘텐츠 운영과 캠페인 관련 경험이 없고 전공도 마케팅·경영 계열이 아니라는 점이 가장 큰 보완점입니다. 서류에서는 '데이터로 캠페인 성과를 분석하고 개선하는 사람'이라는 포지셔닝을 앞세우고, 지원 전에 SNS 운영 사례를 작게라도 하나 만들어 마케팅 경험의 공백을 줄이는 것이 좋습니다."
+    },
+    "error": null,
+    "seconds": 26.76,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 2928,
+      "output_tokens": 3829,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    }
+  },
+  {
+    "pair": "posting_a",
+    "run": 4,
+    "final": {
+      "통계·산업공학·컴퓨터공학 등 관련 전공 학사 이상": "strong",
+      "Python": "strong",
+      "SQL": "strong",
+      "커뮤니케이션 및 협업 조율": "partial",
+      "머신러닝 모델링": "strong",
+      "데이터 시각화": "none",
+      "Tableau": "none",
+      "정보처리기사 등 관련 자격증": "strong",
+      "영어 회화": "partial"
+    },
+    "raw": {
+      "통계·산업공학·컴퓨터공학 등 관련 전공 학사 이상": "strong",
+      "Python": "strong",
+      "SQL": "strong",
+      "커뮤니케이션 및 협업 조율": "partial",
+      "머신러닝 모델링": "strong",
+      "데이터 시각화": "none",
+      "Tableau": "none",
+      "정보처리기사 등 관련 자격증": "strong",
+      "영어 회화": "partial"
+    },
+    "analysis": {
+      "gaps": [
+        {
+          "requirement": "통계·산업공학·컴퓨터공학 등 관련 전공 학사 이상",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-01"
+          ],
+          "reasoning": "가상대학교 산업공학과 학사(2021.03 - 2025.02)로 공고가 명시한 전공 요건을 직접 충족합니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "Python",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02"
+          ],
+          "reasoning": "공정 불량 예측 프로젝트에서 제조 공정 로그를 Python(pandas)으로 전처리하고 랜덤 포레스트 모델을 구현해 예측 정확도 87%라는 결과를 냈습니다. 공고의 핵심 키워드인 공정 데이터 분석과 직접 맞닿아 있습니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "SQL",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02",
+            "exp-03"
+          ],
+          "reasoning": "공정 불량 예측 프로젝트에서 SQL로 데이터를 추출했고, 물류 데이터팀 인턴에서도 출고 데이터를 SQL로 집계해 주간 리포트 자동화에 활용했습니다. 학업과 실무 두 환경에서 반복해 사용한 점이 근거입니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "커뮤니케이션 및 협업 조율",
+          "strength": "partial",
+          "evidence_experience_ids": [
+            "exp-03",
+            "exp-02"
+          ],
+          "reasoning": "인턴에서 '부서 간 요청 조율'을 수행하고 보고서 양식 통일이라는 결과가 있으며, 4인 팀 프로젝트에서는 팀장을 맡았습니다. 다만 어떤 이해관계를 어떻게 조율했는지 구체적인 상황과 과정이 자료에 없고, 인턴 기간도 짧아 '부서 간 협업'을 중시하는 이 공고 기준으로는 증명이 얕습니다.",
+          "suggestion": "인턴 중 부서 간 요청이 엇갈렸던 사례 하나를 골라 '상황-조율 방법-결과' 순서로 메모해 자소서의 협업 항목 근거로 쓰세요. 팀장으로서 의견이 갈렸을 때 팀원과 합의한 장면이 있다면 함께 정리하면 좋습니다."
+        },
+        {
+          "requirement": "머신러닝 모델링",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02"
+          ],
+          "reasoning": "랜덤 포레스트 기반 불량 예측 모델을 직접 구현해 정확도 87%와 불량 탐지 시간 40% 단축이라는 결과를 제시했습니다. 공고 키워드인 불량 원인 분석 및 머신러닝과 잘 맞습니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "데이터 시각화",
+          "strength": "none",
+          "evidence_experience_ids": [],
+          "reasoning": "제시된 경험에서 시각화 도구나 차트·대시보드를 만든 활동이 확인되지 않습니다. 인턴의 리포트 자동화는 시각화 여부가 명시되어 있지 않아 근거로 보기 어렵습니다. 공고 키워드에 '대시보드'가 있어 이 회사는 시각화를 비중 있게 볼 수 있습니다.",
+          "suggestion": "공정 불량 예측 프로젝트 데이터로 matplotlib 또는 seaborn을 사용해 불량 유형별 분포나 공정 변수별 추이 그래프를 만들어 보세요. 그리고 이를 프로젝트 설명에 한 줄로 추가하세요."
+        },
+        {
+          "requirement": "Tableau",
+          "strength": "none",
+          "evidence_experience_ids": [],
+          "reasoning": "Tableau 사용 경험은 자료에 없습니다.",
+          "suggestion": "무료인 Tableau Public으로 공개 데이터셋이나 공정 프로젝트의 비식별 데이터를 이용해 간단한 대시보드 1개를 만들어 링크를 포트폴리오에 첨부하세요. 며칠 안에 가능한 분량입니다."
+        },
+        {
+          "requirement": "정보처리기사 등 관련 자격증",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-05"
+          ],
+          "reasoning": "정보처리기사를 2024.11에 취득해 공고가 예시로 든 자격증을 직접 보유하고 있습니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "영어 회화",
+          "strength": "partial",
+          "evidence_experience_ids": [
+            "exp-06"
+          ],
+          "reasoning": "TOEIC 820은 영어 활용 능력을 보여주는 간접 근거이지만, 말하기 능력을 직접 증명하지는 못합니다. 우대 사항이므로 감점 요인은 크지 않습니다.",
+          "suggestion": "OPIc 등 말하기 시험 성적이 없다면 시험을 준비하거나, 자기소개와 프로젝트 설명을 영어로 1~2분 말하는 연습을 해 두세요. 면접에서 영어 질문이 나올 때 대비가 됩니다."
+        }
+      ],
+      "fit_summary": "가장 강한 무기는 공정 로그를 Python과 SQL로 다루며 랜덤 포레스트 불량 예측 모델로 정확도 87%와 불량 탐지 시간 40% 단축을 낸 프로젝트(exp-02)로, 공고의 공정 데이터·불량 원인 분석·머신러닝 키워드와 직접 연결됩니다. 산업공학 전공과 정보처리기사로 필수 요건도 안정적으로 충족합니다. 가장 큰 보완점은 시각화·Tableau 경험이 없다는 것인데 공고에 '대시보드'가 핵심 키워드로 들어 있고, 부서 간 협업도 인턴 경험의 구체성이 부족합니다. 서류에서는 exp-02를 중심에 두고 대시보드 결과물 하나와 협업 사례 하나를 추가해 빈틈을 메우는 전략을 권합니다."
+    },
+    "error": null,
+    "seconds": 24.18,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3481,
+      "output_tokens": 3626,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    }
+  },
+  {
+    "pair": "posting_c_hyundai",
+    "run": 4,
+    "final": {
+      "관련 전공 학사 이상": "strong",
+      "Python": "strong",
+      "R": "none",
+      "데이터 분석 경험": "strong",
+      "SQL": "strong",
+      "커뮤니케이션 능력": "partial",
+      "머신러닝 모델링": "strong",
+      "정보처리기사 등 관련 자격증": "strong",
+      "영어 회화": "partial"
+    },
+    "raw": {
+      "관련 전공 학사 이상": "strong",
+      "Python": "strong",
+      "R": "none",
+      "데이터 분석 경험": "strong",
+      "SQL": "strong",
+      "커뮤니케이션 능력": "partial",
+      "머신러닝 모델링": "strong",
+      "정보처리기사 등 관련 자격증": "strong",
+      "영어 회화": "partial"
+    },
+    "analysis": {
+      "gaps": [
+        {
+          "requirement": "관련 전공 학사 이상",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-01"
+          ],
+          "reasoning": "가상대학교 산업공학과 학사(2021.03~2025.02)로, 공고가 예시로 든 산업공학 전공 요건을 직접 충족합니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "Python",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02"
+          ],
+          "reasoning": "공정 불량 예측 모델 개발 프로젝트에서 제조 공정 로그 데이터를 Python(pandas)으로 전처리하고 모델을 구현해 예측 정확도 87%라는 결과를 냈습니다. 결함 데이터 분석을 중시하는 이 회사의 공고 방향과도 잘 맞습니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "R",
+          "strength": "none",
+          "evidence_experience_ids": [],
+          "reasoning": "경험 자료 어디에도 R을 사용한 내용이 없습니다. 다만 공고 문구가 'Python 또는 R'이므로 Python 경험이 있으면 실질적 감점 요인은 크지 않습니다.",
+          "suggestion": "R을 별도로 보완하기보다 자소서와 이력서에서 Python 중심의 분석 역량을 강조하는 편이 효율적입니다. 여유가 있다면 공식 문서 튜토리얼로 기초 통계 분석을 R로 한 번 수행해 보고 간단한 결과물을 남겨 두세요."
+        },
+        {
+          "requirement": "데이터 분석 경험",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02",
+            "exp-03"
+          ],
+          "reasoning": "공정 로그 데이터를 전처리하고 불량 예측 모델을 만들어 불량 탐지 시간 40% 단축이라는 결과를 냈고, 인턴에서도 출고 데이터를 집계하고 주간 리포트를 자동화했습니다. 차량 품질·결함 데이터 분석을 다루는 공고와 유사한 제조 데이터 경험이라는 점이 강점입니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "SQL",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02",
+            "exp-03"
+          ],
+          "reasoning": "프로젝트에서 SQL로 데이터를 추출했고, 인턴에서도 출고 데이터를 SQL로 집계해 두 경험에서 반복적으로 사용했습니다. 다만 쿼리 복잡도나 데이터 규모는 자료에 나와 있지 않습니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "커뮤니케이션 능력",
+          "strength": "partial",
+          "evidence_experience_ids": [
+            "exp-02",
+            "exp-03",
+            "exp-04"
+          ],
+          "reasoning": "4인 프로젝트 팀장, 인턴 중 부서 간 요청 조율, 동아리 신입 부원 15명 교육 등 협업과 조율 경험이 여러 곳에 있습니다. 다만 조율의 구체적 갈등 상황이나 그 결과가 자료에 드러나 있지 않아 증명력은 제한적입니다.",
+          "suggestion": "인턴 중 부서 간 조율 경험 하나를 골라 '어떤 요청이 충돌했고, 어떻게 조율했으며, 결과가 어땠는지'를 STAR 구조로 정리해 보세요. 보고서 양식 통일이 이해관계자 조율의 결과였다면 그 과정을 구체화하는 것도 방법입니다."
+        },
+        {
+          "requirement": "머신러닝 모델링",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02"
+          ],
+          "reasoning": "랜덤 포레스트 기반 불량 예측 모델을 직접 구현해 예측 정확도 87%를 달성했습니다. 머신러닝이 공고 핵심 키워드에 포함되어 있어 이 회사에서 특히 의미 있는 강점입니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "정보처리기사 등 관련 자격증",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-05"
+          ],
+          "reasoning": "2024.11에 정보처리기사를 취득해 우대 자격증 요건을 직접 충족합니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "영어 회화",
+          "strength": "partial",
+          "evidence_experience_ids": [
+            "exp-06"
+          ],
+          "reasoning": "TOEIC 820점은 영어 활용 능력의 간접 근거이지만, 회화 능력 자체를 보여주는 자료는 아닙니다.",
+          "suggestion": "OPIc이나 Speaking 시험 응시로 회화 수준을 증빙하거나, 영어 기술 문서 읽기·발표 연습 경험을 정리해 두세요. 글로벌 현지 생산 체계를 강화하는 회사인 만큼 해외 법인과의 협업 가능성을 염두에 둔 준비가 도움이 됩니다."
+        }
+      ],
+      "fit_summary": "산업공학 전공, 제조 공정 데이터를 Python·SQL로 다룬 불량 예측 프로젝트(정확도 87%, 탐지 시간 40% 단축), 랜덤 포레스트 모델링 경험이 공고의 품질·결함 데이터 분석 방향과 직접 맞닿아 있어 가장 강한 무기입니다. 정보처리기사 자격증과 인턴 리포트 자동화 경험도 보조 근거가 됩니다. 보완점은 협업·조율 경험의 구체적 사례 부족과 영어 회화 증빙이 없다는 점이며, R 경험은 없지만 'Python 또는 R' 조건이라 영향은 작습니다. 서류에서는 불량 예측 프로젝트를 중심에 두고 '분석 결과를 유관 부서와 공유해 개선안으로 연결한 과정'을 부각하는 전략을 권합니다."
+    },
+    "error": null,
+    "seconds": 14.82,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3645,
+      "output_tokens": 2230,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    }
+  },
+  {
+    "pair": "posting_b",
+    "run": 4,
+    "final": {
+      "마케팅·광고·경영 관련 전공": "none",
+      "Excel": "strong",
+      "데이터 정리·분석 능력": "strong",
+      "커뮤니케이션": "partial",
+      "SNS 계정 운영 경험": "none",
+      "공모전 수상 경력": "none",
+      "영어": "partial",
+      "일본어": "none"
+    },
+    "raw": {
+      "마케팅·광고·경영 관련 전공": "none",
+      "Excel": "strong",
+      "데이터 정리·분석 능력": "strong",
+      "커뮤니케이션": "partial",
+      "SNS 계정 운영 경험": "none",
+      "공모전 수상 경력": "none",
+      "영어": "partial",
+      "일본어": "none"
+    },
+    "analysis": {
+      "gaps": [
+        {
+          "requirement": "마케팅·광고·경영 관련 전공",
+          "strength": "none",
+          "evidence_experience_ids": [],
+          "reasoning": "학력 경험(exp-01)은 산업공학 전공으로, 마케팅·광고·경영 계열 전공으로 명시된 근거는 입력에 없습니다. 마케팅 관련 수업이나 활동 경험도 확인되지 않습니다.",
+          "suggestion": "지원서에는 산업공학 전공을 데이터 기반 의사결정·성과 분석 역량으로 연결해 설명하세요. 마케팅 관련 수강 과목이나 온라인 강의 이수 내역이 있다면 함께 기재하세요."
+        },
+        {
+          "requirement": "Excel",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-03"
+          ],
+          "reasoning": "물류 데이터팀 인턴(exp-03)에서 출고 데이터를 엑셀과 SQL로 집계하고 주간 리포트를 자동화해 보고서 양식을 통일했습니다. 실무에서 직접 사용하고 결과로 이어진 경험입니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "데이터 정리·분석 능력",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02",
+            "exp-03",
+            "exp-04"
+          ],
+          "reasoning": "공정 불량 예측 프로젝트(exp-02)에서 pandas 전처리와 SQL 추출, 예측 모델 구현으로 정확도 87%를 달성했고, 인턴(exp-03)에서도 데이터 집계와 리포트 자동화를 수행했습니다. 이 회사는 성과 분석과 데이터 분석을 핵심 키워드로 두고 있어 특히 중요한 강점입니다. 다만 마케팅 데이터(캠페인 성과 등)를 다룬 경험은 아니므로 서류에서 이 연결을 설명해야 합니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "커뮤니케이션",
+          "strength": "partial",
+          "evidence_experience_ids": [
+            "exp-02",
+            "exp-03",
+            "exp-04"
+          ],
+          "reasoning": "인턴(exp-03)에서 부서 간 요청을 조율했고, 프로젝트 팀장(exp-02)과 동아리 운영진(exp-04)으로 신입 부원 15명을 교육한 경험이 있습니다. 다만 입력에는 소통 과정에서 어떤 갈등이나 성과가 있었는지 구체적 결과가 적혀 있지 않아 직접 증명되는 수준은 아닙니다.",
+          "suggestion": "부서 간 조율(exp-03)이나 팀장 경험(exp-02) 중 하나를 골라 '누구와 어떤 이견을 어떻게 풀었는지'를 STAR 구조로 정리하세요. 동아리 교육(exp-04)에서 부원 반응이나 참여 변화 같은 결과가 있다면 함께 보강하세요."
+        },
+        {
+          "requirement": "SNS 계정 운영 경험",
+          "strength": "none",
+          "evidence_experience_ids": [],
+          "reasoning": "입력된 경험 중 SNS 계정이나 콘텐츠를 운영한 내용은 없습니다. 이 회사는 SNS와 콘텐츠 운영을 핵심 키워드로 두고 있어 공백이 눈에 띌 수 있습니다.",
+          "suggestion": "지원 전에 개인 또는 동아리 계정으로 인스타그램이나 블로그에 2~4주간 콘텐츠를 올리고, 조회수·반응 같은 지표를 간단히 정리한 작은 결과물을 만드세요. 동아리(exp-04) 홍보 경험이 있다면 그 부분을 구체화하는 것도 방법입니다."
+        },
+        {
+          "requirement": "공모전 수상 경력",
+          "strength": "none",
+          "evidence_experience_ids": [],
+          "reasoning": "공모전 참여나 수상 내역은 입력된 경험에 없습니다.",
+          "suggestion": "단기간에 수상을 만들기는 어렵습니다. 대신 공모전이 아니어도 프로젝트(exp-02)의 성과를 수치로 강조하세요. 마감이 가까운 마케팅 아이디어 공모전에 가볍게 참여해 기획안을 하나 완성해 보는 것도 방법입니다."
+        },
+        {
+          "requirement": "영어",
+          "strength": "partial",
+          "evidence_experience_ids": [
+            "exp-06"
+          ],
+          "reasoning": "TOEIC 820점(exp-06)이 있어 기본적인 영어 능력은 확인되지만, 취득 시기가 입력에 없고 실제 업무나 회화에서 영어를 쓴 경험은 확인되지 않습니다.",
+          "suggestion": "자격 항목에 시험 취득 시기를 명시하세요. 영어 자료를 읽고 요약한 사례처럼 실제로 영어를 활용한 경험이 있다면 한 줄 추가하세요."
+        },
+        {
+          "requirement": "일본어",
+          "strength": "none",
+          "evidence_experience_ids": [],
+          "reasoning": "일본어 능력이나 학습 경험을 보여주는 내용이 입력에 없습니다. 다만 공고가 영어 또는 일본어 가능자를 우대하므로 영어(exp-06)로 충족할 수 있습니다.",
+          "suggestion": "일본어를 별도로 준비할 필요성은 낮습니다. 영어 항목을 보강하는 데 집중하세요."
+        }
+      ],
+      "fit_summary": "데이터 정리·분석과 Excel 영역에서는 공정 불량 예측 프로젝트(exp-02)와 물류 데이터팀 인턴(exp-03)으로 실무형 근거가 분명해, 성과 분석을 중시하는 이 공고에서 가장 강한 무기입니다. 반면 마케팅 전공 요건, SNS 운영, 공모전 수상 등 브랜드 마케팅 직무와 직접 연결되는 경험은 입력에서 확인되지 않아 가장 큰 보완점입니다. 커뮤니케이션도 사례는 있으나 결과가 구체적이지 않아 보강이 필요합니다. 서류에서는 '마케팅 성과를 데이터로 해석할 수 있는 지원자'로 포지셔닝하고, 짧게라도 SNS 콘텐츠 운영 결과물을 하나 만들어 직무 관심을 증명하는 전략을 권합니다."
+    },
+    "error": null,
+    "seconds": 15.49,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 2928,
+      "output_tokens": 2384,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    }
+  },
+  {
+    "pair": "posting_a",
+    "run": 5,
+    "final": {
+      "통계·산업공학·컴퓨터공학 등 관련 전공 학사 이상": "strong",
+      "Python": "strong",
+      "SQL": "strong",
+      "커뮤니케이션 및 협업 조율": "partial",
+      "머신러닝 모델링": "strong",
+      "데이터 시각화": "partial",
+      "Tableau": "none",
+      "정보처리기사 등 관련 자격증": "strong",
+      "영어 회화": "partial"
+    },
+    "raw": {
+      "통계·산업공학·컴퓨터공학 등 관련 전공 학사 이상": "strong",
+      "Python": "strong",
+      "SQL": "strong",
+      "커뮤니케이션 및 협업 조율": "partial",
+      "머신러닝 모델링": "strong",
+      "데이터 시각화": "partial",
+      "Tableau": "none",
+      "정보처리기사 등 관련 자격증": "strong",
+      "영어 회화": "partial"
+    },
+    "analysis": {
+      "gaps": [
+        {
+          "requirement": "통계·산업공학·컴퓨터공학 등 관련 전공 학사 이상",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-01"
+          ],
+          "reasoning": "가상대학교 산업공학과 학사(2021.03 - 2025.02)로, 공고가 명시한 전공 중 산업공학에 직접 해당합니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "Python",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02"
+          ],
+          "reasoning": "공정 불량 예측 프로젝트에서 제조 공정 로그를 Python(pandas)으로 전처리하고 랜덤 포레스트 모델을 구현해 정확도 87%라는 결과를 냈습니다. 공정 데이터를 중시하는 공고 방향과도 맞닿아 있습니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "SQL",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02",
+            "exp-03"
+          ],
+          "reasoning": "프로젝트에서 SQL로 데이터를 추출했고, 물류 데이터팀 인턴에서도 출고 데이터를 SQL로 집계해 주간 리포트 자동화로 연결했습니다. 학업과 실무 환경 양쪽에서 쓴 근거가 있습니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "커뮤니케이션 및 협업 조율",
+          "strength": "partial",
+          "evidence_experience_ids": [
+            "exp-03",
+            "exp-02"
+          ],
+          "reasoning": "인턴에서 '부서 간 요청 조율'을 했고 보고서 양식 통일이라는 결과가 있으며, 프로젝트에서는 4인 팀장을 맡았습니다. 다만 인턴 기간이 약 2개월이고 어떤 부서와 어떤 의견 차이를 어떻게 조율했는지가 자료에 드러나지 않습니다. 공고 키워드에 '부서 간 협업'이 있어 이 부분의 구체성이 중요합니다.",
+          "suggestion": "인턴 경험을 자소서에서 '누구의 요청이 어떻게 충돌했고, 어떤 기준으로 조율해 보고서 양식 통일에 이르렀는지' 흐름으로 풀어 쓰세요. 팀장으로서 의견이 갈렸던 순간이 있었다면 함께 정리해 두세요."
+        },
+        {
+          "requirement": "머신러닝 모델링",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02"
+          ],
+          "reasoning": "랜덤 포레스트 기반 불량 예측 모델을 직접 구현했고, 정확도 87%와 불량 탐지 시간 40% 단축이라는 결과로 증명됩니다. 불량 원인 분석과 수율 개선을 다루는 공고 방향과 직결됩니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "데이터 시각화",
+          "strength": "partial",
+          "evidence_experience_ids": [
+            "exp-03"
+          ],
+          "reasoning": "주간 리포트 자동화와 보고서 양식 통일은 결과를 전달하는 경험이지만, 차트나 대시보드 같은 시각화를 직접 만들었다는 근거는 자료에 없습니다. 공고 키워드에 '대시보드'가 있어 보완 가치가 큽니다.",
+          "suggestion": "공정 불량 예측 프로젝트의 결과(특성 중요도, 불량 분포 등)를 matplotlib이나 seaborn으로 시각화해 포트폴리오에 추가하세요. 그 결과를 Tableau Public에서 대시보드 1개로 만들어 링크를 첨부하면 더 좋습니다."
+        },
+        {
+          "requirement": "Tableau",
+          "strength": "none",
+          "evidence_experience_ids": [],
+          "reasoning": "경험·스킬 어디에도 Tableau 사용 근거가 없습니다. 우대 사항이며 공고의 '대시보드' 키워드와 연결되는 도구입니다.",
+          "suggestion": "Tableau Public(무료)으로 공개 제조·물류 데이터셋을 이용해 대시보드 1개를 만들어 보세요. 인턴 때 집계한 주간 리포트 구조를 대시보드로 재구성했다면 어떤 모습일지 가정해 만들어 보는 방법도 좋습니다."
+        },
+        {
+          "requirement": "정보처리기사 등 관련 자격증",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-05"
+          ],
+          "reasoning": "정보처리기사를 2024.11에 취득해 공고가 예시로 든 자격증을 그대로 보유하고 있습니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "영어 회화",
+          "strength": "partial",
+          "evidence_experience_ids": [
+            "exp-06"
+          ],
+          "reasoning": "TOEIC 820은 영어 독해·청취 역량을 보여주지만 회화 능력을 직접 증명하지는 않습니다. 취득 시기도 자료에 없습니다.",
+          "suggestion": "영어 자기소개와 프로젝트 설명(exp-02)을 1~2분 분량으로 녹음해 연습하고, 가능하면 OPIc 같은 말하기 시험 응시를 검토해 보세요."
+        }
+      ],
+      "fit_summary": "공정 로그 데이터를 Python·SQL로 다루고 랜덤 포레스트 불량 예측 모델로 정확도 87%, 탐지 시간 40% 단축을 낸 exp-02가 가장 강한 무기이며, 산업공학 전공과 정보처리기사도 필수 요건을 탄탄하게 받쳐줍니다. 가장 큰 보완점은 시각화·Tableau 경험이 없다는 점으로, 공고 키워드의 '대시보드'와 직결되므로 지원 전에 작은 결과물이라도 만들어 두는 것이 좋습니다. 부서 간 협업은 인턴 경험이 있으나 조율 과정이 구체적이지 않아 보강이 필요합니다. 서류 전략은 exp-02를 중심에 두고 인턴의 조율 경험과 시각화 결과물을 보조 근거로 배치하는 것입니다."
+    },
+    "error": null,
+    "seconds": 23.57,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3481,
+      "output_tokens": 3624,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    }
+  },
+  {
+    "pair": "posting_c_hyundai",
+    "run": 5,
+    "final": {
+      "관련 전공 학사 이상": "strong",
+      "Python": "strong",
+      "R": "none",
+      "데이터 분석 경험": "strong",
+      "SQL": "strong",
+      "커뮤니케이션 능력": "partial",
+      "머신러닝 모델링": "strong",
+      "정보처리기사 등 관련 자격증": "strong",
+      "영어 회화": "partial"
+    },
+    "raw": {
+      "관련 전공 학사 이상": "strong",
+      "Python": "strong",
+      "R": "none",
+      "데이터 분석 경험": "strong",
+      "SQL": "strong",
+      "커뮤니케이션 능력": "partial",
+      "머신러닝 모델링": "strong",
+      "정보처리기사 등 관련 자격증": "strong",
+      "영어 회화": "partial"
+    },
+    "analysis": {
+      "gaps": [
+        {
+          "requirement": "관련 전공 학사 이상",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-01"
+          ],
+          "reasoning": "산업공학과 학사(2021.03 - 2025.02)로, 공고가 예시로 든 산업공학 전공 요건을 직접 충족합니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "Python",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02"
+          ],
+          "reasoning": "공정 불량 예측 프로젝트에서 제조 공정 로그를 Python(pandas)으로 전처리하고 랜덤 포레스트 모델까지 구현했습니다. 정확도 87%라는 결과로 활용 수준이 확인됩니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "R",
+          "strength": "none",
+          "evidence_experience_ids": [],
+          "reasoning": "R을 사용한 경험은 입력된 경험에 없습니다. 다만 공고 원문이 'Python 또는 R'이므로 Python 경험으로 같은 요건을 대체할 수 있어 감점 영향은 제한적입니다.",
+          "suggestion": "자소서와 이력서에서는 Python 중심으로 서술하고 R은 따로 내세우지 않아도 됩니다. 시간이 있다면 공개 데이터셋으로 R(tidyverse) 기초 분석 노트북을 하나 만들어 '활용 가능' 수준으로 표기할 수 있습니다."
+        },
+        {
+          "requirement": "데이터 분석 경험",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02",
+            "exp-03",
+            "exp-04"
+          ],
+          "reasoning": "공정 로그를 전처리하고 불량 예측 모델을 만들어 불량 탐지 시간 40% 단축이라는 결과를 냈습니다. 인턴십에서의 출고 데이터 집계와 리포트 자동화, 데이터 분석 동아리 운영도 경험의 폭을 뒷받침합니다. 이 회사가 중시하는 결함 데이터 기반 원인 분석과 잘 이어지는 경험입니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "SQL",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02",
+            "exp-03"
+          ],
+          "reasoning": "프로젝트에서는 SQL로 데이터를 추출했고, 인턴십에서는 출고 데이터를 SQL로 집계해 리포트에 활용했습니다. 서로 다른 두 맥락에서 사용한 경험이 있습니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "커뮤니케이션 능력",
+          "strength": "partial",
+          "evidence_experience_ids": [
+            "exp-03",
+            "exp-02",
+            "exp-04"
+          ],
+          "reasoning": "인턴십의 '부서 간 요청 조율'과 '보고서 양식 통일', 4인 팀 팀장 경험, 신입 15명 교육이 관련 근거입니다. 다만 어떤 의견 차이를 어떻게 조율했는지는 입력에 드러나 있지 않아 간접적입니다. 이 회사는 유관 부서 협업을 핵심 키워드로 두고 있어 구체성이 더 중요합니다.",
+          "suggestion": "exp-03의 부서 간 조율을 '어떤 부서가, 무엇을 다르게 요구했고, 어떻게 합의했으며, 그 결과 무엇이 바뀌었는지' 순서로 정리해 자소서 소재로 쓰세요. exp-02의 팀장 경험에서도 의견 충돌을 조율한 장면이 있다면 하나 추가하세요."
+        },
+        {
+          "requirement": "머신러닝 모델링",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02"
+          ],
+          "reasoning": "랜덤 포레스트 기반 불량 예측 모델을 직접 구현해 예측 정확도 87%를 달성했습니다. 불량 예측이라는 주제가 차량 품질·결함 분석 업무와 맞닿아 있습니다. 다만 사용한 알고리즘이 하나라 비교·튜닝 과정이 있었다면 함께 보여주면 더 좋습니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "정보처리기사 등 관련 자격증",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-05"
+          ],
+          "reasoning": "정보처리기사를 2024.11에 취득해 공고가 예시로 든 자격증을 그대로 보유하고 있습니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "영어 회화",
+          "strength": "partial",
+          "evidence_experience_ids": [
+            "exp-06"
+          ],
+          "reasoning": "TOEIC 820은 영어 역량의 기본 근거가 됩니다. 다만 일반적으로 TOEIC은 듣기·읽기 중심의 시험이라 '회화' 능력을 직접 증명하지는 못합니다.",
+          "suggestion": "OPIc 또는 TOEIC Speaking을 응시해 말하기 등급을 확보하는 것이 가장 직접적입니다. 어렵다면 자기소개와 프로젝트 설명을 영어로 1~2분 구술하는 연습을 해두어 면접에서 대응할 수 있게 하세요."
+        }
+      ],
+      "fit_summary": "가장 큰 강점은 공정 불량 예측 프로젝트(exp-02) 하나에서 Python·SQL·머신러닝을 실제로 쓰고 정확도 87%, 불량 탐지 시간 40% 단축이라는 결과까지 낸 점입니다. 이는 공고의 차량 품질, 결함 데이터, 원인 분석 키워드와 잘 맞고, 산업공학 전공과 정보처리기사도 필수·우대 요건을 안정적으로 채웁니다. 보완할 점은 유관 부서 협업·조율 경험의 구체성이 부족하다는 것과 영어 회화를 증명할 수단이 없다는 것입니다. R은 경험이 없지만 'Python 또는 R' 요건이라 영향은 작습니다. 서류는 exp-02를 중심축으로 삼고, exp-03의 부서 간 조율 사례를 구체화해 협업 역량을 보강하는 전략을 권합니다."
+    },
+    "error": null,
+    "seconds": 27.55,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3645,
+      "output_tokens": 3805,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    }
+  },
+  {
+    "pair": "posting_b",
+    "run": 5,
+    "final": {
+      "마케팅·광고·경영 관련 전공": "none",
+      "Excel": "strong",
+      "데이터 정리·분석 능력": "strong",
+      "커뮤니케이션": "partial",
+      "SNS 계정 운영 경험": "none",
+      "공모전 수상 경력": "none",
+      "영어": "partial",
+      "일본어": "none"
+    },
+    "raw": {
+      "마케팅·광고·경영 관련 전공": "none",
+      "Excel": "strong",
+      "데이터 정리·분석 능력": "strong",
+      "커뮤니케이션": "partial",
+      "SNS 계정 운영 경험": "none",
+      "공모전 수상 경력": "none",
+      "영어": "partial",
+      "일본어": "none"
+    },
+    "analysis": {
+      "gaps": [
+        {
+          "requirement": "마케팅·광고·경영 관련 전공",
+          "strength": "none",
+          "evidence_experience_ids": [],
+          "reasoning": "전공은 산업공학과(exp-01)로, 마케팅·광고·경영 전공으로 직접 인정받기는 어렵습니다. 마케팅 관련 수업이나 활동 경험도 입력 자료에는 없습니다.",
+          "suggestion": "자소서와 이력서에서 산업공학의 경영·운영 관련 이수 과목이 있다면 부각하고, 데이터 기반 의사결정 역량을 마케팅 성과 분석과 연결해 서술하세요. 마케팅 기초 온라인 강의(예: 브랜드·캠페인 기획 입문)를 수강하고 간단한 캠페인 분석 메모를 정리해두면 관심의 근거가 됩니다."
+        },
+        {
+          "requirement": "Excel",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-03"
+          ],
+          "reasoning": "물류 데이터팀 인턴(exp-03)에서 출고 데이터를 엑셀과 SQL로 집계하고 주간 리포트를 자동화했으며 보고서 양식을 통일한 결과가 있습니다. 실무에서 직접 사용한 근거가 분명합니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "데이터 정리·분석 능력",
+          "strength": "strong",
+          "evidence_experience_ids": [
+            "exp-02",
+            "exp-03",
+            "exp-04"
+          ],
+          "reasoning": "공정 불량 예측 프로젝트(exp-02)에서 pandas 전처리와 SQL 추출 후 모델링하여 정확도 87%, 탐지 시간 40% 단축이라는 결과를 냈고, 인턴(exp-03)에서도 데이터 집계와 리포트 자동화를 수행했습니다. 성과 분석과 데이터 분석을 중시하는 공고 맥락에 잘 맞지만, 대상이 마케팅 데이터가 아닌 제조·물류 데이터라는 점은 서술 시 연결이 필요합니다.",
+          "suggestion": null
+        },
+        {
+          "requirement": "커뮤니케이션",
+          "strength": "partial",
+          "evidence_experience_ids": [
+            "exp-03",
+            "exp-02",
+            "exp-04"
+          ],
+          "reasoning": "인턴(exp-03)에서 부서 간 요청 조율을 했고, 프로젝트 팀장(exp-02, 4인)과 동아리 신입 15명 교육(exp-04)도 소통 역량을 보여줍니다. 다만 소통을 통해 갈등을 풀거나 성과를 낸 구체적 결과는 자료에 드러나 있지 않습니다.",
+          "suggestion": "부서 간 조율 경험 중 한 사례를 골라 '누구의 어떤 요청을 어떻게 조율해 무엇이 달라졌는지'를 상황-행동-결과로 정리하세요. 팀장 경험에서 의견이 갈렸던 순간이 있다면 함께 추려두면 좋습니다."
+        },
+        {
+          "requirement": "SNS 계정 운영 경험",
+          "strength": "none",
+          "evidence_experience_ids": [],
+          "reasoning": "입력된 경험 중 SNS 계정이나 콘텐츠 운영과 관련된 활동이 없습니다. 이 공고는 SNS와 콘텐츠 운영을 핵심 키워드로 두고 있어 공백이 눈에 띌 수 있습니다.",
+          "suggestion": "인스타그램 등에서 관심 브랜드 주제의 계정을 짧게라도 운영해 게시물 몇 개와 도달·반응 지표를 정리한 결과물을 만들어보세요. 동아리 스터디 홍보나 후기를 SNS로 올린 경험이 있다면 이를 구체화해 활용할 수도 있습니다."
+        },
+        {
+          "requirement": "공모전 수상 경력",
+          "strength": "none",
+          "evidence_experience_ids": [],
+          "reasoning": "입력된 경험에는 공모전 참여나 수상 내역이 없습니다. 우대 사항이므로 치명적이지는 않습니다.",
+          "suggestion": "단기간에 수상을 목표로 하기보다, 마감이 가까운 마케팅·데이터 분석 공모전에 참여해 기획안을 제출한 경험을 만드는 것을 고려해보세요. 기존 프로젝트(exp-02)를 마케팅 데이터 분석 관점으로 재해석한 포트폴리오로 대체 근거를 보강할 수도 있습니다."
+        },
+        {
+          "requirement": "영어",
+          "strength": "partial",
+          "evidence_experience_ids": [
+            "exp-06"
+          ],
+          "reasoning": "TOEIC 820점(exp-06)은 일정 수준의 영어 능력을 보여주지만, 취득 시점이 없고 실무에서 영어를 사용한 경험은 자료에 없습니다. 공고가 영어 또는 일본어 가능자를 우대하므로 최소한의 근거는 갖춘 상태입니다.",
+          "suggestion": "TOEIC 취득 시점을 이력서에 명시하세요. 영어 자료로 해외 브랜드 캠페인 사례를 분석해 정리하는 등 실사용 사례를 하나 만들어두면 좋습니다."
+        },
+        {
+          "requirement": "일본어",
+          "strength": "none",
+          "evidence_experience_ids": [],
+          "reasoning": "일본어 관련 자격이나 경험이 입력 자료에 없습니다. 다만 '영어 또는 일본어' 조건이므로 영어로 충족할 수 있어 영향은 제한적입니다.",
+          "suggestion": "영어 조건으로 충분히 대응 가능하므로 일본어에 시간을 쓰기보다 영어 근거를 보강하는 쪽이 효율적입니다."
+        }
+      ],
+      "fit_summary": "가장 강한 무기는 Excel·SQL·Python을 활용한 데이터 정리·분석 경험으로, 공정 불량 예측(정확도 87%, 탐지 시간 40% 단축)과 인턴의 리포트 자동화가 구체적인 결과로 뒷받침됩니다. 반면 마케팅 관련 전공, SNS 운영, 공모전 경력이 없어 브랜드 마케팅·캠페인·콘텐츠 운영이라는 공고의 핵심 영역에서 직접적인 근거가 부족한 점이 가장 큰 보완점입니다. 서류에서는 '데이터로 성과를 분석하고 부서 간 조율까지 해본 지원자'로 포지셔닝하고, 소규모 SNS 운영 결과물이나 마케팅 관점의 분석 사례를 하나 추가해 간극을 줄이는 전략을 권합니다."
+    },
+    "error": null,
+    "seconds": 16.8,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 2928,
+      "output_tokens": 2481,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    }
+  }
+]

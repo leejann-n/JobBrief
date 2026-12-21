@@ -1,0 +1,102 @@
+{
+  "suite": "rag_embedding",
+  "run_date": "2026-12-15",
+  "metrics": {
+    "recall_at_5_gap_base_minus_other": 0.0,
+    "strict_recall_at_5_gap_base_minus_other": 0.0,
+    "other_within_gap": true,
+    "gap_threshold": 0.03,
+    "questions_scored": 30
+  },
+  "breakdown": {
+    "Recall@5": {
+      "BAAI/bge-m3": 0.9667,
+      "intfloat/multilingual-e5-small": 0.9667
+    },
+    "Recall@5 (strict)": {
+      "BAAI/bge-m3": 0.9667,
+      "intfloat/multilingual-e5-small": 0.9667
+    },
+    "Recall@1": {
+      "BAAI/bge-m3": 0.9333,
+      "intfloat/multilingual-e5-small": 0.8667
+    },
+    "Recall@1 (strict)": {
+      "BAAI/bge-m3": 0.8333,
+      "intfloat/multilingual-e5-small": 0.7
+    },
+    "MRR": {
+      "BAAI/bge-m3": 0.9556,
+      "intfloat/multilingual-e5-small": 0.9111
+    },
+    "MRR (strict)": {
+      "BAAI/bge-m3": 0.9056,
+      "intfloat/multilingual-e5-small": 0.8278
+    },
+    "질의 지연 p50(ms)": {
+      "BAAI/bge-m3": 80.2,
+      "intfloat/multilingual-e5-small": 24.6
+    },
+    "색인 속도(청크/초)": {
+      "BAAI/bge-m3": 1.1,
+      "intfloat/multilingual-e5-small": 13.2
+    },
+    "모델 로드(초)": {
+      "BAAI/bge-m3": 10.0,
+      "intfloat/multilingual-e5-small": 11.0
+    },
+    "최대 메모리(MB)": {
+      "BAAI/bge-m3": 2563.6,
+      "intfloat/multilingual-e5-small": 1556.6
+    }
+  },
+  "failures": [
+    {
+      "model": "BAAI/bge-m3",
+      "id": "r10",
+      "kind": "lenient_miss",
+      "question": "이마트의 점포 유형별 점포 수와 2025년 매출액",
+      "relevant": "II. 사업의 내용 > 1. 사업의 개요",
+      "rank": 6,
+      "strict_rank": 6,
+      "top": "II. 사업의 내용 > 4. 매출 및 수주상황 (0.67) || II. 사업의 내용 > 3. 원재료 및 생산설비 (0.65) || II. 사업의 내용 > 4. 매출 및 수주상황 (0.65)"
+    },
+    {
+      "model": "intfloat/multilingual-e5-small",
+      "id": "r10",
+      "kind": "lenient_miss",
+      "question": "이마트의 점포 유형별 점포 수와 2025년 매출액",
+      "relevant": "II. 사업의 내용 > 1. 사업의 개요",
+      "rank": null,
+      "strict_rank": null,
+      "top": "II. 사업의 내용 > 7. 기타 참고사항 (0.92) || II. 사업의 내용 > 7. 기타 참고사항 (0.92) || IV. 이사의 경영진단 및 분석의견 > 2. 개요 (0.92)"
+    }
+  ],
+  "config": {
+    "models": [
+      "BAAI/bge-m3",
+      "intfloat/multilingual-e5-small"
+    ],
+    "questions": "data\\eval\\rag_questions.jsonl",
+    "per_model": {
+      "BAAI/bge-m3": {
+        "embedding": "local:BAAI/bge-m3",
+        "chroma_dir": "data\\processed\\chroma_eval_baai-bge-m3",
+        "questions": "data\\eval\\rag_questions.jsonl",
+        "chunk_size": 900,
+        "index_chapters": "II,IV,XI"
+      },
+      "intfloat/multilingual-e5-small": {
+        "embedding": "local:intfloat/multilingual-e5-small",
+        "chroma_dir": "data\\processed\\chroma_eval_intfloat-multilingual-e5-small",
+        "questions": "data\\eval\\rag_questions.jsonl",
+        "chunk_size": 900,
+        "index_chapters": "II,IV,XI"
+      }
+    }
+  },
+  "notes": [
+    "메모리는 모델별 별도 프로세스의 최대 working set(색인·검색 포함)",
+    "색인 속도는 다운로드·파싱·임베딩·적재 전체 기준(재사용한 색인은 표에 없음)"
+  ]
+}

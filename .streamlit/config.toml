@@ -1,0 +1,18 @@
+# 신문 컨셉 테마. 색 값은 src/jobbrief/ui/theme.py 토큰과 같아야 한다(tests/test_theme.py).
+[client]
+toolbarMode = "minimal"  # Deploy 버튼과 ⋮ 메뉴를 감춘다
+
+[theme]
+base = "light"
+backgroundColor = "#F8F4EA"
+secondaryBackgroundColor = "#EFE9DC"
+textColor = "#1C1A17"
+primaryColor = "#7A1C1C"
+linkColor = "#7A1C1C"
+linkUnderline = true
+codeTextColor = "#1C1A17"
+codeBackgroundColor = "#FBF8F1"
+baseRadius = "none"
+# 글꼴은 브라우저가 Google Fonts에서 받는다. 못 받으면 뒤의 기본 글꼴로 보인다.
+font = "Noto Sans KR:https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap, sans-serif"
+headingFont = "Noto Serif KR:https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&display=swap, serif"

@@ -1,0 +1,90 @@
+{
+  "suite": "groundedness",
+  "run_date": "2026-12-16",
+  "metrics": {
+    "items_judged": 36,
+    "items_supported": 32,
+    "items_partially_supported": 4,
+    "items_unsupported": 0,
+    "citation_accuracy": 1.0,
+    "strict_citation_accuracy": 0.8888888888888888,
+    "target": 0.9,
+    "passed": true,
+    "strict_passed": false,
+    "claims_judged": 175,
+    "claim_support_rate": 0.9771428571428571,
+    "raw_items_before_removal": 36,
+    "missing_citation_items": 0,
+    "final_items_without_citation": 0,
+    "missing_citation_passed": true,
+    "judge_errors": 0,
+    "supported_with_invalid_evidence": 0
+  },
+  "breakdown": {
+    "회사별 citation_accuracy(lenient)": {
+      "삼성전자": 1.0,
+      "이마트": 1.0,
+      "현대자동차": 1.0,
+      "신한지주": 1.0
+    },
+    "회사별 strict_citation_accuracy": {
+      "삼성전자": 0.8888888888888888,
+      "이마트": 0.7777777777777778,
+      "현대자동차": 0.8888888888888888,
+      "신한지주": 1.0
+    },
+    "제거 사유(제거 전 기준)": {
+      "인용 chunk_id 없음": 0.0,
+      "입력에 없는 chunk_id뿐": 0.0,
+      "제목·설명 비어 있음": 0.0
+    }
+  },
+  "failures": [
+    {
+      "item_id": "00126380:business_direction:4",
+      "title": "NAND·System LSI 수익성 전략",
+      "verdict": "partially_supported",
+      "note": "System LSI는 수익 구조 개선이 명시되어 있지만, NAND는 수요 대응과 시장 주도만 언급되고 수익성 개선 목표는 청크에 없습니다."
+    },
+    {
+      "item_id": "00872984:risk:5",
+      "title": "차입금 중심의 유동성 부담",
+      "verdict": "partially_supported",
+      "note": "1년 미만 만기 항목 중 차입금(3,337,339백만원)이 가장 크지만 합계 9,765,102백만원의 일부이고, 매입채무 및 기타지급채무(3,020,401백만원)와 금융보증계약(2,141,436백만원)도 커서 청크에는 '차입금 중심'이라는 설명이 없습니다."
+    },
+    {
+      "item_id": "00872984:business_direction:1",
+      "title": "2026년 시설투자 확대 계획",
+      "verdict": "partially_supported",
+      "note": "2026년 시설투자 계획은 있으나, 2025년보다 투자 규모를 늘린다(확대)는 내용은 청크에 없습니다."
+    },
+    {
+      "item_id": "00164742:risk:3",
+      "title": "강화되는 자동차 안전·환경 규제",
+      "verdict": "partially_supported",
+      "note": "안전 규제가 점차 강화된다는 내용은 있으나, 환경 규제는 자동차 산업에 영향을 미친다고만 하고 강화되고 있다는 언급은 없습니다."
+    }
+  ],
+  "config": {
+    "corps": [
+      "삼성전자",
+      "이마트",
+      "현대자동차",
+      "신한지주"
+    ],
+    "judge_model": "claude-sonnet-5-5",
+    "generator_model": "claude-sonnet-5-5",
+    "judge_prompt": "prompts/shared/judge_groundedness.md",
+    "llm_calls": 40,
+    "input_tokens": 192369,
+    "output_tokens": 46877
+  },
+  "notes": [
+    "judge는 생성과 같은 모델이다(자기 출력 채점 편향 가능). 사람 표본 점검으로 확인한다.",
+    "공고 없이(posting=None) 실행했다. relevance_to_job은 평가하지 않았다.",
+    "항목은 실행마다 달라질 수 있어(LLM 비결정성) 한 번의 결과다.",
+    "항목별 판정: 2026-12-16_groundedness_items_d.json",
+    "점검 시트(원본) 생성: groundedness_review_2026-12-16_d.csv",
+    "사람 점검용 blind 시트 생성: groundedness_review_2026-12-16_d_blind.csv"
+  ]
+}

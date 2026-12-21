@@ -1,0 +1,32 @@
+{
+  "suite": "financial",
+  "run_date": "2026-12-15",
+  "metrics": {
+    "accuracy": 1.0,
+    "target": 0.95,
+    "passed": true,
+    "values_checked": 24,
+    "rows_scored": 4,
+    "rows_skipped_unverified": 8,
+    "fs_div_accuracy": 1.0
+  },
+  "breakdown": {
+    "지표별 정확도": {
+      "revenue": 1.0,
+      "operating_income": 1.0,
+      "net_income": 1.0,
+      "net_income_owners": 1.0,
+      "total_liabilities": 1.0,
+      "total_equity": 1.0
+    },
+    "회사별 정확도": {
+      "삼성전자": 1.0,
+      "NAVER": 1.0
+    }
+  },
+  "failures": [],
+  "config": {
+    "golden": "data\\eval\\financial_golden.csv"
+  },
+  "notes": []
+}

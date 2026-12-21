@@ -1,0 +1,155 @@
+{
+  "suite": "gap_consistency",
+  "run_date": "2026-12-15",
+  "metrics": {
+    "n_per_pair": 5,
+    "pairs": 3,
+    "runs": 15,
+    "runs_failed": 0,
+    "requirements_total": 26,
+    "consistency": 0.9213,
+    "raw_consistency": 0.9213,
+    "fully_agree_ratio": 0.7692307692307693,
+    "raw_fully_agree_ratio": 0.7692307692307693,
+    "missing_requirement_runs": 0,
+    "code_corrections": 0,
+    "target": 0.9,
+    "passed": true,
+    "total_input_tokens": 50270,
+    "total_output_tokens": 47521
+  },
+  "breakdown": {
+    "쌍별 일치율(최종)": {
+      "posting_a": 0.911,
+      "posting_c_hyundai": 0.978,
+      "posting_b": 0.875
+    },
+    "쌍별 일치율(원응답 raw)": {
+      "posting_a": 0.911,
+      "posting_c_hyundai": 0.978,
+      "posting_b": 0.875
+    },
+    "최종 strength 분포(전체 실행)": {
+      "none": 31.0,
+      "partial": 28.0,
+      "strong": 71.0
+    }
+  },
+  "failures": [
+    {
+      "pair": "posting_a",
+      "requirement": "커뮤니케이션 및 협업 조율",
+      "final_votes": {
+        "strong": 2,
+        "partial": 3
+      },
+      "raw_votes": {
+        "strong": 2,
+        "partial": 3
+      }
+    },
+    {
+      "pair": "posting_a",
+      "requirement": "데이터 시각화",
+      "final_votes": {
+        "partial": 2,
+        "none": 3
+      },
+      "raw_votes": {
+        "partial": 2,
+        "none": 3
+      }
+    },
+    {
+      "pair": "posting_c_hyundai",
+      "requirement": "커뮤니케이션 능력",
+      "final_votes": {
+        "strong": 1,
+        "partial": 4
+      },
+      "raw_votes": {
+        "strong": 1,
+        "partial": 4
+      }
+    },
+    {
+      "pair": "posting_b",
+      "requirement": "마케팅·광고·경영 관련 전공",
+      "final_votes": {
+        "none": 3,
+        "partial": 2
+      },
+      "raw_votes": {
+        "none": 3,
+        "partial": 2
+      }
+    },
+    {
+      "pair": "posting_b",
+      "requirement": "커뮤니케이션",
+      "final_votes": {
+        "partial": 3,
+        "strong": 2
+      },
+      "raw_votes": {
+        "partial": 3,
+        "strong": 2
+      }
+    },
+    {
+      "pair": "posting_b",
+      "requirement": "영어",
+      "final_votes": {
+        "partial": 4,
+        "strong": 1
+      },
+      "raw_votes": {
+        "partial": 4,
+        "strong": 1
+      }
+    }
+  ],
+  "config": {
+    "n_per_pair": 5,
+    "pairs": [
+      {
+        "key": "posting_a",
+        "source": {
+          "brief_id": "삼성전자-반도체-공정-데이터-분석-신입-20261211",
+          "created_at": "2026-12-11T17:47:04.840626"
+        }
+      },
+      {
+        "key": "posting_c_hyundai",
+        "source": {
+          "brief_id": "현대자동차-차량-품질-데이터-분석-신입-20261211",
+          "created_at": "2026-12-11T15:31:27.090681"
+        }
+      },
+      {
+        "key": "posting_b",
+        "source": {
+          "brief_id": "가상식품-브랜드-마케팅-담당자-20261211",
+          "created_at": "2026-12-11T15:18:14.367409"
+        }
+      }
+    ],
+    "experiences": [
+      "exp-01",
+      "exp-02",
+      "exp-03",
+      "exp-04",
+      "exp-05",
+      "exp-06"
+    ]
+  },
+  "notes": [
+    "고정 입력(data/eval/gap_pilot, 가짜 공고 3건 × 가짜 이력서 1종), 쌍당 N=5회. 공고 파싱·리스크 분석의 변동은 제외하고 analyze_gap 호출만 반복했다.",
+    "일치율 = 최빈 strength 횟수 ÷ 성공한 실행 수. 항목이 빠진 실행은 'missing' 값으로 센다.",
+    "raw는 모델 원응답, 최종은 근거 ID 보정(근거 없으면 none) 이후 값이다. code_corrections는 보정으로 값이 바뀐 (요건, 실행) 수다.",
+    "목표 일치율 0.9는 결과를 보기 전에 정했다. 못 미쳐도 규칙을 바꾸지 않는다.",
+    "이력서가 1종이라 이력서 일반화는 볼 수 없다. 파일럿 결과다.",
+    "실행별 출력: 2026-12-15_gap_consistency_outputs.json",
+    "사람 채점 시트(judge 점수 없음) 생성: gap_review_2026-12-15.csv"
+  ]
+}

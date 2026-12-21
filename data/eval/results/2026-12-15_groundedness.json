@@ -1,0 +1,83 @@
+{
+  "suite": "groundedness",
+  "run_date": "2026-12-15",
+  "metrics": {
+    "items_judged": 43,
+    "items_supported": 40,
+    "items_partially_supported": 3,
+    "items_unsupported": 0,
+    "citation_accuracy": 1.0,
+    "strict_citation_accuracy": 0.9302325581395349,
+    "target": 0.9,
+    "passed": true,
+    "strict_passed": true,
+    "claims_judged": 232,
+    "claim_support_rate": 0.9870689655172413,
+    "raw_items_before_removal": 43,
+    "missing_citation_items": 0,
+    "final_items_without_citation": 0,
+    "missing_citation_passed": true,
+    "judge_errors": 0,
+    "supported_with_invalid_evidence": 0
+  },
+  "breakdown": {
+    "회사별 citation_accuracy(lenient)": {
+      "삼성전자": 1.0,
+      "이마트": 1.0,
+      "현대자동차": 1.0,
+      "신한지주": 1.0
+    },
+    "회사별 strict_citation_accuracy": {
+      "삼성전자": 0.9,
+      "이마트": 1.0,
+      "현대자동차": 0.9166666666666666,
+      "신한지주": 0.9
+    },
+    "제거 사유(제거 전 기준)": {
+      "인용 chunk_id 없음": 0.0,
+      "입력에 없는 chunk_id뿐": 0.0,
+      "제목·설명 비어 있음": 0.0
+    }
+  },
+  "failures": [
+    {
+      "item_id": "00126380:business_direction:1",
+      "title": "AI 서버향 메모리 수요 대응",
+      "verdict": "partially_supported",
+      "note": "청크에는 HBM4 시장 본격화와 서버향 DRAM 고용량화가 시장 전망으로만 나오고, 회사가 이에 대응하고 있다는 내용은 없습니다."
+    },
+    {
+      "item_id": "00164742:risk:6",
+      "title": "환율 변동에 따른 이익 민감도",
+      "verdict": "partially_supported",
+      "note": "청크에는 매매목적 거래를 원칙적으로 배제한다는 문장의 일부만 있고 통화선물·옵션 사용은 나오지 않습니다."
+    },
+    {
+      "item_id": "00382199:risk:4",
+      "title": "증권 자회사의 규제 위반·내부통제",
+      "verdict": "partially_supported",
+      "note": "대부분의 건에서 내부통제 또는 업무지도·관리감독 강화가 기재되어 있으나, 광고성 정보 전송 건은 발송로그 체계 개선과 신규 발송 시스템 전환으로, 일부 건은 시정조치 후 회신으로만 기재되어 있어 '모든 건'은 과합니다."
+    }
+  ],
+  "config": {
+    "corps": [
+      "삼성전자",
+      "이마트",
+      "현대자동차",
+      "신한지주"
+    ],
+    "judge_model": "claude-sonnet-5-5",
+    "generator_model": "claude-sonnet-5-5",
+    "judge_prompt": "prompts/shared/judge_groundedness.md",
+    "llm_calls": 47,
+    "input_tokens": 228565,
+    "output_tokens": 62287
+  },
+  "notes": [
+    "judge는 생성과 같은 모델이다(자기 출력 채점 편향 가능). 사람 표본 점검으로 확인한다.",
+    "공고 없이(posting=None) 실행했다. relevance_to_job은 평가하지 않았다.",
+    "항목은 실행마다 달라질 수 있어(LLM 비결정성) 한 번의 결과다.",
+    "항목별 판정: 2026-12-15_groundedness_items.json",
+    "사람 점검 시트 생성: groundedness_review_2026-12-15.csv"
+  ]
+}

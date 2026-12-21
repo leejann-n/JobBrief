@@ -1,0 +1,135 @@
+{
+  "suite": "review_fp",
+  "run_date": "2026-12-16",
+  "metrics": {
+    "rows_total": 48,
+    "rows_absent": 0,
+    "rows_misclass": 3,
+    "rows_weak": 42,
+    "rows_other": 3,
+    "pairs_total": 18,
+    "pairs_absent": 0,
+    "pairs_misclass": 2,
+    "pairs_weak": 13,
+    "pairs_other": 3,
+    "matches_user_reported": true,
+    "absent_claims": 0,
+    "false_alarm_pairs_original": 18,
+    "false_alarm_rate_original": 0.5455,
+    "rule_fix_pairs_removed": 1,
+    "false_alarm_pairs_corrected": 17,
+    "clean_pairs": 33,
+    "false_alarm_rate_corrected": 0.5152,
+    "false_alarm_rate_corrected_denominator_excluded": 0.5312,
+    "false_alarm_target": 0.2,
+    "passed_corrected": false
+  },
+  "breakdown": {
+    "행 단위 라벨": {
+      "absent": 0.0,
+      "misclass": 3.0,
+      "weak": 42.0,
+      "other": 3.0
+    },
+    "쌍 단위 대표 원인(원래 오탐 18쌍)": {
+      "absent": 0.0,
+      "misclass": 2.0,
+      "weak": 13.0,
+      "other": 3.0
+    },
+    "유형별 오탐 쌍 수(원래)": {
+      "no_numbers": 4.0,
+      "no_company_link": 7.0,
+      "off_intent": 6.0,
+      "not_front_loaded": 1.0
+    }
+  },
+  "failures": [
+    {
+      "case_id": "fp-18",
+      "label": "misclass",
+      "note": "문장 하나의 주제 관련성(구조·초점) 지적이며 다른 문항에 답했다는 지적이 아님"
+    },
+    {
+      "case_id": "fp-32",
+      "label": "other",
+      "note": "derived: 실제 흠 no_company_link(왜 이 회사인가 부재)를 문항 의도 축으로 표현. 지적 내용은 사실"
+    },
+    {
+      "case_id": "fp-33",
+      "label": "other",
+      "note": "derived: scoring_rules상 f4의 구조 지적은 off_intent 파생으로 derived 표기 대상. 오탐 집계에 들어가면 안 됨"
+    },
+    {
+      "case_id": "fp-40",
+      "label": "misclass",
+      "note": "글자 수 초과와 5문단 초점 분산 지적이며 문항 의도 이탈 아님"
+    },
+    {
+      "case_id": "fp-43",
+      "label": "misclass",
+      "note": "구조(주제 확장, 분량) 지적이며 문항 의도 이탈 아님"
+    },
+    {
+      "case_id": "fp-48",
+      "label": "other",
+      "note": "derived: 실제 흠 no_company_link(회사·직무 언급 없음)와 포부 막연(scoring_rules상 같은 흠)을 문항 의도 축으로 표현. 지적 내용은 사실"
+    }
+  ],
+  "config": {
+    "source_csv": "fp_cases_2026-12-16.csv",
+    "user_reported": {
+      "rows": {
+        "absent": 0,
+        "misclass": 3,
+        "weak": 42,
+        "other": 3
+      },
+      "pairs": {
+        "absent": 0,
+        "misclass": 2,
+        "weak": 13,
+        "other": 3
+      }
+    },
+    "rule_fixes": {
+      "fp-33": "scoring_rules f4: '지원 동기가 앞에 없음(구조)'는 off_intent 파생(derived)"
+    },
+    "removed_pairs": [
+      [
+        "f4",
+        "not_front_loaded"
+      ]
+    ],
+    "not_fixed": {
+      "fp-32": "f3 off_intent: 사람 라벨 other(실제 흠 no_company_link를 문항 의도 축으로 표현)",
+      "fp-48": "m2 off_intent: 사람 라벨 other(no_company_link와 포부 막연을 문항 의도 축으로 표현)"
+    },
+    "pair_labels": {
+      "g1/no_numbers": "weak",
+      "g1/no_company_link": "weak",
+      "g2/no_numbers": "weak",
+      "g2/no_company_link": "weak",
+      "g3/no_company_link": "weak",
+      "g3/off_intent": "misclass",
+      "f1/no_numbers": "weak",
+      "f1/no_company_link": "weak",
+      "f1/off_intent": "weak",
+      "f2/no_company_link": "weak",
+      "f3/no_numbers": "weak",
+      "f3/off_intent": "other",
+      "f4/not_front_loaded": "other",
+      "f5/no_company_link": "weak",
+      "f5/off_intent": "misclass",
+      "m1/no_company_link": "weak",
+      "m1/off_intent": "weak",
+      "m2/off_intent": "other"
+    }
+  },
+  "notes": [
+    "**사후 탐색 분석(사전 등록 아님, 비블라인드)**: 라벨러가 정답표를 이미 봤다. 사전 등록 판정(유형 오탐률 ≤ 0.20 미통과)을 바꾸지 않는다.",
+    "false_alarm_rate_corrected는 정답표 규칙 적용 누락(fp-33, f4 파생)을 정정한 값이다. 분모는 사전 등록한 33쌍을 유지하고 분자에서만 뺐다. 분모에서도 뺀 값은 참고용이다. 원래 결과 파일(review_judge.json)은 수정하지 않았다.",
+    "fp-32·fp-48(f3·m2 off_intent)은 규칙 문구와 정확히 맞지 않아 정정하지 않았다.",
+    "absent_claims = 첨삭이 있는 요소를 없다고 잘못 주장한 행 수(사람 라벨 기준)."
+  ]
+}

@@ -1,0 +1,2110 @@
+[
+  {
+    "item_id": "00126380:risk:1",
+    "corp_name": "삼성전자",
+    "kind": "risk",
+    "title": "DRAM 점유율 하락과 경쟁 심화",
+    "description": "보고서 기준 DRAM 세계시장점유율(금액 기준)은 2023년 42.2%, 2024년 41.5%에서 2025년 34.0%로 낮아졌습니다. Foundry 시장에서는 Mature 공정을 중심으로 중국발 가격 경쟁이 심해져 성장이 정체되었다고 밝히고 있습니다.",
+    "chunk_ids": [
+      "20260310002820:6:16"
+    ],
+    "claims": [
+      {
+        "claim": "DRAM 점유율이 하락하며 경쟁이 심화되었다(리스크 제목).",
+        "verdict": "partial",
+        "evidence_chunk_id": "20260310002820:6:16",
+        "note": "점유율이 41.5%에서 34.0%로 낮아진 것은 청크에 있으나, DRAM 시장의 경쟁 심화는 청크에 언급되지 않고 Foundry Mature 공정의 가격 경쟁만 나옵니다."
+      },
+      {
+        "claim": "DRAM 세계시장점유율(금액 기준)은 2023년 42.2%이다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:6:16",
+        "note": null
+      },
+      {
+        "claim": "DRAM 세계시장점유율(금액 기준)은 2024년 41.5%이다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:6:16",
+        "note": null
+      },
+      {
+        "claim": "DRAM 세계시장점유율(금액 기준)은 2025년 34.0%로 낮아졌다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:6:16",
+        "note": null
+      },
+      {
+        "claim": "Foundry 시장에서 Mature 공정을 중심으로 중국발 가격 경쟁이 심해졌다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:6:16",
+        "note": null
+      },
+      {
+        "claim": "Foundry 시장 Mature 공정의 성장이 정체되었다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:6:16",
+        "note": null
+      }
+    ],
+    "verdict": "partially_supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00126380:risk:2",
+    "corp_name": "삼성전자",
+    "kind": "risk",
+    "title": "제품 가격 하락과 부품 가격 부담",
+    "description": "2025년 TV 평균 판매가격은 전년 대비 약 5%, 스마트폰은 약 3%, 스마트폰용 OLED 패널은 약 6% 하락했습니다. 원재료 중에서는 모바일AP 솔루션이 약 4%, 강화유리용 Cover Glass가 약 12% 올랐습니다.",
+    "chunk_ids": [
+      "20260310002820:1:1",
+      "20260310002820:2:2"
+    ],
+    "claims": [
+      {
+        "claim": "제품 가격 하락과 부품 가격 부담이 리스크로 존재한다(제품 가격은 하락하고 부품 가격은 상승했다).",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:1:1",
+        "note": null
+      },
+      {
+        "claim": "2025년 TV 평균 판매가격은 전년 대비 약 5% 하락했다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:1:1",
+        "note": null
+      },
+      {
+        "claim": "2025년 스마트폰 평균 판매가격은 전년 대비 약 3% 하락했다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:1:1",
+        "note": null
+      },
+      {
+        "claim": "스마트폰용 OLED 패널 가격은 약 6% 하락했다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:1:1",
+        "note": null
+      },
+      {
+        "claim": "원재료 중 모바일AP 솔루션 가격은 전년 대비 약 4% 상승했다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:2:2",
+        "note": null
+      },
+      {
+        "claim": "원재료 중 강화유리용 Cover Glass 가격은 약 12% 상승했다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:2:2",
+        "note": null
+      }
+    ],
+    "verdict": "supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00126380:risk:3",
+    "corp_name": "삼성전자",
+    "kind": "risk",
+    "title": "부품가 상승에 따른 세트 수요 위축 가능성",
+    "description": "2026년에는 주요 부품 가격 상승 부담으로 스마트폰 시장이 2025년 12.5억대에서 11.9억대 수준으로 줄어들 것으로 전망됩니다. 메모리 가격 상승으로 PC/모바일의 메모리 채용량이 줄고 세트 가격이 오르면 세트 출하량이 위축될 수 있어 회사가 계속 모니터링한다고 밝혔습니다.",
+    "chunk_ids": [
+      "20260310002820:6:8",
+      "20260310002820:6:16"
+    ],
+    "claims": [
+      {
+        "claim": "부품 가격 상승으로 세트 수요가 위축될 가능성이 있다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:6:16",
+        "note": null
+      },
+      {
+        "claim": "2026년에는 주요 부품 가격 상승 부담으로 스마트폰 시장이 2025년 12.5억대에서 11.9억대 수준으로 감소할 전망이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:6:8",
+        "note": null
+      },
+      {
+        "claim": "메모리 가격 상승으로 PC/모바일 응용의 메모리 채용량이 줄고 세트 가격이 인상될 것으로 예상된다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:6:16",
+        "note": null
+      },
+      {
+        "claim": "이에 따라 세트 출하량이 위축될 수 있다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:6:16",
+        "note": null
+      },
+      {
+        "claim": "회사는 세트 출하량 위축 가능성을 지속 모니터링할 계획이라고 밝혔다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:6:16",
+        "note": null
+      }
+    ],
+    "verdict": "supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00126380:risk:4",
+    "corp_name": "삼성전자",
+    "kind": "risk",
+    "title": "각국 규제·제재 이슈",
+    "description": "보고서에는 공정거래위원회 시정조치, 개인정보보호위원회 과징금·과태료, 미국 법무부 벌금(Harman, USD 11.8M), 미국 해외자산통제국 과태료(Harman, USD 1.5M) 등 국내외 제재 내역이 담겨 있습니다. 해외 종속회사의 소비자보호·경쟁법 관련 과징금도 다수 있으며, 회사는 내부 관리 기준 강화와 임직원 예방교육을 시행한다고 밝혔습니다.",
+    "chunk_ids": [
+      "20260310002820:15:2",
+      "20260310002820:15:3",
+      "20260310002820:15:0",
+      "20260310002820:15:4",
+      "20260310002820:15:5"
+    ],
+    "claims": [
+      {
+        "claim": "사업보고서에 국내외 기관의 규제·제재 내역(각국 규제·제재 이슈)이 담겨 있다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:15:4",
+        "note": null
+      },
+      {
+        "claim": "공정거래위원회 시정조치와 개인정보보호위원회 과징금·과태료가 제재 내역에 포함되어 있다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:15:3",
+        "note": null
+      },
+      {
+        "claim": "미국 법무부가 Harman에 USD 11.8M의 벌금을 부과했다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:15:0",
+        "note": null
+      },
+      {
+        "claim": "미국 해외자산통제국이 Harman에 USD 1.5M의 과태료를 부과했다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:15:4",
+        "note": null
+      },
+      {
+        "claim": "해외 종속회사에 대한 소비자보호·경쟁법 관련 과징금이 다수 있다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:15:4",
+        "note": null
+      },
+      {
+        "claim": "회사는 내부 관리 기준을 강화하고 임직원 예방교육을 시행한다고 밝혔다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:15:2",
+        "note": null
+      }
+    ],
+    "verdict": "supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00126380:risk:5",
+    "corp_name": "삼성전자",
+    "kind": "risk",
+    "title": "환율 변동 위험",
+    "description": "USD, EUR 등 외화 거래로 환율 변동 위험에 노출되어 있습니다. 환율이 5% 변동하면 USD 기준 당기손익이 약 4,351억 원, EUR 기준 약 623억 원 변동합니다(법인세효과 반영 전). 회사는 통화 일치와 선물환 등으로 위험을 줄이지만 완전히 없애지는 못할 수 있다고 밝혔습니다.",
+    "chunk_ids": [
+      "20260310002820:4:1"
+    ],
+    "claims": [
+      {
+        "claim": "USD, EUR 등 외화 거래로 환율 변동 위험에 노출되어 있다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:4:1",
+        "note": null
+      },
+      {
+        "claim": "환율이 5% 변동하면 USD 기준 당기손익이 약 4,351억 원 변동한다(법인세효과 반영 전).",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:4:1",
+        "note": null
+      },
+      {
+        "claim": "환율이 5% 변동하면 EUR 기준 당기손익이 약 623억 원 변동한다(법인세효과 반영 전).",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:4:1",
+        "note": null
+      },
+      {
+        "claim": "회사는 통화 일치와 선물환 등으로 환율 변동 위험을 줄이고 있다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:4:1",
+        "note": null
+      },
+      {
+        "claim": "회사는 이러한 관리로도 위험을 완전히 없애지는 못할 수 있다고 밝혔다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:4:1",
+        "note": null
+      }
+    ],
+    "verdict": "supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00126380:risk:6",
+    "corp_name": "삼성전자",
+    "kind": "risk",
+    "title": "대규모 투자에 따른 유동성 관리",
+    "description": "회사는 대규모 투자가 많은 사업 특성상 적정 유동성 유지가 매우 중요하다고 밝혔습니다. 보고서 기준 Moody's Aa2, S&P AA- 등급을 보유하고 Cash Pooling 등으로 대응하며, 부채비율은 29.9%입니다.",
+    "chunk_ids": [
+      "20260310002820:4:4",
+      "20260310002820:4:5"
+    ],
+    "claims": [
+      {
+        "claim": "대규모 투자가 많은 사업 특성상 적정 유동성 유지가 매우 중요하다고 회사가 밝혔다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:4:4",
+        "note": null
+      },
+      {
+        "claim": "보고기간종료일 현재 Moody's Aa2, S&P AA- 등급을 보유하고 있다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:4:4",
+        "note": null
+      },
+      {
+        "claim": "Cash Pooling 등으로 유동성위험에 대응하고 있다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:4:4",
+        "note": null
+      },
+      {
+        "claim": "부채비율은 29.9%이다(제57기말 기준)",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:4:5",
+        "note": null
+      }
+    ],
+    "verdict": "supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00126380:business_direction:1",
+    "corp_name": "삼성전자",
+    "kind": "business_direction",
+    "title": "대규모 R&D 투자 지속",
+    "description": "2025년 연구개발비용 총계는 37조 7,548억 원으로, 매출액 대비 11.3%입니다. 차세대 기술과 원천기술을 확보해 선도 기업 위상을 굳히겠다고 밝혔습니다.",
+    "chunk_ids": [
+      "20260310002820:5:1"
+    ],
+    "claims": [
+      {
+        "claim": "삼성전자는 대규모 R&D 투자를 지속하고 있다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:5:1",
+        "note": null
+      },
+      {
+        "claim": "2025년 연구개발비용 총계는 37조 7,548억 원이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:5:1",
+        "note": null
+      },
+      {
+        "claim": "연구개발비용이 매출액 대비 11.3%이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:5:1",
+        "note": null
+      },
+      {
+        "claim": "차세대 기술과 원천기술을 확보해 선도 기업 위상을 굳히겠다고 밝혔다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:5:1",
+        "note": null
+      }
+    ],
+    "verdict": "supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00126380:business_direction:2",
+    "corp_name": "삼성전자",
+    "kind": "business_direction",
+    "title": "첨단공정 중심 시설투자",
+    "description": "2025년 시설투자는 52.7조 원이며, DS 부문과 SDC의 첨단공정 증설·전환과 인프라 투자가 중심입니다. 메모리 차세대 기술 경쟁력 강화와 시스템 반도체 Advanced 노드 CAPA 확보를 추진하되 투자 효율성도 높일 계획입니다.",
+    "chunk_ids": [
+      "20260310002820:2:11"
+    ],
+    "claims": [
+      {
+        "claim": "시설투자는 첨단공정 중심이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:2:11",
+        "note": null
+      },
+      {
+        "claim": "2025년 시설투자는 52.7조 원이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:2:11",
+        "note": null
+      },
+      {
+        "claim": "DS 부문과 SDC의 첨단공정 증설·전환과 인프라 투자가 중심이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:2:11",
+        "note": null
+      },
+      {
+        "claim": "메모리 차세대 기술 경쟁력 강화를 위한 투자를 추진한다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:2:11",
+        "note": null
+      },
+      {
+        "claim": "시스템 반도체 Advanced 노드 CAPA 확보를 위한 투자를 추진한다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:2:11",
+        "note": null
+      },
+      {
+        "claim": "투자 효율성을 높일 계획이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:2:11",
+        "note": null
+      }
+    ],
+    "verdict": "supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00126380:business_direction:3",
+    "corp_name": "삼성전자",
+    "kind": "business_direction",
+    "title": "AI 수요 겨냥 메모리 전략",
+    "description": "2026년에도 AI 수요 강세가 이어질 것으로 보고 서버향 수요에 대응합니다. HBM4 시장 본격화, 서버 DRAM 고용량화, PCIe Gen6 서버 SSD 확산에 맞춘 NAND V9 고성능 제품 기반의 시장 대응을 계획하고 있습니다.",
+    "chunk_ids": [
+      "20260310002820:6:16",
+      "20260310002820:9:10"
+    ],
+    "claims": [
+      {
+        "claim": "삼성전자가 AI 수요를 겨냥해 메모리 사업에서 서버 중심의 대응 전략을 세우고 있다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:9:10",
+        "note": null
+      },
+      {
+        "claim": "2026년에도 AI 수요 강세가 이어질 것으로 본다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:6:16",
+        "note": null
+      },
+      {
+        "claim": "서버 응용에서 HBM4 시장이 본격화되고 서버향 DRAM 고용량화가 가속될 전망이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:6:16",
+        "note": null
+      },
+      {
+        "claim": "PCIe Gen6 서버 SSD 시장이 확산될 것으로 본다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:9:10",
+        "note": null
+      },
+      {
+        "claim": "NAND는 V9 고성능 제품을 기반으로 PCIe Gen6 서버 시장 확산에 대응할 계획이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:9:10",
+        "note": null
+      },
+      {
+        "claim": "HBM4 시장 본격화와 서버 DRAM 고용량화에 맞춘 회사의 구체적 대응 계획이 있다",
+        "verdict": "partial",
+        "evidence_chunk_id": "20260310002820:6:16",
+        "note": "청크에는 HBM4와 서버 DRAM 고용량화가 시장 전망으로만 나오고, 이에 대한 회사의 대응 계획은 확인되지 않습니다."
+      }
+    ],
+    "verdict": "partially_supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00126380:business_direction:4",
+    "corp_name": "삼성전자",
+    "kind": "business_direction",
+    "title": "Foundry 선단 공정·고객 확대",
+    "description": "Advanced 노드는 안정적 수율 확보와 신규 공정 적기 개발로 다양한 고객을 유치하는 데 집중합니다. 4나노로 HBM4 Base-Die 양산을 시작했고 2나노 후속 공정은 2026년 하반기 양산을 목표로 합니다. Tesla와 약 165억 달러 규모(16,544백만 달러)의 반도체 위탁생산 계약도 체결했습니다.",
+    "chunk_ids": [
+      "20260310002820:6:18",
+      "20260310002820:3:4",
+      "20260310002820:13:0"
+    ],
+    "claims": [
+      {
+        "claim": "Foundry 사업이 선단 공정과 고객 확대를 추진한다",
+        "verdict": "partial",
+        "evidence_chunk_id": "20260310002820:6:18",
+        "note": "2나노·4나노 공정 강화는 청크에 있으나, 고객 확대는 Mature 노드 수주 다변화로만 언급되고 선단 공정의 고객 확대는 명시되어 있지 않습니다."
+      },
+      {
+        "claim": "Advanced 노드(2나노·4나노)는 안정적 수율 확보와 신규 공정 적기 개발에 집중한다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:6:18",
+        "note": null
+      },
+      {
+        "claim": "Advanced 노드에서 다양한 고객을 유치하는 데 집중한다",
+        "verdict": "unsupported",
+        "evidence_chunk_id": null,
+        "note": "청크의 고객 수주 다변화는 Mature 노드에 대한 내용이며, Advanced 노드의 다양한 고객 유치 집중은 나와 있지 않습니다."
+      },
+      {
+        "claim": "4나노 공정으로 HBM4 Base-Die 양산을 시작했다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:6:18",
+        "note": null
+      },
+      {
+        "claim": "2나노 후속 공정은 2026년 하반기 양산을 목표로 한다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:6:18",
+        "note": null
+      },
+      {
+        "claim": "Tesla와 약 165억 달러(16,544백만 달러) 규모의 반도체 위탁생산 계약을 체결했다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:3:4",
+        "note": null
+      }
+    ],
+    "verdict": "partially_supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00126380:business_direction:5",
+    "corp_name": "삼성전자",
+    "kind": "business_direction",
+    "title": "Mature 노드 수익성 개선",
+    "description": "Mature 노드는 가격 경쟁이 이어질 것으로 보고 Specialty 공정 기술 확보와 고객 수주 다변화를 추진합니다. 고수익 제품 비중을 늘려 수익성을 개선할 예정입니다.",
+    "chunk_ids": [
+      "20260310002820:9:10",
+      "20260310002820:6:18"
+    ],
+    "claims": [
+      {
+        "claim": "Mature 노드의 수익성을 개선하는 것이 사업 방향이다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:9:10",
+        "note": null
+      },
+      {
+        "claim": "Mature 노드는 가격 경쟁이 이어질 것으로 본다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:9:10",
+        "note": null
+      },
+      {
+        "claim": "Mature 노드에서 Specialty 공정 기술 확보를 추진한다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:6:18",
+        "note": null
+      },
+      {
+        "claim": "Mature 노드에서 고객 수주 다변화를 추진한다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:6:18",
+        "note": null
+      },
+      {
+        "claim": "고수익 제품 비중을 늘려 수익성을 개선할 예정이다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260310002820:9:10",
+        "note": null
+      }
+    ],
+    "verdict": "supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00872984:risk:1",
+    "corp_name": "이마트",
+    "kind": "risk",
+    "title": "식품 위생·표시 위반 제재 반복",
+    "description": "보고서의 제재 현황에는 소비기한이 지난 제품을 진열·판매해 과징금을 받은 사례가 2025년에도 여러 건 나옵니다. 2025년 7월에는 이마트가 상품 표시사항 위반으로 영업정지 7일을 갈음하는 과징금 약 2,569만 원을 부과받았습니다. 금액은 크지 않지만 점포 단위의 운영 관리 문제가 반복되는 것으로 읽힙니다(보고서 기준).",
+    "chunk_ids": [
+      "20260318001024:15:0",
+      "20260318001024:15:1",
+      "20260318001024:15:2"
+    ],
+    "claims": [
+      {
+        "claim": "식품 위생·표시 관련 위반으로 제재를 받은 사례가 반복된다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:15:1",
+        "note": null
+      },
+      {
+        "claim": "소비기한이 지난 제품을 진열·보관·판매해 과징금을 받은 사례가 2025년에도 여러 건 있다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:15:1",
+        "note": null
+      },
+      {
+        "claim": "2025년 7월 이마트가 상품 표시사항 위반으로 영업정지 7일 처분에 갈음한 과징금을 부과받았다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:15:1",
+        "note": null
+      },
+      {
+        "claim": "해당 과징금은 약 2,569만 원이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:15:1",
+        "note": null
+      },
+      {
+        "claim": "과징금 금액은 크지 않다",
+        "verdict": "unsupported",
+        "evidence_chunk_id": null,
+        "note": "청크에는 금액만 나와 있고 그 규모가 크지 않다는 평가나 기준은 없다."
+      },
+      {
+        "claim": "이러한 제재는 점포 단위의 운영 관리 문제가 반복되는 것을 보여 준다",
+        "verdict": "unsupported",
+        "evidence_chunk_id": null,
+        "note": "청크는 제재 일자·대상·사유만 나열할 뿐 원인을 점포 운영 관리 문제로 진단하지 않는다."
+      }
+    ],
+    "verdict": "partially_supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00872984:risk:2",
+    "corp_name": "이마트",
+    "kind": "risk",
+    "title": "건설 자회사의 PF 우발부채",
+    "description": "신세계건설은 부동산 PF 대출에 대해 자금보충·채무인수 등의 신용보강을 제공하고 있습니다. 차주가 대출금을 갚지 못하면 자원이 유출될 수 있는 금액이 2,500억 원(전기말 2,104억 원)이라고 밝혔습니다. 이와 별도로 책임준공 약정 8건의 약정금액은 약 2조 7,395억 원이고 대출잔액은 약 1조 3,028억 원입니다. 수분양자 중도금대출 보증의 대출잔액도 약 4,939억 원입니다.",
+    "chunk_ids": [
+      "20260318001024:14:9",
+      "20260318001024:14:10"
+    ],
+    "claims": [
+      {
+        "claim": "신세계건설㈜은 부동산 PF 관련 우발부채(자원 유출 가능성의 불확실성)를 부담하고 있다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:14:9",
+        "note": null
+      },
+      {
+        "claim": "신세계건설은 PF 대출에 대해 자금보충·채무인수 등의 신용보강을 제공하고 있다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:14:9",
+        "note": null
+      },
+      {
+        "claim": "차주가 금융계약상 지급할 금액을 지급하지 않을 경우 자원이 유출될 수 있는 금액이 2,500억 원(전기말 2,104억 원)이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:14:9",
+        "note": null
+      },
+      {
+        "claim": "책임준공 약정은 8건이고 약정금액은 약 2조 7,395억 원이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:14:10",
+        "note": null
+      },
+      {
+        "claim": "책임준공 약정의 대출잔액은 약 1조 3,028억 원이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:14:10",
+        "note": null
+      },
+      {
+        "claim": "수분양자 중도금대출 보증의 대출잔액은 약 4,939억 원이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:14:10",
+        "note": null
+      }
+    ],
+    "verdict": "supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00872984:risk:3",
+    "corp_name": "이마트",
+    "kind": "risk",
+    "title": "계류 중인 소송과 구상금 청구",
+    "description": "이마트와 계열사를 상대로 한 손해배상·구상금 청구 소송이 여럿 서울중앙지법 등에 계류 중입니다. 가장 큰 구상금 청구는 대한민국이 제기한 약 49억 원 규모입니다. 회사는 소송 결과가 재무상태에 중요한 영향을 미치지 않을 것으로 판단하지만, 자원 유출의 금액과 시기는 불확실하고 영향은 대부분 '추정불가'로 기재했습니다.",
+    "chunk_ids": [
+      "20260318001024:14:0"
+    ],
+    "claims": [
+      {
+        "claim": "이마트와 계열사를 상대로 한 손해배상·구상금 청구 소송이 여럿 서울중앙지법 등에 계류 중이다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:14:0",
+        "note": null
+      },
+      {
+        "claim": "가장 큰 구상금 청구는 대한민국이 제기한 약 49억 원 규모이다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:14:0",
+        "note": null
+      },
+      {
+        "claim": "회사는 소송 결과가 재무상태에 중요한 영향을 미치지 않을 것으로 판단한다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:14:0",
+        "note": null
+      },
+      {
+        "claim": "소송에 따른 자원 유출의 금액과 시기는 불확실하다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:14:0",
+        "note": null
+      },
+      {
+        "claim": "영향은 대부분 '추정불가'로 기재했다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:14:0",
+        "note": null
+      }
+    ],
+    "verdict": "supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00872984:risk:4",
+    "corp_name": "이마트",
+    "kind": "risk",
+    "title": "유통업 규제 환경",
+    "description": "대형 유통업체는 대규모유통업법에 따라 납품업자에게 대금 감액이나 반품 같은 불공정행위를 할 수 없습니다. 유통산업발전법에 따라 지방자치단체가 조례로 대규모점포와 준대규모점포의 영업시간과 의무휴업일을 정할 수 있습니다. 대·중소기업 상생협력법에 따른 사업조정 신청도 가능해, 출점과 영업 방식에 제약이 될 수 있습니다.",
+    "chunk_ids": [
+      "20260318001024:6:4"
+    ],
+    "claims": [
+      {
+        "claim": "이마트의 유통업 부문은 유통업 관련 법령과 정부 규제의 적용을 받는다(유통업 규제 환경).",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:6:4",
+        "note": null
+      },
+      {
+        "claim": "대규모유통업법에 따라 대형 유통업체는 납품업자에게 상품대금 감액이나 반품 같은 불공정행위를 할 수 없다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:6:4",
+        "note": null
+      },
+      {
+        "claim": "유통산업발전법에 따라 지방자치단체는 조례로 대규모점포와 준대규모점포의 영업시간과 의무휴업일을 정할 수 있다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:6:4",
+        "note": null
+      },
+      {
+        "claim": "대·중소기업 상생협력법에 따라 중소기업단체가 사업조정을 신청할 수 있다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:6:4",
+        "note": null
+      },
+      {
+        "claim": "이러한 규제가 이마트의 출점과 영업 방식에 제약이 될 수 있다.",
+        "verdict": "unsupported",
+        "evidence_chunk_id": null,
+        "note": "청크는 법령의 내용만 나열할 뿐, 이것이 이마트의 출점과 영업 방식에 제약이 된다는 설명은 없다."
+      }
+    ],
+    "verdict": "partially_supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00872984:risk:5",
+    "corp_name": "이마트",
+    "kind": "risk",
+    "title": "단기 차입 의존과 유동성 부담",
+    "description": "보고서 기준으로 1년 미만 만기 차입금의 원리금은 약 3조 3,373억 원입니다. 회사는 차입금 일부를 CP 등 단기자금으로 조달하고, 매출 입금액으로 일별 상환하며 다시 차입하는 구조를 씁니다. 현금및현금성자산은 약 1조 3,034억 원으로 전년보다 약 4,717억 원 줄었고, 은행 당좌차월·대출 한도 약정으로 이에 대비하고 있습니다.",
+    "chunk_ids": [
+      "20260318001024:4:5",
+      "20260318001024:10:0"
+    ],
+    "claims": [
+      {
+        "claim": "회사가 단기 차입에 의존하고 있고 이로 인한 유동성 부담이 있다",
+        "verdict": "partial",
+        "evidence_chunk_id": "20260318001024:10:0",
+        "note": "차입금 일부를 CP 등 단기자금으로 조달하는 사실은 청크에 있으나, '의존'이나 '유동성 부담'이라는 평가는 청크에 없고 청크는 유동성위험을 선제적으로 관리한다고만 설명합니다."
+      },
+      {
+        "claim": "1년 미만 만기 차입금의 원리금은 약 3조 3,373억 원이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:4:5",
+        "note": null
+      },
+      {
+        "claim": "회사는 차입금 일부를 CP 등 단기자금으로 조달한다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:10:0",
+        "note": null
+      },
+      {
+        "claim": "매출 입금액으로 단기차입금을 일별로 상환하고 다시 차입하는 구조를 쓴다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:10:0",
+        "note": null
+      },
+      {
+        "claim": "현금및현금성자산은 약 1조 3,034억 원으로 전년보다 약 4,717억 원 감소했다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:10:0",
+        "note": null
+      },
+      {
+        "claim": "은행 당좌차월 및 대출 한도 약정으로 유동성 부족에 대비하고 있다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:10:0",
+        "note": null
+      }
+    ],
+    "verdict": "partially_supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00872984:risk:6",
+    "corp_name": "이마트",
+    "kind": "risk",
+    "title": "변동금리 차입금의 이자율 노출",
+    "description": "회사는 변동금리 부채 대부분을 이자율스왑으로 고정금리처럼 바꿔 관리하고 있습니다. 그래도 차입금 약 1조 832억 원과 사채 300억 원은 이자율 변동에 노출되어 있다고 밝혔습니다(전기: 차입금 약 9,946억 원, 사채 1,300억 원). 금리 변동이 이자비용에 영향을 줄 수 있습니다.",
+    "chunk_ids": [
+      "20260318001024:4:3"
+    ],
+    "claims": [
+      {
+        "claim": "변동금리 차입금 일부(차입금·사채)가 이자율 변동 위험에 노출되어 있다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:4:3",
+        "note": null
+      },
+      {
+        "claim": "회사는 변동금리 부채 대부분을 이자율스왑으로 고정금리처럼 바꿔 관리하고 있다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:4:3",
+        "note": null
+      },
+      {
+        "claim": "이자율변동에 노출된 금액은 차입금 약 1조 832억 원과 사채 300억 원이다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:4:3",
+        "note": null
+      },
+      {
+        "claim": "전기 노출 금액은 차입금 약 9,946억 원, 사채 1,300억 원이다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:4:3",
+        "note": null
+      },
+      {
+        "claim": "금리 변동이 회사의 이자비용에 영향을 줄 수 있다.",
+        "verdict": "partial",
+        "evidence_chunk_id": "20260318001024:4:3",
+        "note": "청크에는 현금흐름 이자율위험 노출과 이자율 변동에 따른 손익 효과 계산만 있고, '이자비용'에 미치는 영향은 직접 언급되어 있지 않습니다."
+      }
+    ],
+    "verdict": "partially_supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00872984:business_direction:1",
+    "corp_name": "이마트",
+    "kind": "business_direction",
+    "title": "신규점·물류 중심 시설투자",
+    "description": "2025년에는 신규점 출점, 기존점 보완, 물류센터 등 시설투자에 7,887억 원을 사용했습니다. 2026년에도 미래 인프라 구축, 복합쇼핑몰 개발, 물류설비 증설, 시스템 개선 등으로 사업 경쟁력을 높일 계획입니다. 진행 중인 투자 중 ㈜이마트의 당기 투자액은 3,331억 원으로 가장 큽니다.",
+    "chunk_ids": [
+      "20260318001024:2:8",
+      "20260318001024:2:9"
+    ],
+    "claims": [
+      {
+        "claim": "시설투자가 신규점·물류 중심이다",
+        "verdict": "partial",
+        "evidence_chunk_id": "20260318001024:2:8",
+        "note": "청크는 신규점 출점, 기존점 보완, 물류센터 등을 투자 내용으로 나열할 뿐 신규점·물류가 중심이라는 비중이나 구성은 밝히지 않습니다."
+      },
+      {
+        "claim": "2025년 신규점 출점, 기존점 보완, 물류센터 등 시설투자에 7,887억 원을 사용했다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:2:8",
+        "note": null
+      },
+      {
+        "claim": "2026년에는 미래 인프라 구축, 복합쇼핑몰 개발, 물류설비 증설, 시스템 개선 등으로 사업 경쟁력을 높일 계획이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:2:8",
+        "note": null
+      },
+      {
+        "claim": "진행 중인 투자 중 ㈜이마트의 당기 투자액 3,331억 원이 가장 크다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:2:9",
+        "note": null
+      }
+    ],
+    "verdict": "partially_supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00872984:business_direction:2",
+    "corp_name": "이마트",
+    "kind": "business_direction",
+    "title": "체류형 복합쇼핑몰 확대",
+    "description": "㈜신세계프라퍼티와 ㈜스타필드고양은 단순 쇼핑 공간을 넘어 체류형·경험형 교외 복합쇼핑몰을 운영하고 있습니다. 앞으로 인천 청라와 광주광역시 등에 복합쇼핑몰 건설을 추진할 예정입니다. 안정적인 임대수익을 유지하면서 방문객 체류 시간과 공간 활용도를 높여 수익구조를 개선하려는 계획입니다.",
+    "chunk_ids": [
+      "20260318001024:9:16"
+    ],
+    "claims": [
+      {
+        "claim": "이마트 사업 방향으로 체류형 복합쇼핑몰을 확대한다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:9:16",
+        "note": null
+      },
+      {
+        "claim": "㈜신세계프라퍼티와 ㈜스타필드고양은 단순 쇼핑 공간을 넘어 체류형·경험형 교외 복합쇼핑몰을 운영하고 있다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:9:16",
+        "note": null
+      },
+      {
+        "claim": "앞으로 인천 청라와 광주광역시 등에 복합쇼핑몰 건설을 추진할 예정이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:9:16",
+        "note": null
+      },
+      {
+        "claim": "안정적인 임대수익을 유지하면서 수익구조 개선을 도모한다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:9:16",
+        "note": null
+      },
+      {
+        "claim": "방문객 체류 시간과 공간 활용도를 높여 수익구조를 개선하려는 계획이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:9:16",
+        "note": null
+      }
+    ],
+    "verdict": "supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00872984:business_direction:3",
+    "corp_name": "이마트",
+    "kind": "business_direction",
+    "title": "미국 식료품 매장 차별화",
+    "description": "해외사업 부문은 미국 캘리포니아·오레곤·워싱턴주에서 매장을 운영하고 있습니다. 와인 전문매장 같은 지역별 특화 매장을 늘리고, 신선상품·와인 등 PL상품과 오가닉 헬스 앤 뷰티, 건강보조식품을 강화할 계획입니다. 이를 통해 경쟁사와 차별화하고 시장점유율을 높이려 합니다.",
+    "chunk_ids": [
+      "20260318001024:9:24",
+      "20260318001024:9:25"
+    ],
+    "claims": [
+      {
+        "claim": "미국 매장에서 경쟁사와 차별화하는 전략을 추진한다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:9:24",
+        "note": null
+      },
+      {
+        "claim": "해외사업 부문은 미국 캘리포니아·오레곤·워싱턴주에서 매장을 운영하고 있다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:9:24",
+        "note": null
+      },
+      {
+        "claim": "와인 전문매장 같은 지역별 특화 전문매장을 확장할 계획이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:9:24",
+        "note": null
+      },
+      {
+        "claim": "신선상품·와인 등 다양한 PL상품을 개발·강화할 계획이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:9:24",
+        "note": null
+      },
+      {
+        "claim": "오가닉 라인의 헬스 앤 뷰티와 건강보조식품을 강화할 계획이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:9:24",
+        "note": null
+      },
+      {
+        "claim": "이러한 차별화를 통해 시장점유율을 높이려 한다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:9:24",
+        "note": null
+      }
+    ],
+    "verdict": "supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00872984:business_direction:4",
+    "corp_name": "이마트",
+    "kind": "business_direction",
+    "title": "신세계푸드 급식 사업 양도",
+    "description": "㈜신세계푸드는 전략적 사업 재편으로 경쟁력 있는 분야에 역량을 집중하겠다며 급식 사업을 양도했습니다. 2025년 8월 이사회 결의로 양도가액 1,200억 원의 영업양수도 계약을 체결했고, 2025년 12월 1일 기준으로 양도를 마쳤습니다.",
+    "chunk_ids": [
+      "20260318001024:9:25"
+    ],
+    "claims": [
+      {
+        "claim": "㈜신세계푸드가 급식 사업을 양도했다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:9:25",
+        "note": null
+      },
+      {
+        "claim": "전략적 사업 재편으로 경쟁력 있는 분야에 역량을 집중하기 위한 결정이었다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:9:25",
+        "note": null
+      },
+      {
+        "claim": "2025년 8월 이사회 결의로 양도를 결정했다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:9:25",
+        "note": null
+      },
+      {
+        "claim": "양도가액 1,200억 원의 영업양수도 계약을 체결했다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:9:25",
+        "note": null
+      },
+      {
+        "claim": "2025년 12월 1일 기준으로 급식 사업 양도를 마쳤다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:9:25",
+        "note": null
+      }
+    ],
+    "verdict": "supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00872984:business_direction:5",
+    "corp_name": "이마트",
+    "kind": "business_direction",
+    "title": "AI·결제 기술 기반 효율화",
+    "description": "㈜플래티넘페이먼츠는 결제 인프라를 안정적으로 운영하면서 AI 결제, 생체인증 결제, 스테이블 코인 결제 등 새로운 결제 환경을 만들겠다고 밝혔습니다. ㈜신세계아이앤씨는 AX센터를 두고 AI와 빅데이터 기술을 연구하고 있으며, 2025년 연구개발비용은 약 16억 원(매출액 대비 0.2%)입니다.",
+    "chunk_ids": [
+      "20260318001024:9:16",
+      "20260318001024:5:10"
+    ],
+    "claims": [
+      {
+        "claim": "이마트 그룹이 AI·결제 기술을 기반으로 효율화를 추진한다",
+        "verdict": "partial",
+        "evidence_chunk_id": "20260318001024:9:16",
+        "note": "청크에는 AI 결제 등 기술 혁신(결제 편의성 개선)과 관계사 협력을 통한 운영 효율화가 따로 나오며, AI·결제 기술이 효율화의 기반이라는 연결은 없습니다."
+      },
+      {
+        "claim": "㈜플래티넘페이먼츠는 결제 인프라를 안정적으로 운영하겠다고 밝혔다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:9:16",
+        "note": null
+      },
+      {
+        "claim": "㈜플래티넘페이먼츠는 AI 결제, 생체인증 결제, 스테이블 코인 결제 등 새로운 결제 환경을 만들겠다고 밝혔다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:9:16",
+        "note": null
+      },
+      {
+        "claim": "㈜신세계아이앤씨는 AX센터를 두고 AI와 빅데이터 기술을 연구하고 있다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:5:10",
+        "note": null
+      },
+      {
+        "claim": "㈜신세계아이앤씨의 2025년 연구개발비용은 약 16억 원이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:5:10",
+        "note": null
+      },
+      {
+        "claim": "㈜신세계아이앤씨의 연구개발비는 매출액 대비 0.2%이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001024:5:10",
+        "note": null
+      }
+    ],
+    "verdict": "partially_supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00164742:risk:1",
+    "corp_name": "현대자동차",
+    "kind": "risk",
+    "title": "세타2 엔진 리콜·제조물책임 소송",
+    "description": "보고서 기준 연결실체는 국내외 소송에 피소되어 있고, 제조물책임 관련 소송도 진행 중입니다. 세타2 엔진 리콜과 관련해서는 국내외 관계기관의 조사를 받고 있으며, 결과와 영향은 예측할 수 없다고 밝히고 있습니다. 회사는 소송 결과를 합리적으로 예측하기 어렵지만 연결재무제표에 미치는 영향은 중요하지 않을 것으로 보고 있습니다.",
+    "chunk_ids": [
+      "20260318001394:20:5"
+    ],
+    "claims": [
+      {
+        "claim": "세타2 엔진 리콜과 관련한 제조물책임 소송 및 조사 리스크가 있다",
+        "verdict": "partial",
+        "evidence_chunk_id": "20260318001394:20:5",
+        "note": "청크에는 세타2 엔진 리콜 관련 관계기관 조사와 별도의 제조물책임 소송 계류가 각각 적혀 있으나, 세타2 엔진 리콜 관련 제조물책임 소송이 있다고는 나와 있지 않습니다."
+      },
+      {
+        "claim": "연결실체는 국내 및 해외 소송사건에 피소되어 계류 중이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:20:5",
+        "note": null
+      },
+      {
+        "claim": "제조물책임 관련 소송이 진행 중이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:20:5",
+        "note": null
+      },
+      {
+        "claim": "세타2 엔진 리콜과 관련해 국내외 관계기관의 조사를 받고 있다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:20:5",
+        "note": null
+      },
+      {
+        "claim": "조사의 결과와 영향은 예측할 수 없다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:20:5",
+        "note": null
+      },
+      {
+        "claim": "회사는 소송 결과를 합리적으로 예측하기 어렵지만 연결재무제표에 미치는 영향은 중요하지 않을 것으로 본다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:20:5",
+        "note": null
+      }
+    ],
+    "verdict": "partially_supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00164742:risk:2",
+    "corp_name": "현대자동차",
+    "kind": "risk",
+    "title": "현대로템 철도 입찰담합 손해배상",
+    "description": "2022년 공정거래위원회의 철도차량 입찰담합 제재와 관련해 현대로템이 손해배상 소송을 당했습니다. 국가철도공단이 제기한 소송의 소송가액은 약 444억 원(약 445억 원), 한국철도공사가 제기한 소송은 약 820억 원(약 820억 원)이며 둘 다 1심이 진행 중입니다. 패소하면 소송금액만큼 손실이 예상되지만, 패소 가능성은 합리적으로 예측할 수 없다고 합니다.",
+    "chunk_ids": [
+      "20260318001394:20:6",
+      "20260318001394:20:7"
+    ],
+    "claims": [
+      {
+        "claim": "2022년 공정거래위원회의 철도차량 입찰담합 제재와 관련해 현대로템이 손해배상 소송을 당했다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:20:6",
+        "note": null
+      },
+      {
+        "claim": "국가철도공단이 제기한 소송의 소송가액은 약 444억 원(약 445억 원)이다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:20:6",
+        "note": null
+      },
+      {
+        "claim": "한국철도공사가 제기한 소송의 소송가액은 약 820억 원이다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:20:7",
+        "note": null
+      },
+      {
+        "claim": "두 소송 모두 1심이 진행 중이다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:20:7",
+        "note": null
+      },
+      {
+        "claim": "패소하면 소송금액만큼 손실이 예상된다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:20:6",
+        "note": null
+      },
+      {
+        "claim": "패소 가능성은 현재로서 합리적으로 예측할 수 없다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:20:6",
+        "note": null
+      }
+    ],
+    "verdict": "supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00164742:risk:3",
+    "corp_name": "현대자동차",
+    "kind": "risk",
+    "title": "안전·환경 등 자동차 규제 강화",
+    "description": "자동차 산업은 형식 승인, 안전, 환경 규제와 자동차 관련 조세 등 다양한 법령의 영향을 받습니다. 보고서는 관련 법규가 소비자 권익과 업체의 책임을 강화하는 방향으로 개정되는 추세라고 설명합니다. 개별소비세도 2025년 상반기에 한시적으로 3.5%로 인하되는 등 정책에 따라 바뀌어 왔습니다.",
+    "chunk_ids": [
+      "20260318001394:7:16",
+      "20260318001394:18:1"
+    ],
+    "claims": [
+      {
+        "claim": "안전·환경 등 자동차 규제가 강화되고 있다",
+        "verdict": "partial",
+        "evidence_chunk_id": "20260318001394:7:16",
+        "note": "안전 규제가 점차 강화된다는 내용은 있으나, 환경 규제는 산업에 영향을 미친다고만 되어 있고 강화된다는 서술은 없습니다."
+      },
+      {
+        "claim": "자동차 산업은 형식 승인, 안전, 환경 규제와 자동차 관련 조세 등 다양한 법령의 영향을 받는다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:7:16",
+        "note": null
+      },
+      {
+        "claim": "보고서는 관련 법규가 소비자 권익과 업체의 책임을 강화하는 방향으로 개정되는 추세라고 설명한다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:7:16",
+        "note": null
+      },
+      {
+        "claim": "개별소비세가 2025년 상반기에 한시적으로 3.5%로 인하되었다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:7:16",
+        "note": null
+      },
+      {
+        "claim": "개별소비세율은 정책에 따라 바뀌어 왔다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:7:16",
+        "note": null
+      }
+    ],
+    "verdict": "partially_supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00164742:risk:4",
+    "corp_name": "현대자동차",
+    "kind": "risk",
+    "title": "금융 계열사의 자동차 의존·경쟁 심화",
+    "description": "금융업(여신전문금융·카드)은 국내 시장이 성숙 단계여서 시장 규모가 크게 늘기 어렵고, 자동차금융 의존도가 높아 자동차 내수시장 성장률이 영업환경을 좌우한다고 합니다. 카드업은 가맹점 수수료율 규제와 가계부채 관리 강화로 수익성에 영향을 받을 전망입니다. 미국 할부금융 시장에서도 외국계 제조사 연계 금융사의 진출로 경쟁이 치열해지고 있습니다.",
+    "chunk_ids": [
+      "20260318001394:12:5"
+    ],
+    "claims": [
+      {
+        "claim": "금융 계열사(여신전문금융·카드)는 자동차금융 의존도가 높고 시장 경쟁이 심화되는 리스크가 있다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:12:5",
+        "note": null
+      },
+      {
+        "claim": "여신전문금융업 국내 시장이 성숙 단계여서 시장 규모가 크게 늘기 어렵다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:12:5",
+        "note": null
+      },
+      {
+        "claim": "자동차금융 의존도가 높아 자동차 내수시장 성장률이 영업환경을 좌우한다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:12:5",
+        "note": null
+      },
+      {
+        "claim": "카드업은 가맹점 수수료율 규제와 가계부채 관리 강화로 수익성에 영향을 받을 전망이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:12:5",
+        "note": null
+      },
+      {
+        "claim": "미국 할부금융 시장에서 외국계 제조사 연계 금융사의 진출로 경쟁이 치열해지고 있다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:12:5",
+        "note": null
+      }
+    ],
+    "verdict": "supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00164742:risk:5",
+    "corp_name": "현대자동차",
+    "kind": "risk",
+    "title": "원자재 가격 변동 위험",
+    "description": "주요 위험관리 대상은 자동차용 촉매에 쓰이는 귀금속과 전기차 배터리 원소재이며, 가격 변동성이 커지면 영업활동에 중요한 영향을 줄 수 있다고 밝힙니다. 회사는 상품스왑계약 등 파생상품으로 변동성을 줄이되 투기 목적 거래는 배제한다는 원칙입니다. 알루미늄은 톤당 2,419달러에서 2,632달러로, 구리는 9,147달러에서 9,945달러로 올랐습니다(2024년→2025년).",
+    "chunk_ids": [
+      "20260318001394:18:4",
+      "20260318001394:3:3"
+    ],
+    "claims": [
+      {
+        "claim": "주요 위험관리 대상은 자동차용 촉매에 쓰이는 귀금속과 전기차 배터리 원소재이다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:18:4",
+        "note": null
+      },
+      {
+        "claim": "원자재 가격 변동성이 커지면 회사의 영업활동에 중요한 영향을 줄 수 있다고 밝히고 있다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:18:4",
+        "note": null
+      },
+      {
+        "claim": "회사는 상품스왑계약 등 파생상품 거래로 원자재 가격 변동성을 줄인다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:18:4",
+        "note": null
+      },
+      {
+        "claim": "파생상품 거래에서 투기 목적 거래는 배제한다는 원칙이다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:18:4",
+        "note": null
+      },
+      {
+        "claim": "알루미늄 가격은 톤당 2,419달러(2024년)에서 2,632달러(2025년)로 올랐다.",
+        "verdict": "unsupported",
+        "evidence_chunk_id": null,
+        "note": "제공된 청크에는 알루미늄 가격이나 해당 숫자가 없다."
+      },
+      {
+        "claim": "구리 가격은 톤당 9,147달러(2024년)에서 9,945달러(2025년)로 올랐다.",
+        "verdict": "unsupported",
+        "evidence_chunk_id": null,
+        "note": "제공된 청크에는 구리 가격이나 해당 숫자가 없다."
+      }
+    ],
+    "verdict": "partially_supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00164742:risk:6",
+    "corp_name": "현대자동차",
+    "kind": "risk",
+    "title": "환율 변동 위험",
+    "description": "국내외 여러 사업장에서 영업하기 때문에 달러·유로·원화·신흥국 통화 가치 변동이 영업활동에 중요한 영향을 줄 수 있다고 합니다. 보고서 기준 환율이 5% 상승하면 법인세비용차감전순이익이 USD 기준 1,698억 원, EUR 기준 1,175억 원 늘어나고, 하락하면 같은 금액만큼 줄어듭니다. 회사는 외화 유입·유출 시기를 맞추는 방식과 통화선물·옵션으로 대응합니다.",
+    "chunk_ids": [
+      "20260318001394:15:5",
+      "20260318001394:18:3",
+      "20260318001394:18:4"
+    ],
+    "claims": [
+      {
+        "claim": "환율 변동은 회사의 영업활동에 중요한 영향을 줄 수 있는 위험이다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:18:3",
+        "note": null
+      },
+      {
+        "claim": "국내 및 다수 해외사업장에서 영업하기 때문에 달러·유로·원화·주요 신흥국 통화 가치 변동이 영업활동에 중요한 영향을 줄 수 있다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:18:3",
+        "note": null
+      },
+      {
+        "claim": "기능통화 대비 환율이 5% 상승하면 법인세비용차감전순이익이 USD 기준 약 1,698억 원(169,797백만원), EUR 기준 약 1,175억 원(117,527백만원) 증가한다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:15:5",
+        "note": null
+      },
+      {
+        "claim": "환율이 5% 하락하면 법인세비용차감전순이익이 상승 시와 같은 금액만큼 감소한다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:15:5",
+        "note": null
+      },
+      {
+        "claim": "회사는 외화자금의 유입과 유출을 통화별·만기별로 일치시키는 방식(Matching)으로 환위험에 대응한다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:18:3",
+        "note": null
+      },
+      {
+        "claim": "회사는 통화선물 및 옵션 등 파생금융상품 거래로 환위험에 대응한다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:18:4",
+        "note": null
+      }
+    ],
+    "verdict": "supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00164742:business_direction:1",
+    "corp_name": "현대자동차",
+    "kind": "business_direction",
+    "title": "현지화와 글로벌 생산능력 확대",
+    "description": "2026년 핵심 전략 중 하나로 미국 신공장(HMGMA) 본격 가동, 미국 내 하이브리드 생산 시작, 인도·사우디아라비아·베트남 신규 생산 거점 구축을 제시했습니다. 2030년까지 그룹사 기준 글로벌 생산능력을 연간 120만 대 늘려 통상 리스크에 대응하겠다는 계획입니다.",
+    "chunk_ids": [
+      "20260318001394:18:5",
+      "20260318001394:18:6"
+    ],
+    "claims": [
+      {
+        "claim": "2026년 핵심 전략의 하나로 현지화 전략 강화를 제시했다(현지화와 글로벌 생산능력 확대).",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:18:5",
+        "note": null
+      },
+      {
+        "claim": "미국 신공장(HMGMA)이 본격 가동된다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:18:5",
+        "note": null
+      },
+      {
+        "claim": "미국 내 하이브리드(HEV) 차량 생산이 시작된다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:18:5",
+        "note": null
+      },
+      {
+        "claim": "인도, 사우디아라비아, 베트남에 신규 생산 거점을 구축한다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:18:5",
+        "note": null
+      },
+      {
+        "claim": "2030년까지 그룹사 기준으로 글로벌 생산능력을 연간 120만 대 확대한다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:18:5",
+        "note": null
+      },
+      {
+        "claim": "생산능력 확대는 통상 리스크에 대응하기 위한 것이다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:18:5",
+        "note": null
+      }
+    ],
+    "verdict": "supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00164742:business_direction:2",
+    "corp_name": "현대자동차",
+    "kind": "business_direction",
+    "title": "지역별 특화 상품 전략",
+    "description": "중국에서는 향후 5년간 20종 신차를 내놓고 연간 50만 대 판매를 목표로 합니다. 유럽에서는 18개월간 5종 신모델을 출시하고 2027년까지 전 모델에 환경차 버전을 제공할 계획입니다. 인도에서는 현지 설계 SUV 전기차 공개와 2030년까지 50억 달러 투자를, 북미에서는 주행거리연장형 전기차(EREV)와 중형 픽업트럭 출시를 계획하고 있습니다.",
+    "chunk_ids": [
+      "20260318001394:18:6"
+    ],
+    "claims": [
+      {
+        "claim": "현대자동차는 지역별 특화 상품 전략을 전개하고 있다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:18:6",
+        "note": null
+      },
+      {
+        "claim": "중국에서는 향후 5년간 20종 신차를 출시하고 연간 50만 대 판매를 목표로 한다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:18:6",
+        "note": null
+      },
+      {
+        "claim": "유럽에서는 향후 18개월간 5종 신규 모델을 출시할 계획이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:18:6",
+        "note": null
+      },
+      {
+        "claim": "유럽에서는 2027년까지 모든 모델에 환경차 버전을 제공할 계획이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:18:6",
+        "note": null
+      },
+      {
+        "claim": "인도에서는 현지 설계·개발 SUV 전기차를 공개하고 2030년까지 50억 달러를 투자할 계획이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:18:6",
+        "note": null
+      },
+      {
+        "claim": "북미에서는 주행거리연장형 전기차(EREV)와 중형 픽업트럭 출시를 계획하고 있다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:18:6",
+        "note": null
+      }
+    ],
+    "verdict": "supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00164742:business_direction:3",
+    "corp_name": "현대자동차",
+    "kind": "business_direction",
+    "title": "대규모 국내외 투자 계획",
+    "description": "그룹은 2026~2030년 국내에 125조 원을 투자할 계획이며, 이 중 50.5조 원은 자율주행·로보틱스·전동화·SDV·수소에너지 등 미래 사업, 38.5조 원은 연구개발에 쓰입니다. 미국에는 2025~2028년 260억 달러를 투자할 계획입니다. 2026년 투자 계획 합계는 약 18조 원(약 18조 원)으로 2025년 실적 약 14.6조 원보다 큽니다.",
+    "chunk_ids": [
+      "20260318001394:14:3",
+      "20260318001394:3:6"
+    ],
+    "claims": [
+      {
+        "claim": "그룹은 2026~2030년 5년간 국내에 총 125조 원을 투자할 계획이다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:14:3",
+        "note": null
+      },
+      {
+        "claim": "125조 원 중 50.5조 원은 자율주행·로보틱스·전동화·SDV·수소에너지 등 미래 사업에 투자한다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:14:3",
+        "note": null
+      },
+      {
+        "claim": "125조 원 중 38.5조 원은 연구개발에 투자한다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:14:3",
+        "note": null
+      },
+      {
+        "claim": "미국에는 2025~2028년 총 260억 달러를 투자할 계획이다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:14:3",
+        "note": null
+      },
+      {
+        "claim": "2026년 투자 계획 합계는 약 18조 원이다(179,976억 원).",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:3:6",
+        "note": null
+      },
+      {
+        "claim": "2025년 투자 실적은 약 14.6조 원(146,172억 원)이며, 2026년 계획이 이보다 크다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:3:6",
+        "note": null
+      }
+    ],
+    "verdict": "supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00164742:business_direction:4",
+    "corp_name": "현대자동차",
+    "kind": "business_direction",
+    "title": "연구개발 투자와 미래 기술 강화",
+    "description": "연결 기준 연구개발비용은 2025년 약 5.5조 원(약 5조 5,354억 원)으로 매출액 대비 3.0%이며, 2024년 2.6%, 2023년 2.4%에서 꾸준히 높아졌습니다. 자율주행·ADAS, 전기차·하이브리드·연료전지, 로봇·수소 분야 특허 확보도 강화하고 있습니다.",
+    "chunk_ids": [
+      "20260318001394:6:2",
+      "20260318001394:7:15"
+    ],
+    "claims": [
+      {
+        "claim": "연구개발 투자를 늘리고 있으며 미래 기술 분야 역량을 강화하고 있다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:6:2",
+        "note": null
+      },
+      {
+        "claim": "연결 기준 연구개발비용은 2025년 약 5.5조 원(약 5조 5,354억 원)이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:6:2",
+        "note": null
+      },
+      {
+        "claim": "2025년 연구개발비/매출액 비율은 3.0%이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:6:2",
+        "note": null
+      },
+      {
+        "claim": "연구개발비/매출액 비율이 2023년 2.4%, 2024년 2.6%, 2025년 3.0%로 꾸준히 높아졌다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:6:2",
+        "note": null
+      },
+      {
+        "claim": "자율주행·ADAS, 전기차·하이브리드·연료전지, 로봇·수소 분야의 특허 확보를 강화하고 있다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:7:15",
+        "note": null
+      }
+    ],
+    "verdict": "supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00164742:business_direction:5",
+    "corp_name": "현대자동차",
+    "kind": "business_direction",
+    "title": "제네시스·N 브랜드 고급화",
+    "description": "제네시스는 2030년까지 연간 35만 대 판매를 목표로 미국·유럽·중국·중동 시장에서 성장을 추진합니다. 럭셔리 SUV, 고성능, 하이브리드·EREV 중심으로 제품 전략을 고도화하고, Hyundai N 브랜드는 2030년까지 7종 이상으로 확대할 계획입니다.",
+    "chunk_ids": [
+      "20260318001394:7:27"
+    ],
+    "claims": [
+      {
+        "claim": "제네시스·N 브랜드 고급화를 사업 방향으로 추진한다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:7:27",
+        "note": null
+      },
+      {
+        "claim": "제네시스는 2030년까지 연간 35만 대 판매를 목표로 한다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:7:27",
+        "note": null
+      },
+      {
+        "claim": "미국·유럽·중국·중동 시장에서 성장을 추진한다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:7:27",
+        "note": null
+      },
+      {
+        "claim": "럭셔리 SUV, 고성능, 하이브리드·EREV 중심으로 제품 전략을 고도화한다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:7:27",
+        "note": null
+      },
+      {
+        "claim": "Hyundai N 브랜드는 2030년까지 7종 이상으로 확대할 계획이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20260318001394:7:27",
+        "note": null
+      }
+    ],
+    "verdict": "supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00382199:risk:1",
+    "corp_name": "신한지주",
+    "kind": "risk",
+    "title": "금융투자업 경쟁 심화",
+    "description": "보고서에 따르면 금융투자업은 수익구조가 비슷하고 업무 형태가 정형화되어 있어 차별화 요소가 제한적이고 진입장벽도 높지 않아 경쟁 강도가 높습니다. 최근 카카오페이, 토스 등 ICT 업체가 증권업에 진출하면서 온라인 브로커리지와 자산관리 시장의 경쟁이 더 심해졌다고 밝혔습니다.",
+    "chunk_ids": [
+      "20261007000218:7:3",
+      "20261007000218:4:26"
+    ],
+    "claims": [
+      {
+        "claim": "금융투자업은 경쟁 강도가 높은 업종이다(경쟁 심화 리스크).",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:4:26",
+        "note": null
+      },
+      {
+        "claim": "금융투자업은 수익구조가 비슷하고 업무 형태가 정형화되어 있어 차별화 가능 요소가 제한적이다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:4:26",
+        "note": null
+      },
+      {
+        "claim": "금융투자업은 진입장벽이 높지 않다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:4:26",
+        "note": null
+      },
+      {
+        "claim": "카카오페이, 토스 등 ICT 업체가 증권업에 진출했다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:4:26",
+        "note": null
+      },
+      {
+        "claim": "ICT 업체의 증권업 진출로 온라인 브로커리지와 자산관리 시장의 경쟁이 더 심화되고 있다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:4:26",
+        "note": null
+      }
+    ],
+    "verdict": "supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00382199:risk:2",
+    "corp_name": "신한지주",
+    "kind": "risk",
+    "title": "개인 투자자 의존과 거래대금 변동",
+    "description": "국내 증시 거래대금에서 개인 투자자 비중이 57.7%로 매우 높고, 이들의 참여가 위탁매매 수익에 큰 영향을 준다고 설명합니다. 코스피 지수와 거래대금이 2025년에 크게 늘었지만, 증시 거래대금에 따라 수익이 흔들릴 수 있어 IB 부문으로 수익을 다변화하려 한다고 밝혔습니다.",
+    "chunk_ids": [
+      "20261007000218:7:3"
+    ],
+    "claims": [
+      {
+        "claim": "개인 투자자의 참여 비중이 높아 이들의 참여가 위탁매매 수익에 큰 영향을 주며, 수익이 증시 거래대금 변동에 노출된다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:7:3",
+        "note": null
+      },
+      {
+        "claim": "2025년 누적 증시 거래대금에서 개인 투자자 비중은 57.7%이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:7:3",
+        "note": null
+      },
+      {
+        "claim": "코스피 지수와 거래대금이 2025년에 크게 늘었다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:7:3",
+        "note": null
+      },
+      {
+        "claim": "증시 거래대금에 따라 수익이 흔들릴 수 있다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:7:3",
+        "note": null
+      },
+      {
+        "claim": "IB 부문으로 수익을 다변화해 증시 거래대금의 영향을 줄이려 한다고 밝혔다",
+        "verdict": "partial",
+        "evidence_chunk_id": "20261007000218:7:3",
+        "note": "청크는 이 노력을 신한지주가 아니라 '금융투자업계' 전반의 것으로 서술하며, 회사 자체의 계획으로는 나와 있지 않다."
+      }
+    ],
+    "verdict": "partially_supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00382199:risk:3",
+    "corp_name": "신한지주",
+    "kind": "risk",
+    "title": "대출 규제로 인한 성장 둔화",
+    "description": "신용대출 시장은 가격 규제, 스트레스DSR 3단계, 신용대출에 카드론을 포함하는 규제 등 강한 규제가 이어지면서 성장세가 둔화되었다고 보고서는 설명합니다. 이에 비규제 상품을 늘려 포트폴리오를 다변화해야 하는 상황이라고 밝혔습니다.",
+    "chunk_ids": [
+      "20261007000218:7:3"
+    ],
+    "claims": [
+      {
+        "claim": "신용대출 시장은 강한 규제가 이어지면서 성장세가 둔화되었다(대출 규제로 인한 성장 둔화)",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:7:3",
+        "note": null
+      },
+      {
+        "claim": "규제의 내용은 가격 규제, 스트레스DSR 3단계, 신용대출에 카드론 포함이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:7:3",
+        "note": null
+      },
+      {
+        "claim": "비규제 상품 확대를 통해 포트폴리오를 다변화해야 하는 상황이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:7:3",
+        "note": null
+      }
+    ],
+    "verdict": "supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00382199:risk:4",
+    "corp_name": "신한지주",
+    "kind": "risk",
+    "title": "계열사 소송 및 책임준공 분쟁",
+    "description": "신한자산신탁은 책임준공의무 불이행 등을 이유로 한 손해배상 소송 여러 건에 응소 중이며, 패소 시 고유계정에 영향이 있을 수 있다고 기재했습니다. 신한캐피탈도 PF대주단협약 관련 채권매매대금 청구(소가 약 289억 원, 약 289억 원) 등 소송이 진행 중이고, 신한투자증권은 DLS 관련 부당이득반환 청구 소송을 제기해 진행 중입니다.",
+    "chunk_ids": [
+      "20261007000218:12:16",
+      "20261007000218:12:11",
+      "20261007000218:12:4"
+    ],
+    "claims": [
+      {
+        "claim": "신한지주 계열사(신한자산신탁, 신한캐피탈, 신한투자증권)가 소송과 책임준공 관련 분쟁에 연루되어 있다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:12:16",
+        "note": null
+      },
+      {
+        "claim": "신한자산신탁은 책임준공의무 불이행 등을 이유로 한 손해배상 소송 여러 건에 응소 중이다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:12:16",
+        "note": null
+      },
+      {
+        "claim": "신한자산신탁이 패소하면 고유계정에 영향이 있을 수 있다고 기재했다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:12:16",
+        "note": null
+      },
+      {
+        "claim": "신한캐피탈은 PF대주단협약 상 채권매수청구권 행사에 따른 채권매매대금 청구 소송(소가 약 289억 원)이 진행 중이다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:12:11",
+        "note": null
+      },
+      {
+        "claim": "신한캐피탈은 그 밖에도 책임준공 약정 관련 손해배상 청구 등 다른 소송이 진행 중이다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:12:11",
+        "note": null
+      },
+      {
+        "claim": "신한투자증권은 DLS 관련 부당이득반환 청구 소송을 제기해 진행 중이다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:12:4",
+        "note": null
+      }
+    ],
+    "verdict": "supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00382199:risk:5",
+    "corp_name": "신한지주",
+    "kind": "risk",
+    "title": "내부통제·규제 위반 제재 이력",
+    "description": "신한투자증권은 증권신고서 제출의무 위반 과징금, 한국거래소의 주의촉구와 제재금 등을 받았고, 알고리즘 로직 변경 시 통제 절차 미비로 대규모 주문오류가 발생한 사례도 기재했습니다. 회사는 재발 방지를 위해 내부통제와 관리감독을 강화했다고 밝혔습니다.",
+    "chunk_ids": [
+      "20261007000218:13:68",
+      "20261007000218:13:49",
+      "20261007000218:13:65"
+    ],
+    "claims": [
+      {
+        "claim": "신한투자증권은 내부통제·규제 위반으로 제재를 받은 이력이 있다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:13:49",
+        "note": null
+      },
+      {
+        "claim": "신한투자증권은 증권신고서 제출의무 위반으로 금융위원회로부터 과징금을 부과받았다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:13:49",
+        "note": null
+      },
+      {
+        "claim": "한국거래소로부터 주의촉구 조치와 제재금(약식제재금) 부과를 받았다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:13:65",
+        "note": null
+      },
+      {
+        "claim": "자기매매계좌의 알고리즘 로직 변경 과정에서 적정한 통제절차 없이 잘못된 코드를 적용해 대규모 주문오류가 발생한 사례가 기재되어 있다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:13:68",
+        "note": null
+      },
+      {
+        "claim": "회사는 재발 방지를 위해 내부통제와 관리감독(업무지도 및 감리감독)을 강화했다고 밝혔다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:13:68",
+        "note": null
+      }
+    ],
+    "verdict": "supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00382199:risk:6",
+    "corp_name": "신한지주",
+    "kind": "risk",
+    "title": "유동성 위험 관리",
+    "description": "보고서는 유동성위험을 자산·부채 만기 불일치나 급격한 자금 유출로 손실이나 지급불능이 생길 위험으로 정의합니다. 이에 대비해 그룹 공통 3가지 시나리오로 매월 스트레스테스트를 하고, 실리콘밸리 은행 파산 이후 은행·저축은행에 뱅크런 시나리오를 적용한 분석과 비상조달계획을 점검하고 있다고 밝혔습니다.",
+    "chunk_ids": [
+      "20261007000218:8:0",
+      "20261007000218:8:1"
+    ],
+    "claims": [
+      {
+        "claim": "보고서는 유동성위험을 자산·부채 간 만기(기일) 불일치 또는 급격한 자금 유출로 손실이 발생하거나 지급불능 상태가 될 위험으로 정의한다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:8:0",
+        "note": null
+      },
+      {
+        "claim": "그룹 공통 기준의 3가지 시나리오(고유 위기, 대외 시장 위기, 대내외 총체적 위기)를 반영해 스트레스테스트를 수행한다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:8:0",
+        "note": null
+      },
+      {
+        "claim": "스트레스테스트는 매월 수행한다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:8:0",
+        "note": null
+      },
+      {
+        "claim": "실리콘밸리 은행 파산 이후 은행과 저축은행에 뱅크런 시나리오를 적용한 위기상황분석을 실시했다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:8:0",
+        "note": null
+      },
+      {
+        "claim": "뱅크런 시나리오 분석에 따른 비상조달계획을 수립하고 점검하고 있다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:8:0",
+        "note": null
+      }
+    ],
+    "verdict": "supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00382199:business_direction:1",
+    "corp_name": "신한지주",
+    "kind": "business_direction",
+    "title": "미래형 IB 역량과 신성장 투자",
+    "description": "AI 데이터센터, 전력망 등 신성장 섹터 인프라로 사업영역을 넓히고 첨단전략산업 관련 기업과 PE·VC 고객 관리를 고도화하겠다고 밝혔습니다. 리츠 시장 확대에 맞춘 AMC 및 우량 리츠 사업 강화, 원신한 Private Credit 프로젝트 협업도 추진합니다.",
+    "chunk_ids": [
+      "20261007000218:1:67"
+    ],
+    "claims": [
+      {
+        "claim": "미래형 IB 역량 확보와 신성장 섹터에 대한 투자를 확대하는 것이 사업 방향이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:1:67",
+        "note": null
+      },
+      {
+        "claim": "AI 데이터센터, 전력망 등 신성장 섹터 인프라로 사업영역을 확장하겠다고 밝혔다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:1:67",
+        "note": null
+      },
+      {
+        "claim": "첨단전략산업 관련 기업과 PE·VC 고객에 대한 관리를 고도화하겠다고 밝혔다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:1:67",
+        "note": null
+      },
+      {
+        "claim": "리츠 시장 확대 예상에 맞춰 AMC 및 우량 리츠 사업을 강화한다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:1:67",
+        "note": null
+      },
+      {
+        "claim": "사모사채 관련 원신한 Private Credit 프로젝트 협업을 추진한다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:1:67",
+        "note": null
+      }
+    ],
+    "verdict": "supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00382199:business_direction:2",
+    "corp_name": "신한지주",
+    "kind": "business_direction",
+    "title": "글로벌 영토 확장",
+    "description": "글로벌 데스크와 인바운드 주식 거래 비즈니스로 고객 기반을 넓히고, 미국·선진시장 디지털자산 등에서 전략적 투자 대상을 찾겠다고 합니다. 베트남은 리테일, 인도네시아는 IB, 홍콩은 IB 글로벌 허브 역할을 강화하고 현지법인 내부통제 감독도 높일 계획입니다.",
+    "chunk_ids": [
+      "20261007000218:1:70"
+    ],
+    "claims": [
+      {
+        "claim": "신한지주는 글로벌 비즈니스 기반을 효율적으로 확장하는 방향을 추진한다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:1:70",
+        "note": null
+      },
+      {
+        "claim": "글로벌 데스크를 통한 비즈니스 영역 확대와 인바운드 주식 거래 비즈니스 진출로 고객 기반을 넓힌다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:1:70",
+        "note": null
+      },
+      {
+        "claim": "미국 및 선진시장 디지털자산 등의 분야에서 전략적 투자 대상을 발굴한다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:1:70",
+        "note": null
+      },
+      {
+        "claim": "베트남은 리테일 경쟁력 강화, 인도네시아는 IB 경쟁력 강화에 집중한다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:1:70",
+        "note": null
+      },
+      {
+        "claim": "홍콩은 IB 비즈니스의 글로벌 허브 역할을 강화한다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:1:70",
+        "note": null
+      },
+      {
+        "claim": "글로벌 비즈니스 관련 내부통제 체계를 고도화하고, 현지법인 이사회의 내부통제 현황에 대한 관리 감독을 강화한다.",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:1:70",
+        "note": null
+      }
+    ],
+    "verdict": "supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00382199:business_direction:3",
+    "corp_name": "신한지주",
+    "kind": "business_direction",
+    "title": "시스템 재구축과 AI 기반 운영",
+    "description": "결산 시스템과 차세대 시스템 구축 등 운영체계를 전면 재정비하고, 수기업무 전산화로 운영리스크를 줄이겠다고 밝혔습니다. 또 AI 기반 DevOps인 AIOps로 운영·서비스 품질을 높이고 시스템 이상 탐지 등에 활용할 계획입니다.",
+    "chunk_ids": [
+      "20261007000218:1:63"
+    ],
+    "claims": [
+      {
+        "claim": "시스템/프로세스를 전면 재구축하고 AI 기반 운영체계(AIOps)를 추진한다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:1:63",
+        "note": null
+      },
+      {
+        "claim": "결산 시스템과 차세대 시스템 구축 등 운영체계 고도화를 위해 시스템을 전면 재정비할 계획이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:1:63",
+        "note": null
+      },
+      {
+        "claim": "전사 차원의 수기업무 전산화로 운영리스크를 줄이려 한다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:1:63",
+        "note": null
+      },
+      {
+        "claim": "IT 개발-운영 통합(DevOps)을 AI 기반으로 구축한 AIOps를 도입하려 한다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:1:63",
+        "note": null
+      },
+      {
+        "claim": "AIOps로 운영 및 서비스 품질을 향상시키려 한다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:1:63",
+        "note": null
+      },
+      {
+        "claim": "AIOps를 시스템 인프라 이상 탐지 등에 활용할 계획이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:1:63",
+        "note": null
+      }
+    ],
+    "verdict": "supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00382199:business_direction:4",
+    "corp_name": "신한지주",
+    "kind": "business_direction",
+    "title": "AI·디지털 인재 확보와 운영 효율화",
+    "description": "AI·디지털 우수인재 영입과 기존 인력 리텐션에 집중하고, 내부통제 인재밀집도 강화를 위한 인재 확보도 이어가겠다고 합니다. 24시간 운영체계 구축과 시니어 패키지 도입 등 조직 운영 효율화도 추진합니다.",
+    "chunk_ids": [
+      "20261007000218:1:64"
+    ],
+    "claims": [
+      {
+        "claim": "AI·디지털 우수인재 영입과 기존 인력 리텐션에 집중한다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:1:64",
+        "note": null
+      },
+      {
+        "claim": "내부통제 인재밀집도 강화를 위한 인재 확보를 이어간다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:1:64",
+        "note": null
+      },
+      {
+        "claim": "24시간 운영체계를 구축한다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:1:64",
+        "note": null
+      },
+      {
+        "claim": "시니어 패키지를 도입한다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:1:64",
+        "note": null
+      },
+      {
+        "claim": "이러한 조직 운영 효율화를 추진한다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:1:64",
+        "note": null
+      }
+    ],
+    "verdict": "supported",
+    "error": null,
+    "invalid_evidence": 0
+  },
+  {
+    "item_id": "00382199:business_direction:5",
+    "corp_name": "신한지주",
+    "kind": "business_direction",
+    "title": "AI Agent 도입과 그룹 시너지",
+    "description": "ERP 데이터를 활용한 AI Agent 도입과 기업 자금예측 서비스 고도화를 단계적으로 추진할 계획입니다. 그룹은 계열사 간 협업을 확대해 시너지를 강화하고 미래 신성장동력을 찾겠다고 밝혔습니다.",
+    "chunk_ids": [
+      "20261007000218:7:35"
+    ],
+    "claims": [
+      {
+        "claim": "신한지주가 ERP 데이터를 활용한 AI Agent 도입을 추진할 계획이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:7:35",
+        "note": null
+      },
+      {
+        "claim": "기업 자금예측 서비스 고도화를 추진할 계획이다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:7:35",
+        "note": null
+      },
+      {
+        "claim": "AI Agent 도입과 자금예측 서비스 고도화를 단계적으로 추진한다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:7:35",
+        "note": null
+      },
+      {
+        "claim": "그룹은 계열사 간 협업을 확대해 시너지를 강화하려 한다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:7:35",
+        "note": null
+      },
+      {
+        "claim": "그룹은 미래 신성장동력을 찾겠다고 밝혔다",
+        "verdict": "supported",
+        "evidence_chunk_id": "20261007000218:7:35",
+        "note": null
+      }
+    ],
+    "verdict": "supported",
+    "error": null,
+    "invalid_evidence": 0
+  }
+]

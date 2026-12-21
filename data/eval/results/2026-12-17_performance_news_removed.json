@@ -1,0 +1,406 @@
+{
+  "suite": "performance",
+  "run_date": "2026-12-17",
+  "metrics": {
+    "runs": 10,
+    "runs_crashed": 0,
+    "runs_with_node_errors": 0,
+    "runs_path_mismatch": 0,
+    "full_runs": 8,
+    "full_p50_seconds": 93.05,
+    "full_p95_seconds": 97.68,
+    "full_min_seconds": 81.19,
+    "full_max_seconds": 97.68,
+    "full_mean_seconds": 90.79,
+    "full_warm_runs": 7,
+    "full_warm_p50_seconds": 92.31,
+    "full_warm_p95_seconds": 96.02,
+    "full_warm_min_seconds": 81.19,
+    "full_warm_max_seconds": 96.02,
+    "full_warm_mean_seconds": 89.81,
+    "no_data_runs": 2,
+    "no_data_p50_seconds": 30.7,
+    "no_data_p95_seconds": 36.9,
+    "no_data_min_seconds": 24.49,
+    "no_data_max_seconds": 36.9,
+    "no_data_mean_seconds": 30.7,
+    "target_p50_seconds": 90.0,
+    "passed": false,
+    "warm_passed": false,
+    "paired_paired_runs": 8,
+    "paired_old_structure_p50_seconds": 93.05,
+    "paired_gap_decoupling_gain_mean_seconds": 0.0,
+    "paired_gap_decoupling_gain_runs": 0,
+    "paired_model_residual_mean_seconds": 0.01,
+    "calls_per_run_mean": 4.6,
+    "cost_usd_per_run_mean": 0.1891,
+    "cost_usd_full_per_run_mean": 0.2212,
+    "cost_usd_total": 1.8911,
+    "total_input_tokens": 322234,
+    "total_output_tokens": 124675,
+    "total_cache_read_tokens": 0,
+    "total_cache_creation_tokens": 0
+  },
+  "breakdown": {
+    "노드별 p50 초(전체 경로)": {
+      "company_snapshot": 12.2,
+      "gap_analysis": 26.5,
+      "key_summary": 9.71,
+      "load_experiences": 0.0,
+      "news_digest": 0.01,
+      "parse_posting": 15.2,
+      "prepare_company_data": 0.0,
+      "resolve_company": 0.35,
+      "risk_analysis": 38.39
+    },
+    "공고별 평균 초": {
+      "posting_a.txt": 90.75,
+      "posting_c_hyundai.txt": 90.83,
+      "posting_b.txt": 30.7
+    },
+    "병렬 구간 최장 노드(회수)": {
+      "company_snapshot": 0.0,
+      "news_digest": 0.0,
+      "risk_analysis": 8.0
+    }
+  },
+  "failures": [],
+  "config": {
+    "plan": [
+      [
+        "posting_a.txt",
+        4,
+        "full"
+      ],
+      [
+        "posting_c_hyundai.txt",
+        4,
+        "full"
+      ],
+      [
+        "posting_b.txt",
+        2,
+        "no_data"
+      ]
+    ],
+    "order": [
+      "posting_a.txt",
+      "posting_c_hyundai.txt",
+      "posting_b.txt",
+      "posting_a.txt",
+      "posting_c_hyundai.txt",
+      "posting_b.txt",
+      "posting_a.txt",
+      "posting_c_hyundai.txt",
+      "posting_a.txt",
+      "posting_c_hyundai.txt"
+    ],
+    "model": "claude-sonnet-5-5",
+    "news_node": "removed",
+    "ingest": false,
+    "experiences": "data\\user\\experiences.json",
+    "postings_dir": "tests/fixtures/postings",
+    "runs": [
+      {
+        "index": 0,
+        "posting": "posting_a.txt",
+        "expected_path": "full",
+        "observed_path": "full",
+        "cold": true,
+        "seconds": 97.68,
+        "node_seconds": {
+          "parse_posting": 14.54,
+          "resolve_company": 0.31,
+          "prepare_company_data": 0.0,
+          "company_snapshot": 18.81,
+          "load_experiences": 0.0,
+          "risk_analysis": 47.22,
+          "gap_analysis": 25.93,
+          "news_digest": 0.24,
+          "key_summary": 9.66
+        },
+        "usage": {
+          "calls": 5,
+          "input_tokens": 37740,
+          "output_tokens": 13641,
+          "cache_read_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost_usd": 0.2119,
+        "node_errors": {},
+        "crashed": null
+      },
+      {
+        "index": 1,
+        "posting": "posting_c_hyundai.txt",
+        "expected_path": "full",
+        "observed_path": "full",
+        "cold": false,
+        "seconds": 93.78,
+        "node_seconds": {
+          "parse_posting": 14.51,
+          "resolve_company": 0.36,
+          "prepare_company_data": 0.0,
+          "company_snapshot": 11.59,
+          "load_experiences": 0.0,
+          "risk_analysis": 36.1,
+          "gap_analysis": 32.34,
+          "news_digest": 0.17,
+          "key_summary": 10.47
+        },
+        "usage": {
+          "calls": 5,
+          "input_tokens": 38495,
+          "output_tokens": 15393,
+          "cache_read_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost_usd": 0.2309,
+        "node_errors": {},
+        "crashed": null
+      },
+      {
+        "index": 2,
+        "posting": "posting_b.txt",
+        "expected_path": "no_data",
+        "observed_path": "no_data",
+        "cold": false,
+        "seconds": 36.9,
+        "node_seconds": {
+          "parse_posting": 3.74,
+          "resolve_company": 0.37,
+          "prepare_company_data": 0.0,
+          "company_snapshot": 0.0,
+          "load_experiences": 0.0,
+          "risk_analysis": 0.0,
+          "gap_analysis": 30.39,
+          "news_digest": 0.0,
+          "key_summary": 2.39
+        },
+        "usage": {
+          "calls": 3,
+          "input_tokens": 8979,
+          "output_tokens": 5132,
+          "cache_read_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost_usd": 0.0693,
+        "node_errors": {},
+        "crashed": null
+      },
+      {
+        "index": 3,
+        "posting": "posting_a.txt",
+        "expected_path": "full",
+        "observed_path": "full",
+        "cold": false,
+        "seconds": 87.23,
+        "node_seconds": {
+          "parse_posting": 15.86,
+          "resolve_company": 0.17,
+          "prepare_company_data": 0.0,
+          "company_snapshot": 5.97,
+          "load_experiences": 0.01,
+          "risk_analysis": 36.65,
+          "gap_analysis": 24.26,
+          "news_digest": 0.02,
+          "key_summary": 10.28
+        },
+        "usage": {
+          "calls": 5,
+          "input_tokens": 37754,
+          "output_tokens": 14290,
+          "cache_read_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost_usd": 0.2184,
+        "node_errors": {},
+        "crashed": null
+      },
+      {
+        "index": 4,
+        "posting": "posting_c_hyundai.txt",
+        "expected_path": "full",
+        "observed_path": "full",
+        "cold": false,
+        "seconds": 92.31,
+        "node_seconds": {
+          "parse_posting": 14.38,
+          "resolve_company": 0.36,
+          "prepare_company_data": 0.0,
+          "company_snapshot": 13.04,
+          "load_experiences": 0.0,
+          "risk_analysis": 41.25,
+          "gap_analysis": 27.07,
+          "news_digest": 0.01,
+          "key_summary": 9.23
+        },
+        "usage": {
+          "calls": 5,
+          "input_tokens": 38007,
+          "output_tokens": 15241,
+          "cache_read_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost_usd": 0.2284,
+        "node_errors": {},
+        "crashed": null
+      },
+      {
+        "index": 5,
+        "posting": "posting_b.txt",
+        "expected_path": "no_data",
+        "observed_path": "no_data",
+        "cold": false,
+        "seconds": 24.49,
+        "node_seconds": {
+          "parse_posting": 3.89,
+          "resolve_company": 0.19,
+          "prepare_company_data": 0.0,
+          "company_snapshot": 0.0,
+          "load_experiences": 0.0,
+          "risk_analysis": 0.0,
+          "gap_analysis": 14.99,
+          "news_digest": 0.0,
+          "key_summary": 5.41
+        },
+        "usage": {
+          "calls": 3,
+          "input_tokens": 8994,
+          "output_tokens": 3463,
+          "cache_read_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost_usd": 0.0526,
+        "node_errors": {},
+        "crashed": null
+      },
+      {
+        "index": 6,
+        "posting": "posting_a.txt",
+        "expected_path": "full",
+        "observed_path": "full",
+        "cold": false,
+        "seconds": 83.87,
+        "node_seconds": {
+          "parse_posting": 16.06,
+          "resolve_company": 0.35,
+          "prepare_company_data": 0.0,
+          "company_snapshot": 7.25,
+          "load_experiences": 0.0,
+          "risk_analysis": 33.29,
+          "gap_analysis": 24.39,
+          "news_digest": 0.0,
+          "key_summary": 9.76
+        },
+        "usage": {
+          "calls": 5,
+          "input_tokens": 37873,
+          "output_tokens": 13497,
+          "cache_read_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost_usd": 0.2107,
+        "node_errors": {},
+        "crashed": null
+      },
+      {
+        "index": 7,
+        "posting": "posting_c_hyundai.txt",
+        "expected_path": "full",
+        "observed_path": "full",
+        "cold": false,
+        "seconds": 96.02,
+        "node_seconds": {
+          "parse_posting": 17.07,
+          "resolve_company": 0.16,
+          "prepare_company_data": 0.0,
+          "company_snapshot": 12.8,
+          "load_experiences": 0.0,
+          "risk_analysis": 38.1,
+          "gap_analysis": 32.47,
+          "news_digest": 0.0,
+          "key_summary": 8.21
+        },
+        "usage": {
+          "calls": 5,
+          "input_tokens": 38062,
+          "output_tokens": 15492,
+          "cache_read_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost_usd": 0.231,
+        "node_errors": {},
+        "crashed": null
+      },
+      {
+        "index": 8,
+        "posting": "posting_a.txt",
+        "expected_path": "full",
+        "observed_path": "full",
+        "cold": false,
+        "seconds": 94.24,
+        "node_seconds": {
+          "parse_posting": 17.0,
+          "resolve_company": 0.36,
+          "prepare_company_data": 0.0,
+          "company_snapshot": 6.73,
+          "load_experiences": 0.0,
+          "risk_analysis": 38.67,
+          "gap_analysis": 27.87,
+          "news_digest": 0.0,
+          "key_summary": 10.33
+        },
+        "usage": {
+          "calls": 5,
+          "input_tokens": 38103,
+          "output_tokens": 15020,
+          "cache_read_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost_usd": 0.2264,
+        "node_errors": {},
+        "crashed": null
+      },
+      {
+        "index": 9,
+        "posting": "posting_c_hyundai.txt",
+        "expected_path": "full",
+        "observed_path": "full",
+        "cold": false,
+        "seconds": 81.19,
+        "node_seconds": {
+          "parse_posting": 14.4,
+          "resolve_company": 0.35,
+          "prepare_company_data": 0.0,
+          "company_snapshot": 13.01,
+          "load_experiences": 0.0,
+          "risk_analysis": 42.57,
+          "gap_analysis": 14.42,
+          "news_digest": 0.0,
+          "key_summary": 9.44
+        },
+        "usage": {
+          "calls": 5,
+          "input_tokens": 38227,
+          "output_tokens": 13506,
+          "cache_read_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost_usd": 0.2115,
+        "node_errors": {},
+        "crashed": null
+      }
+    ]
+  },
+  "notes": [
+    "가짜 공고 기준(tests/fixtures/postings, 가짜 이력서). 실제 공고는 더 길 수 있다.",
+    "대표 지표(full_*)는 DART·색인이 있는 회사의 오류 없는 회차다. 첫 회차는 임베딩 모델 로드가 섞인 콜드이고, full_warm_*는 그 회차를 뺀 값이다. 판정은 콜드를 포함한 값이 기준이다.",
+    "p50은 중앙값, p95는 최근접 순위다. 회차가 20 미만이라 p95는 최댓값과 같아 참고용이다.",
+    "news_digest 노드는 DART 공시 목록만 만든다(네이버 수집·LLM 요약 없음). 뉴스를 쓰던 때의 결과와는 측정 조건이 달라 직접 비교할 수 없다. 실행 환경·시간대에 따라 LLM 지연이 달라진다.",
+    "프롬프트 캐싱은 적용하지 않았다(cache_* 토큰 0이 정상). 적용 후 비교 기준으로 쓴다.",
+    "paired_*: 같은 회차의 노드 시간으로 옛 구조(갭이 뉴스를 기다림)의 소요를 추정한 값이다. 옛 구조 = 실측 + (옛 공식 − 새 공식)이며 측정값이 아니라 모델 추정이다. paired_model_residual_mean_seconds가 작을수록 공식이 실측과 맞는다.",
+    "CLI(make_brief.py)는 임베딩 모델을 백그라운드로 미리 로드한다. 여기서는 그렇게 하지 않아 콜드 회차가 CLI보다 길게 나올 수 있다.",
+    "비용 계산은 입력 $2 / 출력 $10 / 캐시 읽기 $0.10 / 5분 캐시 쓰기 $2.50 per 1M tokens(공식 가격 문서 기준, 출처는 performance.py 상수 주석)."
+  ]
+}

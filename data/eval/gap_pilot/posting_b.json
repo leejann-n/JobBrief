@@ -1,0 +1,80 @@
+{
+  "source": {
+    "brief_id": "가상식품-브랜드-마케팅-담당자-20261211",
+    "created_at": "2026-12-11T15:18:14.367409"
+  },
+  "posting": {
+    "company_name": "가상식품(주)",
+    "job_title": "브랜드 마케팅 담당자",
+    "responsibilities": [
+      "신제품 브랜드 캠페인 기획",
+      "신제품 브랜드 캠페인 집행",
+      "온라인 채널(SNS) 콘텐츠 운영",
+      "온라인 채널(SNS) 성과 분석"
+    ],
+    "requirements": [
+      {
+        "name": "마케팅·광고·경영 관련 전공",
+        "category": "domain",
+        "required": true,
+        "evidence_text": "마케팅·광고·경영 관련 전공자"
+      },
+      {
+        "name": "Excel",
+        "category": "hard_skill",
+        "required": true,
+        "evidence_text": "엑셀 등 데이터 정리·분석 능력"
+      },
+      {
+        "name": "데이터 정리·분석 능력",
+        "category": "hard_skill",
+        "required": true,
+        "evidence_text": "엑셀 등 데이터 정리·분석 능력"
+      },
+      {
+        "name": "커뮤니케이션",
+        "category": "soft_skill",
+        "required": true,
+        "evidence_text": "원활한 의사소통 능력"
+      },
+      {
+        "name": "SNS 계정 운영 경험",
+        "category": "experience",
+        "required": false,
+        "evidence_text": "SNS 계정 운영 경험"
+      },
+      {
+        "name": "공모전 수상 경력",
+        "category": "experience",
+        "required": false,
+        "evidence_text": "공모전 수상 경력"
+      },
+      {
+        "name": "영어",
+        "category": "certificate",
+        "required": false,
+        "evidence_text": "영어 또는 일본어 가능자"
+      },
+      {
+        "name": "일본어",
+        "category": "certificate",
+        "required": false,
+        "evidence_text": "영어 또는 일본어 가능자"
+      }
+    ],
+    "essay_questions": [],
+    "deadline": "채용시 마감",
+    "keywords": [
+      "브랜드 마케팅",
+      "신제품",
+      "캠페인 기획",
+      "캠페인 집행",
+      "SNS",
+      "콘텐츠 운영",
+      "성과 분석",
+      "데이터 분석",
+      "의사소통"
+    ]
+  },
+  "company_context": "공고 핵심 키워드: 브랜드 마케팅, 신제품, 캠페인 기획, 캠페인 집행, SNS, 콘텐츠 운영, 성과 분석, 데이터 분석, 의사소통"
+}

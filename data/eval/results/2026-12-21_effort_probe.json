@@ -1,0 +1,646 @@
+[
+  {
+    "run": 0,
+    "effort": "high",
+    "warmup": true,
+    "seconds": 135.37,
+    "critical_seconds": 135.35,
+    "node_seconds": {
+      "parse_posting": 15.33,
+      "resolve_company": 0.3,
+      "prepare_company_data": 0.0,
+      "company_snapshot": 56.64,
+      "load_experiences": 0.02,
+      "risk_analysis": 86.66,
+      "gap_analysis": 22.68,
+      "news_digest": 0.24,
+      "key_summary": 10.38
+    },
+    "cost_usd": 0.2148,
+    "usage": {
+      "calls": 5,
+      "input_tokens": 37844,
+      "output_tokens": 13912,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "calls": [
+      {
+        "label": "PostingAnalysis",
+        "effort": "high",
+        "input_tokens": 2072,
+        "output_tokens": 2663,
+        "thinking_tokens": 1765,
+        "stop_reason": "end_turn",
+        "seconds": 15.33
+      },
+      {
+        "label": "_SnapshotResponse",
+        "effort": "high",
+        "input_tokens": 3888,
+        "output_tokens": 830,
+        "thinking_tokens": 0,
+        "stop_reason": "end_turn",
+        "seconds": 6.21
+      },
+      {
+        "label": "_RiskResponse",
+        "effort": "high",
+        "input_tokens": 20766,
+        "output_tokens": 5469,
+        "thinking_tokens": 2186,
+        "stop_reason": "end_turn",
+        "seconds": 35.08
+      },
+      {
+        "label": "_GapResponse",
+        "effort": "high",
+        "input_tokens": 3944,
+        "output_tokens": 3404,
+        "thinking_tokens": 1183,
+        "stop_reason": "end_turn",
+        "seconds": 22.68
+      },
+      {
+        "label": "_KeyResponse",
+        "effort": "high",
+        "input_tokens": 7174,
+        "output_tokens": 1546,
+        "thinking_tokens": 853,
+        "stop_reason": "end_turn",
+        "seconds": 10.38
+      }
+    ],
+    "retries": 0,
+    "node_errors": {},
+    "crashed": null,
+    "observed_path": "full",
+    "outputs": {
+      "risks": 6,
+      "business_direction": 5,
+      "gaps": 8,
+      "gap_strength": {
+        "strong": 5,
+        "partial": 2,
+        "none": 1
+      },
+      "key_points": {
+        "company": true,
+        "fit": true,
+        "recent_issue": true
+      }
+    }
+  },
+  {
+    "run": 1,
+    "effort": "high",
+    "warmup": false,
+    "seconds": 83.07,
+    "critical_seconds": 83.06,
+    "node_seconds": {
+      "parse_posting": 15.65,
+      "resolve_company": 0.36,
+      "prepare_company_data": 0.0,
+      "company_snapshot": 14.12,
+      "load_experiences": 0.0,
+      "risk_analysis": 35.28,
+      "gap_analysis": 22.42,
+      "news_digest": 0.04,
+      "key_summary": 9.35
+    },
+    "cost_usd": 0.2198,
+    "usage": {
+      "calls": 5,
+      "input_tokens": 37641,
+      "output_tokens": 14448,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "calls": [
+      {
+        "label": "PostingAnalysis",
+        "effort": "high",
+        "input_tokens": 2072,
+        "output_tokens": 2616,
+        "thinking_tokens": 1710,
+        "stop_reason": "end_turn",
+        "seconds": 15.65
+      },
+      {
+        "label": "_SnapshotResponse",
+        "effort": "high",
+        "input_tokens": 3888,
+        "output_tokens": 2025,
+        "thinking_tokens": 1273,
+        "stop_reason": "end_turn",
+        "seconds": 13.99
+      },
+      {
+        "label": "_RiskResponse",
+        "effort": "high",
+        "input_tokens": 20770,
+        "output_tokens": 5246,
+        "thinking_tokens": 2220,
+        "stop_reason": "end_turn",
+        "seconds": 34.22
+      },
+      {
+        "label": "_GapResponse",
+        "effort": "high",
+        "input_tokens": 3918,
+        "output_tokens": 3352,
+        "thinking_tokens": 1133,
+        "stop_reason": "end_turn",
+        "seconds": 22.42
+      },
+      {
+        "label": "_KeyResponse",
+        "effort": "high",
+        "input_tokens": 6993,
+        "output_tokens": 1209,
+        "thinking_tokens": 567,
+        "stop_reason": "end_turn",
+        "seconds": 9.35
+      }
+    ],
+    "retries": 0,
+    "node_errors": {},
+    "crashed": null,
+    "observed_path": "full",
+    "outputs": {
+      "risks": 6,
+      "business_direction": 5,
+      "gaps": 8,
+      "gap_strength": {
+        "strong": 5,
+        "partial": 2,
+        "none": 1
+      },
+      "key_points": {
+        "company": true,
+        "fit": true,
+        "recent_issue": true
+      }
+    }
+  },
+  {
+    "run": 2,
+    "effort": "medium",
+    "warmup": false,
+    "seconds": 37.46,
+    "critical_seconds": 37.45,
+    "node_seconds": {
+      "parse_posting": 4.68,
+      "resolve_company": 0.35,
+      "prepare_company_data": 0.0,
+      "company_snapshot": 6.22,
+      "load_experiences": 0.0,
+      "risk_analysis": 14.68,
+      "gap_analysis": 12.94,
+      "news_digest": 0.0,
+      "key_summary": 4.8
+    },
+    "cost_usd": 0.1415,
+    "usage": {
+      "calls": 5,
+      "input_tokens": 36989,
+      "output_tokens": 6757,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "calls": [
+      {
+        "label": "PostingAnalysis",
+        "effort": "medium",
+        "input_tokens": 2072,
+        "output_tokens": 922,
+        "thinking_tokens": 0,
+        "stop_reason": "end_turn",
+        "seconds": 4.68
+      },
+      {
+        "label": "_SnapshotResponse",
+        "effort": "medium",
+        "input_tokens": 3888,
+        "output_tokens": 796,
+        "thinking_tokens": 0,
+        "stop_reason": "end_turn",
+        "seconds": 6.09
+      },
+      {
+        "label": "_RiskResponse",
+        "effort": "medium",
+        "input_tokens": 20770,
+        "output_tokens": 2284,
+        "thinking_tokens": 0,
+        "stop_reason": "end_turn",
+        "seconds": 13.59
+      },
+      {
+        "label": "_GapResponse",
+        "effort": "medium",
+        "input_tokens": 3936,
+        "output_tokens": 2112,
+        "thinking_tokens": 0,
+        "stop_reason": "end_turn",
+        "seconds": 12.93
+      },
+      {
+        "label": "_KeyResponse",
+        "effort": "medium",
+        "input_tokens": 6323,
+        "output_tokens": 643,
+        "thinking_tokens": 0,
+        "stop_reason": "end_turn",
+        "seconds": 4.8
+      }
+    ],
+    "retries": 0,
+    "node_errors": {},
+    "crashed": null,
+    "observed_path": "full",
+    "outputs": {
+      "risks": 5,
+      "business_direction": 5,
+      "gaps": 9,
+      "gap_strength": {
+        "strong": 7,
+        "none": 1,
+        "partial": 1
+      },
+      "key_points": {
+        "company": true,
+        "fit": true,
+        "recent_issue": true
+      }
+    }
+  },
+  {
+    "run": 3,
+    "effort": "low",
+    "warmup": false,
+    "seconds": 38.72,
+    "critical_seconds": 38.71,
+    "node_seconds": {
+      "parse_posting": 4.8,
+      "resolve_company": 0.16,
+      "prepare_company_data": 0.0,
+      "company_snapshot": 6.33,
+      "load_experiences": 0.0,
+      "risk_analysis": 16.35,
+      "gap_analysis": 11.9,
+      "news_digest": 0.0,
+      "key_summary": 5.5
+    },
+    "cost_usd": 0.1453,
+    "usage": {
+      "calls": 5,
+      "input_tokens": 37149,
+      "output_tokens": 7098,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "calls": [
+      {
+        "label": "PostingAnalysis",
+        "effort": "low",
+        "input_tokens": 2072,
+        "output_tokens": 942,
+        "thinking_tokens": 0,
+        "stop_reason": "end_turn",
+        "seconds": 4.8
+      },
+      {
+        "label": "_SnapshotResponse",
+        "effort": "low",
+        "input_tokens": 3888,
+        "output_tokens": 851,
+        "thinking_tokens": 0,
+        "stop_reason": "end_turn",
+        "seconds": 6.2
+      },
+      {
+        "label": "_RiskResponse",
+        "effort": "low",
+        "input_tokens": 20770,
+        "output_tokens": 2623,
+        "thinking_tokens": 0,
+        "stop_reason": "end_turn",
+        "seconds": 15.29
+      },
+      {
+        "label": "_GapResponse",
+        "effort": "low",
+        "input_tokens": 3999,
+        "output_tokens": 1932,
+        "thinking_tokens": 0,
+        "stop_reason": "end_turn",
+        "seconds": 11.9
+      },
+      {
+        "label": "_KeyResponse",
+        "effort": "low",
+        "input_tokens": 6420,
+        "output_tokens": 750,
+        "thinking_tokens": 0,
+        "stop_reason": "end_turn",
+        "seconds": 5.5
+      }
+    ],
+    "retries": 0,
+    "node_errors": {},
+    "crashed": null,
+    "observed_path": "full",
+    "outputs": {
+      "risks": 6,
+      "business_direction": 5,
+      "gaps": 9,
+      "gap_strength": {
+        "strong": 6,
+        "partial": 2,
+        "none": 1
+      },
+      "key_points": {
+        "company": true,
+        "fit": true,
+        "recent_issue": true
+      }
+    }
+  },
+  {
+    "run": 4,
+    "effort": "high",
+    "warmup": false,
+    "seconds": 82.13,
+    "critical_seconds": 82.11,
+    "node_seconds": {
+      "parse_posting": 14.98,
+      "resolve_company": 0.34,
+      "prepare_company_data": 0.0,
+      "company_snapshot": 13.25,
+      "load_experiences": 0.0,
+      "risk_analysis": 34.74,
+      "gap_analysis": 22.91,
+      "news_digest": 0.0,
+      "key_summary": 9.14
+    },
+    "cost_usd": 0.2179,
+    "usage": {
+      "calls": 5,
+      "input_tokens": 37731,
+      "output_tokens": 14248,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "calls": [
+      {
+        "label": "PostingAnalysis",
+        "effort": "high",
+        "input_tokens": 2072,
+        "output_tokens": 2479,
+        "thinking_tokens": 1584,
+        "stop_reason": "end_turn",
+        "seconds": 14.98
+      },
+      {
+        "label": "_SnapshotResponse",
+        "effort": "high",
+        "input_tokens": 3888,
+        "output_tokens": 1898,
+        "thinking_tokens": 1094,
+        "stop_reason": "end_turn",
+        "seconds": 13.03
+      },
+      {
+        "label": "_RiskResponse",
+        "effort": "high",
+        "input_tokens": 20766,
+        "output_tokens": 5112,
+        "thinking_tokens": 2216,
+        "stop_reason": "end_turn",
+        "seconds": 33.59
+      },
+      {
+        "label": "_GapResponse",
+        "effort": "high",
+        "input_tokens": 3940,
+        "output_tokens": 3410,
+        "thinking_tokens": 1117,
+        "stop_reason": "end_turn",
+        "seconds": 22.91
+      },
+      {
+        "label": "_KeyResponse",
+        "effort": "high",
+        "input_tokens": 7065,
+        "output_tokens": 1349,
+        "thinking_tokens": 789,
+        "stop_reason": "end_turn",
+        "seconds": 9.14
+      }
+    ],
+    "retries": 0,
+    "node_errors": {},
+    "crashed": null,
+    "observed_path": "full",
+    "outputs": {
+      "risks": 6,
+      "business_direction": 4,
+      "gaps": 8,
+      "gap_strength": {
+        "strong": 5,
+        "partial": 2,
+        "none": 1
+      },
+      "key_points": {
+        "company": true,
+        "fit": true,
+        "recent_issue": true
+      }
+    }
+  },
+  {
+    "run": 5,
+    "effort": "medium",
+    "warmup": false,
+    "seconds": 40.45,
+    "critical_seconds": 40.43,
+    "node_seconds": {
+      "parse_posting": 4.79,
+      "resolve_company": 0.16,
+      "prepare_company_data": 0.0,
+      "company_snapshot": 6.21,
+      "load_experiences": 0.0,
+      "risk_analysis": 15.77,
+      "gap_analysis": 14.62,
+      "news_digest": 0.0,
+      "key_summary": 5.09
+    },
+    "cost_usd": 0.1456,
+    "usage": {
+      "calls": 5,
+      "input_tokens": 37518,
+      "output_tokens": 7056,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "calls": [
+      {
+        "label": "PostingAnalysis",
+        "effort": "medium",
+        "input_tokens": 2072,
+        "output_tokens": 939,
+        "thinking_tokens": 0,
+        "stop_reason": "end_turn",
+        "seconds": 4.79
+      },
+      {
+        "label": "_SnapshotResponse",
+        "effort": "medium",
+        "input_tokens": 3888,
+        "output_tokens": 776,
+        "thinking_tokens": 0,
+        "stop_reason": "end_turn",
+        "seconds": 6.07
+      },
+      {
+        "label": "_RiskResponse",
+        "effort": "medium",
+        "input_tokens": 20770,
+        "output_tokens": 2476,
+        "thinking_tokens": 0,
+        "stop_reason": "end_turn",
+        "seconds": 14.71
+      },
+      {
+        "label": "_GapResponse",
+        "effort": "medium",
+        "input_tokens": 3975,
+        "output_tokens": 2232,
+        "thinking_tokens": 0,
+        "stop_reason": "end_turn",
+        "seconds": 14.62
+      },
+      {
+        "label": "_KeyResponse",
+        "effort": "medium",
+        "input_tokens": 6813,
+        "output_tokens": 633,
+        "thinking_tokens": 0,
+        "stop_reason": "end_turn",
+        "seconds": 5.08
+      }
+    ],
+    "retries": 0,
+    "node_errors": {},
+    "crashed": null,
+    "observed_path": "full",
+    "outputs": {
+      "risks": 6,
+      "business_direction": 5,
+      "gaps": 9,
+      "gap_strength": {
+        "strong": 6,
+        "partial": 2,
+        "none": 1
+      },
+      "key_points": {
+        "company": true,
+        "fit": true,
+        "recent_issue": true
+      }
+    }
+  },
+  {
+    "run": 6,
+    "effort": "low",
+    "warmup": false,
+    "seconds": 40.56,
+    "critical_seconds": 40.56,
+    "node_seconds": {
+      "parse_posting": 5.04,
+      "resolve_company": 0.34,
+      "prepare_company_data": 0.0,
+      "company_snapshot": 5.39,
+      "load_experiences": 0.0,
+      "risk_analysis": 15.99,
+      "gap_analysis": 13.87,
+      "news_digest": 0.0,
+      "key_summary": 5.32
+    },
+    "cost_usd": 0.1456,
+    "usage": {
+      "calls": 5,
+      "input_tokens": 37220,
+      "output_tokens": 7112,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "calls": [
+      {
+        "label": "PostingAnalysis",
+        "effort": "low",
+        "input_tokens": 2072,
+        "output_tokens": 1008,
+        "thinking_tokens": 0,
+        "stop_reason": "end_turn",
+        "seconds": 5.04
+      },
+      {
+        "label": "_SnapshotResponse",
+        "effort": "low",
+        "input_tokens": 3888,
+        "output_tokens": 734,
+        "thinking_tokens": 0,
+        "stop_reason": "end_turn",
+        "seconds": 5.23
+      },
+      {
+        "label": "_RiskResponse",
+        "effort": "low",
+        "input_tokens": 20770,
+        "output_tokens": 2565,
+        "thinking_tokens": 0,
+        "stop_reason": "end_turn",
+        "seconds": 14.95
+      },
+      {
+        "label": "_GapResponse",
+        "effort": "low",
+        "input_tokens": 3996,
+        "output_tokens": 2117,
+        "thinking_tokens": 0,
+        "stop_reason": "end_turn",
+        "seconds": 13.87
+      },
+      {
+        "label": "_KeyResponse",
+        "effort": "low",
+        "input_tokens": 6494,
+        "output_tokens": 688,
+        "thinking_tokens": 0,
+        "stop_reason": "end_turn",
+        "seconds": 5.32
+      }
+    ],
+    "retries": 0,
+    "node_errors": {},
+    "crashed": null,
+    "observed_path": "full",
+    "outputs": {
+      "risks": 5,
+      "business_direction": 5,
+      "gaps": 10,
+      "gap_strength": {
+        "strong": 6,
+        "partial": 2,
+        "none": 2
+      },
+      "key_points": {
+        "company": true,
+        "fit": true,
+        "recent_issue": true
+      }
+    }
+  }
+]

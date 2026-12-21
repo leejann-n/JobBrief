@@ -1,0 +1,102 @@
+{
+  "suite": "groundedness",
+  "run_date": "2026-12-16",
+  "metrics": {
+    "items_judged": 36,
+    "items_supported": 30,
+    "items_partially_supported": 6,
+    "items_unsupported": 0,
+    "citation_accuracy": 1.0,
+    "strict_citation_accuracy": 0.8333333333333334,
+    "target": 0.9,
+    "passed": true,
+    "strict_passed": false,
+    "claims_judged": 178,
+    "claim_support_rate": 0.9550561797752809,
+    "raw_items_before_removal": 36,
+    "missing_citation_items": 0,
+    "final_items_without_citation": 0,
+    "missing_citation_passed": true,
+    "judge_errors": 0,
+    "supported_with_invalid_evidence": 0
+  },
+  "breakdown": {
+    "회사별 citation_accuracy(lenient)": {
+      "삼성전자": 1.0,
+      "이마트": 1.0,
+      "현대자동차": 1.0,
+      "신한지주": 1.0
+    },
+    "회사별 strict_citation_accuracy": {
+      "삼성전자": 0.6666666666666666,
+      "이마트": 0.8888888888888888,
+      "현대자동차": 0.8888888888888888,
+      "신한지주": 0.8888888888888888
+    },
+    "제거 사유(제거 전 기준)": {
+      "인용 chunk_id 없음": 0.0,
+      "입력에 없는 chunk_id뿐": 0.0,
+      "제목·설명 비어 있음": 0.0
+    }
+  },
+  "failures": [
+    {
+      "item_id": "00126380:risk:3",
+      "title": "Foundry Mature 공정 가격 경쟁",
+      "verdict": "partially_supported",
+      "note": "청크에는 Mature 노드의 공정·제품 포트폴리오 강화와 응용처 확대만 언급되고 Specialty 공정 확보는 나오지 않는다."
+    },
+    {
+      "item_id": "00126380:risk:4",
+      "title": "해외 규제·제재와 소송 불확실성",
+      "verdict": "partially_supported",
+      "note": "한국, 우즈베키스탄, 미국 등 여러 국가의 제재는 있으나 모두 벌금이며, 과태료·과징금·시정조치는 청크에 없습니다."
+    },
+    {
+      "item_id": "00126380:business_direction:2",
+      "title": "첨단공정 중심 시설투자 확대",
+      "verdict": "partially_supported",
+      "note": "첨단공정 증설·전환과 인프라 중심으로 투자가 이루어졌다는 내용은 있으나, 전년 대비 투자가 늘었다는 '확대'의 근거는 청크에 없습니다."
+    },
+    {
+      "item_id": "00872984:risk:2",
+      "title": "유통업 관련 규제 부담",
+      "verdict": "partially_supported",
+      "note": "청크에는 조례로 정할 수 있는 대상이 '대규모점포 중 대통령령으로 정하는 것과 준대규모점포'로 한정되어 있는데, 설명은 대규모점포 전체인 것처럼 적었습니다."
+    },
+    {
+      "item_id": "00164742:risk:3",
+      "title": "원자재 가격 변동성",
+      "verdict": "partially_supported",
+      "note": "제공된 청크에는 알루미늄 가격 수치가 없고, 3번 청크는 생산능력과 생산실적 자료만 담고 있다."
+    },
+    {
+      "item_id": "00382199:risk:5",
+      "title": "금리·환율 변동에 따른 시장위험",
+      "verdict": "partially_supported",
+      "note": "시장위험 항목에서 금리위험 관리는 확인되지만, 회사의 환율위험 노출이나 관리 내용은 청크에 없고 환율은 경제환경 설명에서만 나옵니다."
+    }
+  ],
+  "config": {
+    "corps": [
+      "삼성전자",
+      "이마트",
+      "현대자동차",
+      "신한지주"
+    ],
+    "judge_model": "claude-sonnet-5-5",
+    "generator_model": "claude-sonnet-5-5",
+    "judge_prompt": "prompts/shared/judge_groundedness.md",
+    "llm_calls": 40,
+    "input_tokens": 199717,
+    "output_tokens": 48368
+  },
+  "notes": [
+    "judge는 생성과 같은 모델이다(자기 출력 채점 편향 가능). 사람 표본 점검으로 확인한다.",
+    "공고 없이(posting=None) 실행했다. relevance_to_job은 평가하지 않았다.",
+    "항목은 실행마다 달라질 수 있어(LLM 비결정성) 한 번의 결과다.",
+    "항목별 판정: 2026-12-16_groundedness_items_b.json",
+    "점검 시트(원본) 생성: groundedness_review_2026-12-16_b.csv",
+    "사람 점검용 blind 시트 생성: groundedness_review_2026-12-16_b_blind.csv"
+  ]
+}

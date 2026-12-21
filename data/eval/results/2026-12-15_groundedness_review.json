@@ -1,0 +1,30 @@
+{
+  "suite": "groundedness_review",
+  "run_date": "2026-12-15",
+  "metrics": {
+    "sheet_rows": 15,
+    "reviewed_items": 15,
+    "judge_human_agreement": 1.0,
+    "passed": true,
+    "judge_supported_reviewed": 12,
+    "judge_false_support_rate": 0.0,
+    "independent_reviewed_items": 12,
+    "independent_judge_human_agreement": 1.0,
+    "independent_passed": true,
+    "independent_judge_supported_reviewed": 12,
+    "independent_judge_false_support_rate": 0.0,
+    "agreement_target": 0.8
+  },
+  "breakdown": {},
+  "failures": [],
+  "config": {
+    "sheet": "data\\eval\\groundedness_review_2026-12-15_blind.csv",
+    "seed": 20261215,
+    "sample_size": 15
+  },
+  "notes": [
+    "표본은 non-supported를 많이 뽑은 층화 표본이라 일치율은 전체 항목의 일치율이 아니다.",
+    "표본 15개라 1건 차이가 0.07이다.",
+    "human_note에 '비독립'이 있는 행은 judge 메모를 본 뒤 판정해 독립이 아니다: ['00126380:business_direction:1', '00164742:risk:6', '00382199:risk:4']. independent_* 지표는 이 행을 뺀 값이다."
+  ]
+}

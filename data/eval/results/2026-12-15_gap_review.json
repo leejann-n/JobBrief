@@ -1,0 +1,52 @@
+{
+  "suite": "gap_review",
+  "run_date": "2026-12-15",
+  "metrics": {
+    "sheet_rows": 3,
+    "human_items": 3,
+    "mean_accuracy": 5.0,
+    "na_accuracy": 0,
+    "mean_evidence": 4.0,
+    "na_evidence": 0,
+    "mean_actionability": 5.0,
+    "na_actionability": 0,
+    "mean_coverage": 5.0,
+    "na_coverage": 0,
+    "mean_no_exaggeration": 5.0,
+    "na_no_exaggeration": 0,
+    "items_all_na": 0,
+    "mean_overall": 4.8,
+    "target": 4.0,
+    "passed": true,
+    "judge_mean_abs_diff_accuracy": 0.667,
+    "judge_mean_abs_diff_evidence": 0.0,
+    "judge_mean_abs_diff_actionability": 0.667,
+    "judge_mean_abs_diff_coverage": 0.333,
+    "judge_mean_abs_diff_no_exaggeration": 1.0,
+    "judge_compared_items": 3
+  },
+  "breakdown": {
+    "항목별 평균(5축, NA 제외)": {
+      "posting_a#3": 4.8,
+      "posting_b#1": 4.8,
+      "posting_c_hyundai#4": 4.8
+    }
+  },
+  "failures": [],
+  "config": {
+    "sheet": "gap_review_2026-12-15.csv",
+    "seed": 20261215,
+    "axes": {
+      "accuracy": "정확성",
+      "evidence": "근거성",
+      "actionability": "실행 가능성",
+      "coverage": "누락 없음",
+      "no_exaggeration": "과장 없음"
+    }
+  },
+  "notes": [
+    "사람 채점 3건이라 judge와의 상관은 구하지 않았다. judge_mean_abs_diff_*는 같은 항목에서 두 점수의 평균 절대 차이(참고용)다.",
+    "표본은 쌍마다 실행 1개(시드 고정)이며 이력서는 1종이다.",
+    "NA(해당 없는 축)는 평균에서 제외했고 축별 건수는 na_* 지표에 있다."
+  ]
+}

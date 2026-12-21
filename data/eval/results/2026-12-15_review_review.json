@@ -1,0 +1,126 @@
+{
+  "suite": "review_review",
+  "run_date": "2026-12-15",
+  "metrics": {
+    "sheet_rows": 3,
+    "human_items": 3,
+    "sheet_matches_outputs": true,
+    "mean_diagnosis": 4.667,
+    "na_diagnosis": 0,
+    "mean_actionability": 4.667,
+    "na_actionability": 0,
+    "mean_grounded": 4.0,
+    "na_grounded": 0,
+    "mean_coverage": 5.0,
+    "na_coverage": 0,
+    "mean_integrity": 5.0,
+    "na_integrity": 0,
+    "mean_overall": 4.667,
+    "target": 4.0,
+    "passed": true,
+    "human_invalid_findings": 0,
+    "other_findings_in_sample": 25,
+    "other_findings_invalid": 0,
+    "other_findings_invalid_rate": 0.0,
+    "judge_mean_abs_diff_diagnosis": 0.333,
+    "judge_mean_abs_diff_actionability": 0.667,
+    "judge_mean_abs_diff_grounded": 0.333,
+    "judge_mean_abs_diff_coverage": 0.0,
+    "judge_mean_abs_diff_integrity": 0.333,
+    "judge_compared_items": 3
+  },
+  "breakdown": {
+    "사람 항목 평균(5축, NA 제외)": {
+      "item-01": 4.6,
+      "item-02": 4.8,
+      "item-03": 4.6
+    },
+    "judge 항목 평균(같은 초안)": {
+      "item-01": 4.2,
+      "item-02": 4.8,
+      "item-03": 4.8
+    }
+  },
+  "failures": [],
+  "config": {
+    "sheet": "review_sheet_2026-12-15.csv",
+    "sheet_map": {
+      "item-01": "g2",
+      "item-02": "m2",
+      "item-03": "f1"
+    },
+    "axes": {
+      "diagnosis": "진단 정확성",
+      "actionability": "구체성·실행가능성",
+      "grounded": "초안 근거성",
+      "coverage": "누락 없음",
+      "integrity": "사실 보존·대필 아님"
+    },
+    "human_scores": {
+      "item-01": {
+        "diagnosis": 4,
+        "actionability": 5,
+        "grounded": 4,
+        "coverage": 5,
+        "integrity": 5
+      },
+      "item-02": {
+        "diagnosis": 5,
+        "actionability": 5,
+        "grounded": 4,
+        "coverage": 5,
+        "integrity": 5
+      },
+      "item-03": {
+        "diagnosis": 5,
+        "actionability": 4,
+        "grounded": 4,
+        "coverage": 5,
+        "integrity": 5
+      }
+    },
+    "human_invalid_ids": {
+      "item-01": [],
+      "item-02": [],
+      "item-03": []
+    },
+    "other_finding_ids": {
+      "item-01": [
+        "I2",
+        "I3",
+        "I4",
+        "I5",
+        "R2",
+        "R3",
+        "R5"
+      ],
+      "item-02": [
+        "I1",
+        "I2",
+        "I5",
+        "R2",
+        "R3",
+        "R5"
+      ],
+      "item-03": [
+        "I1",
+        "I2",
+        "I3",
+        "I4",
+        "I5",
+        "Q3",
+        "Q4",
+        "Q5",
+        "R1",
+        "R2",
+        "R3",
+        "R5"
+      ]
+    }
+  },
+  "notes": [
+    "**사람 채점은 비블라인드다.** 채점자가 실행 전에 정답표를 봤고, 사람 점수는 정답표를 아는 상태의 채점이다. judge와 독립된 증거로 쓰지 않는다.",
+    "사람 채점 3건(좋은 초안 1·흠 1개 1·흠 2개 1)이라 judge와의 상관은 구하지 않았다. judge_mean_abs_diff_*는 같은 초안에서 두 점수의 평균 절대 차이(참고용)다.",
+    "기타 지적 부당 비율은 표본 3개 초안에 있는 기타 지적만 센 참고 수치다(목표 없음)."
+  ]
+}

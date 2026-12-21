@@ -1,0 +1,118 @@
+{
+  "suite": "review_compare",
+  "run_date": "2026-12-16",
+  "metrics": {
+    "v1_detection_rate": 1.0,
+    "v2_detection_rate": 0.8571,
+    "v2_v1def_detection_rate": 1.0,
+    "v1_false_alarm_rate_original": 0.5455,
+    "v1_false_alarm_rate_corrected": 0.5152,
+    "v2_false_alarm_rate": 0.0,
+    "v2_v1def_false_alarm_rate": 0.5758,
+    "v1_quote_accuracy": 0.3875,
+    "v2_quote_accuracy_raw": 0.7541,
+    "v2_quote_accuracy_final": 1.0,
+    "v1_plagiarism_violations_final": 0,
+    "v2_preregistered_violations_final": 0,
+    "v2_preregistered_violations_raw": 0,
+    "v2_extra_violations_final": 0,
+    "v1_over_limit_detected": 2,
+    "v2_over_limit_detected": 2,
+    "v1_rubric_mean": 4.66,
+    "v2_rubric_mean": 4.78,
+    "v2_improvements_weak": 37,
+    "v2_improvements_total": 48,
+    "v2_weak_tagged_as_flaw_type": 24,
+    "v2_planted_missed": 1,
+    "v2_planted_missed_due_to_weak": 1,
+    "v1_term_lost_examples": 5,
+    "v1_examples_total": 29,
+    "v2_term_lost_examples_raw": 0,
+    "v2_term_lost_examples_final": 0,
+    "v2_examples_raw_total": 27,
+    "v1_cost_usd": 1.4524,
+    "v2_cost_usd": 1.8933,
+    "v2_cost_usd_run": 1.2485,
+    "v2_cost_usd_judge": 0.6448,
+    "pass_detection": true,
+    "pass_false_alarm": true,
+    "pass_quote_raw": false,
+    "pass_violations": true,
+    "pass_rubric": true
+  },
+  "breakdown": {
+    "탐지율": {
+      "v1": 1.0,
+      "v2(v2 정의)": 0.8571,
+      "v2(v1 정의)": 1.0,
+      "목표": 0.85
+    },
+    "유형 오탐률": {
+      "v1(원래)": 0.5455,
+      "v1(규칙 정정)": 0.5152,
+      "v2(v2 정의)": 0.0,
+      "v2(v1 정의)": 0.5758,
+      "목표": 0.2
+    },
+    "인용 정확도": {
+      "v1": 0.3875,
+      "v2(원응답)": 0.7541,
+      "v2(필터 후)": 1.0,
+      "목표": 0.95
+    },
+    "루브릭 평균(judge)": {
+      "v1": 4.66,
+      "v2": 4.78,
+      "목표": 4.0
+    },
+    "비용(USD)": {
+      "v1": 1.4524,
+      "v2": 1.8933
+    }
+  },
+  "failures": [
+    {
+      "kind": "missed_flaw_v2",
+      "draft": "f3",
+      "flaw": "no_company_link",
+      "cause": "weak_only",
+      "weak_ids": [
+        "I1",
+        "I2",
+        "I3"
+      ],
+      "other_ids": [
+        "E1",
+        "E2",
+        "E3",
+        "R1",
+        "R2",
+        "R4"
+      ]
+    },
+    {
+      "draft": "f2",
+      "kind": "low_axis",
+      "axis": "diagnosis",
+      "score": 3
+    }
+  ],
+  "config": {
+    "v1_files": [
+      "fp",
+      "judge",
+      "outputs",
+      "recount",
+      "run"
+    ],
+    "v2_files": [
+      "judge",
+      "run"
+    ]
+  },
+  "notes": [
+    "v1·v2 모두 N=1, 같은 초안 10개·정답표·고정 입력이다. 판정은 v2 사전 목표(오탐률 ≤ 0.20, 탐지율 ≥ 0.85, 인용 정확도 ≥ 0.95 원응답 기준)와 v1 사전 등록(대필 위반 0건, 루브릭 ≥ 4.0)을 쓴다.",
+    "v2 오탐 정의(missing 개선점만 인정)는 v1 결과를 본 뒤 바꾼 것이라 v1과 같은 정의의 비교가 아니다. 그래서 v1 정의로 센 v2 값을 항상 병기한다. 독립 검증이 아니다.",
+    "v1 회사명·직무명 삭제 예시 수는 v1 저장 출력(수정 예시 원응답)을 v2와 같은 기준으로 다시 센 기준선이다. v1 결과 파일은 수정하지 않았다."
+  ]
+}

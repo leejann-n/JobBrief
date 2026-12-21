@@ -1,0 +1,32 @@
+# 비밀키
+.env
+
+# 데이터 (eval 제외)
+data/raw/*
+data/processed/*
+data/user/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/user/.gitkeep
+# 공고 폴더는 .gitkeep만 추적한다(내용은 개인 자료)
+!data/user/postings/
+data/user/postings/*
+!data/user/postings/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# 기타
+.DS_Store
+.idea/
+.vscode/
+*.log
+.playwright-mcp/
+.claude/

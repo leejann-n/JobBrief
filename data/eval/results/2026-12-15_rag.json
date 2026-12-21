@@ -1,0 +1,76 @@
+{
+  "suite": "rag",
+  "run_date": "2026-12-15",
+  "metrics": {
+    "recall_at_1": 0.9333,
+    "recall_at_3": 0.9667,
+    "recall_at_5": 0.9667,
+    "mrr": 0.9556,
+    "strict_recall_at_1": 0.8333,
+    "strict_recall_at_3": 0.9667,
+    "strict_recall_at_5": 0.9667,
+    "strict_mrr": 0.9056,
+    "target_recall_at_5": 0.8,
+    "passed": true,
+    "strict_passed": true,
+    "questions_scored": 30,
+    "questions_skipped_unreviewed": 0,
+    "query_latency_ms_p50": 85.5,
+    "query_latency_ms_p95": 98.0,
+    "model_load_s": 10.3,
+    "peak_memory_mb": 2003.6
+  },
+  "breakdown": {
+    "회사별 Recall@5": {
+      "삼성전자": 1.0,
+      "이마트": 0.8571,
+      "현대자동차": 1.0,
+      "신한지주": 1.0
+    },
+    "회사별 Recall@5 (strict)": {
+      "삼성전자": 1.0,
+      "이마트": 0.8571,
+      "현대자동차": 1.0,
+      "신한지주": 1.0
+    },
+    "유형별 Recall@5": {
+      "business": 1.0,
+      "numeric": 0.8333,
+      "financial_risk": 1.0,
+      "legal_regulatory": 1.0
+    },
+    "유형별 Recall@5 (strict)": {
+      "business": 1.0,
+      "numeric": 0.8333,
+      "financial_risk": 1.0,
+      "legal_regulatory": 1.0
+    },
+    "문체별 Recall@5": {
+      "sentence": 1.0,
+      "noun": 0.9375
+    },
+    "문체별 Recall@5 (strict)": {
+      "sentence": 1.0,
+      "noun": 0.9375
+    }
+  },
+  "failures": [
+    {
+      "id": "r10",
+      "kind": "lenient_miss",
+      "question": "이마트의 점포 유형별 점포 수와 2025년 매출액",
+      "relevant": "II. 사업의 내용 > 1. 사업의 개요",
+      "rank": 6,
+      "strict_rank": 6,
+      "top": "II. 사업의 내용 > 4. 매출 및 수주상황 (0.67) || II. 사업의 내용 > 3. 원재료 및 생산설비 (0.65) || II. 사업의 내용 > 4. 매출 및 수주상황 (0.65)"
+    }
+  ],
+  "config": {
+    "embedding": "local:BAAI/bge-m3",
+    "chroma_dir": "data\\processed\\chroma",
+    "questions": "data\\eval\\rag_questions.jsonl",
+    "chunk_size": 900,
+    "index_chapters": "II,IV,XI"
+  },
+  "notes": []
+}

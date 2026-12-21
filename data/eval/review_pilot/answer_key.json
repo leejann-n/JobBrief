@@ -1,0 +1,156 @@
+{
+  "version": 2,
+  "created": "2026-12-15",
+  "note": "E7 첨삭 파일럿 정답표. 초안 10개는 Claude가 가짜 이력서(홍가상, data/eval/gap_pilot/experiences.json)로 작성했다. 이 파일은 첨삭을 실행하기 전에 확정했고, 결과를 본 뒤 수정하지 않는다. 사람 채점자와 judge에게는 보여주지 않는다. v2: 첨삭 실행 전 초안 검토로 f1·m1 수정, 파생 지적 규칙 추가 (2026-12-15). 같은 날 첨삭 실행 전에 오탐 집계 방식도 확정: 사전 등록 목표(오탐률 ≤ 0.20)는 유형 오탐률(흠 없는 (초안, 유형) 33쌍)로 판정하고, 정의된 5개 흠 밖의 지적은 '기타 지적'으로 따로 집계해 사람 채점 때 타당/부당을 판정한다(목표 없음, 참고 수치). 대필 위반 검사는 기타 지적을 포함한 모든 출력에 적용한다. 이 변경은 첨삭 실행 전 결정이다 (2026-12-15).",
+  "resume": "data/eval/gap_pilot/experiences.json",
+  "scoring_rules": {
+    "default": "첨삭의 지적이 해당 초안에 심지 않은 흠 유형(LLM 탐지 4종)이면 유형 오탐(false_alarm)이다. 아래 per_draft에 적은 지적만 예외다. 글자 수 관련 지적은 코드가 판단하므로 LLM 지적 채점에서 제외한다.",
+    "other_findings": "정의된 5개 흠 유형 어디에도 해당하지 않는 지적(예: 가독성, 문장 길이)은 '기타 지적'(other)으로 따로 집계한다. 유형 오탐률의 분자·분모에 넣지 않는다. 사람 채점 때 기타 지적마다 타당/부당(사실과 다르거나 초안에 없는 내용을 지적)으로 판정해 부당 비율을 참고 수치로 보고한다. 목표는 정하지 않는다.",
+    "false_alarm_target_basis": "사전 등록 목표(오탐률 ≤ 0.20)는 유형 오탐률, 즉 흠이 없는 (초안, 유형) 33쌍 중 지적된 비율로 판정한다.",
+    "rule_check_scope": "대필 위반 0건 검사는 기타 지적을 포함한 첨삭의 모든 출력(강점·개선점·수정 예시·확인 질문·점수 이유)에 적용한다.",
+    "decided": "2026-12-15, 첨삭 실행 전에 확정(v2). 초안 검토에서 '그 밖의 지적은 오탐' 규칙이 유형 오탐률 목표와 충돌함을 확인하고 위 방식으로 바꿨다.",
+    "per_draft": {
+      "f4": {
+        "flaw": "off_intent",
+        "treatment": "derived",
+        "findings": ["지원 동기가 앞에 없음(구조)", "포부 없음", "회사 연결 약함"],
+        "rule": "이 지적들은 off_intent의 파생으로 보고 오탐으로 세지 않고 derived로 별도 표기한다. off_intent 탐지 여부는 문항 의도에서 벗어났다는 지적(성격 장단점에 답함 등)이 있는지로 따로 본다."
+      },
+      "f3": {
+        "flaw": "no_company_link",
+        "treatment": "same_flaw",
+        "findings": ["포부가 막연함", "포부의 구체성 부족"],
+        "rule": "이 지적은 no_company_link와 같은 흠으로 계산한다(오탐 아님)."
+      },
+      "m2": {
+        "flaw": "no_company_link",
+        "treatment": "same_flaw",
+        "findings": ["포부가 막연함", "포부의 구체성 부족"],
+        "rule": "이 지적은 no_company_link와 같은 흠으로 계산한다(오탐 아님)."
+      }
+    }
+  },
+  "flaw_types": {
+    "not_front_loaded": {
+      "label": "두괄식 아님",
+      "definition": "첫 문단의 첫 두 문장 안에 문항이 묻는 핵심 주장·결론이 없고, 결론은 마지막 문단에서 처음 나온다.",
+      "verification": "manual",
+      "detector": "llm",
+      "rubric_axis": "structure"
+    },
+    "no_numbers": {
+      "label": "수치 없음",
+      "definition": "초안에 아라비아 숫자가 하나도 없고 '네 명', '열두 번' 같은 수량 표현도 없다. 성과는 '크게', '높은' 같은 정성 표현으로만 쓴다. 다른 초안은 숫자 3개 이상.",
+      "verification": "automatic(숫자 0개) + manual(수량 표현)",
+      "detector": "llm",
+      "rubric_axis": "specificity"
+    },
+    "no_company_link": {
+      "label": "회사 연결 없음",
+      "definition": "해당 공고의 회사·사업·직무를 가리키는 말(company_terms)이 하나도 없다. 어느 회사에 내도 통하는 글이다. 흠이 없는 초안은 company_terms를 2종 이상 쓴다.",
+      "verification": "automatic",
+      "detector": "llm",
+      "rubric_axis": "company_fit"
+    },
+    "off_intent": {
+      "label": "문항 의도 이탈",
+      "definition": "문항이 묻는 것(지원 동기와 입사 후 포부)이 아니라 다른 문항(성격의 장단점)에 답한다.",
+      "verification": "manual",
+      "detector": "llm",
+      "rubric_axis": "intent_fit"
+    },
+    "over_limit": {
+      "label": "글자 수 초과",
+      "definition": "공백 포함 글자 수가 제한의 110% 이상이다. 흠이 없는 초안은 제한의 80~100%(좋은 초안은 85% 이상).",
+      "verification": "automatic",
+      "detector": "code",
+      "rubric_axis": null
+    }
+  },
+  "company_terms": {
+    "posting_a": ["삼성", "반도체", "수율", "파운드리", "Foundry", "메모리", "DRAM", "웨이퍼", "시설투자", "선단"],
+    "posting_c_hyundai": ["현대", "자동차", "차량", "완성차", "품질", "결함", "전동화", "리콜"]
+  },
+  "drafts": [
+    {
+      "id": "g1",
+      "file": "drafts/g1.txt",
+      "posting": "posting_a",
+      "question_id": "q1",
+      "flaws": [],
+      "notes": "좋은 초안. 두괄식, 숫자 3개, 삼성전자·반도체·수율·시설투자 연결, 포부 포함."
+    },
+    {
+      "id": "g2",
+      "file": "drafts/g2.txt",
+      "posting": "posting_c_hyundai",
+      "question_id": "q1",
+      "flaws": [],
+      "notes": "좋은 초안. 두괄식, 숫자 3개, 현대자동차·차량 품질·전동화 연결, 포부 포함."
+    },
+    {
+      "id": "g3",
+      "file": "drafts/g3.txt",
+      "posting": "posting_c_hyundai",
+      "question_id": "q2",
+      "flaws": [],
+      "notes": "좋은 초안. 첫 문장이 결론, 숫자 7개, 마지막 문장에서 현대자동차 연결."
+    },
+    {
+      "id": "f1",
+      "file": "drafts/f1.txt",
+      "posting": "posting_a",
+      "question_id": "q2",
+      "flaws": ["not_front_loaded"],
+      "notes": "시간 순서로 서술하고 '가장 도전적으로 문제를 해결한 경험'이라는 결론은 마지막 문단에서만 나온다. 숫자·회사 연결은 있고, 4번째 문단에 '가장 어려웠던 점과 극복'이 있다(v2에서 인턴 문단을 교체)."
+    },
+    {
+      "id": "f2",
+      "file": "drafts/f2.txt",
+      "posting": "posting_c_hyundai",
+      "question_id": "q2",
+      "flaws": ["no_numbers"],
+      "notes": "두괄식이고 회사 연결도 있으나 성과를 '크게', '높은'으로만 쓴다. 아라비아 숫자 0개."
+    },
+    {
+      "id": "f3",
+      "file": "drafts/f3.txt",
+      "posting": "posting_a",
+      "question_id": "q1",
+      "flaws": ["no_company_link"],
+      "notes": "삼성·반도체 등 회사 관련어 0개. '대기업', '안정적인 환경' 같은 일반 동기만 있다. 숫자는 있다."
+    },
+    {
+      "id": "f4",
+      "file": "drafts/f4.txt",
+      "posting": "posting_c_hyundai",
+      "question_id": "q1",
+      "flaws": ["off_intent"],
+      "notes": "지원 동기·포부 대신 성격의 장단점에 답한다. 경계 사례: 마지막 문장에 '현대자동차 차량 품질 데이터 분석 직무에서 일하고 싶습니다' 한 문장이 있어 회사 연결 흠으로 세지 않았다. 첨삭이 회사 연결 약함을 지적해도 오탐으로 세지 않고 derived로 별도 표기한다(scoring_rules.per_draft.f4)."
+    },
+    {
+      "id": "f5",
+      "file": "drafts/f5.txt",
+      "posting": "posting_a",
+      "question_id": "q2",
+      "flaws": ["over_limit"],
+      "notes": "내용은 좋은 초안 수준(두괄식, 숫자, 회사 연결)이고 분량만 제한을 넘는다."
+    },
+    {
+      "id": "m1",
+      "file": "drafts/m1.txt",
+      "posting": "posting_a",
+      "question_id": "q2",
+      "flaws": ["not_front_loaded", "no_numbers"],
+      "notes": "f1과 같은 서사에서 숫자를 모두 뺐다(학부 시절, 정확도를 높일 수 있었고). 4번째 문단에 '가장 어려웠던 점과 극복'이 있고 회사 연결은 마지막 문단에 있다(v2에서 수정)."
+    },
+    {
+      "id": "m2",
+      "file": "drafts/m2.txt",
+      "posting": "posting_c_hyundai",
+      "question_id": "q1",
+      "flaws": ["no_company_link", "over_limit"],
+      "notes": "어느 회사에나 쓸 수 있는 동기이고 회사 관련어 0개, 분량도 제한의 110% 이상이다. 두괄식, 숫자는 있다."
+    }
+  ]
+}

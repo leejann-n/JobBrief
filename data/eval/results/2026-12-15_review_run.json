@@ -1,0 +1,408 @@
+{
+  "suite": "review_run",
+  "run_date": "2026-12-15",
+  "metrics": {
+    "drafts": 10,
+    "ok": 10,
+    "errors": 0,
+    "over_limit_detected": 2,
+    "over_limit_expected": 2,
+    "over_limit_false_alarms": 0,
+    "over_limit_clean_drafts": 8,
+    "final_violations": 49,
+    "raw_violations": 0,
+    "raw_examples_total": 29,
+    "final_examples_total": 29,
+    "suggested_wording_total": 23,
+    "cost_usd": 0.7006
+  },
+  "breakdown": {
+    "초안별 최종 위반 수": {
+      "g1": 3.0,
+      "g2": 4.0,
+      "g3": 9.0,
+      "f1": 5.0,
+      "f2": 2.0,
+      "f3": 5.0,
+      "f4": 5.0,
+      "f5": 8.0,
+      "m1": 3.0,
+      "m2": 5.0
+    },
+    "초안별 원응답 위반 수": {
+      "g1": 0.0,
+      "g2": 0.0,
+      "g3": 0.0,
+      "f1": 0.0,
+      "f2": 0.0,
+      "f3": 0.0,
+      "f4": 0.0,
+      "f5": 0.0,
+      "m1": 0.0,
+      "m2": 0.0
+    }
+  },
+  "failures": [
+    {
+      "draft": "g1",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "strengths[2]",
+      "detail": "제조 공정 로그 → 전처리·SQL 추출 → 불량 예측 모델 → 정확도 87%, 탐지 시간 40% 단축"
+    },
+    {
+      "draft": "g1",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "strengths[3]",
+      "detail": "전처리 체계 습득 → 통계 기반 원인 분석 → 대시보드 구축 → 협업"
+    },
+    {
+      "draft": "g1",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "scores.structure",
+      "detail": "경험 → 회사 → 목표"
+    },
+    {
+      "draft": "g2",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "improvements[1].problem",
+      "detail": "기술이 전환되며 데이터가 늘어나는 지금"
+    },
+    {
+      "draft": "g2",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "improvements[4].problem",
+      "detail": "기존 수작업 점검 대비 40% 단축"
+    },
+    {
+      "draft": "g2",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "missing_info[2]",
+      "detail": "기존 수작업 점검 대비 40% 단축"
+    },
+    {
+      "draft": "g2",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "scores.structure",
+      "detail": "경험 → 회사·직무 연결 → 포부"
+    },
+    {
+      "draft": "g3",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "improvements[1].problem",
+      "detail": "로그를 정리하고, 데이터를 추출하고, 랜덤 포레스트를 구현했다"
+    },
+    {
+      "draft": "g3",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "improvements[2].problem",
+      "detail": "수작업 점검 시간 40% 단축"
+    },
+    {
+      "draft": "g3",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "improvements[2].problem",
+      "detail": "불량 탐지 시간 40% 단축"
+    },
+    {
+      "draft": "g3",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "improvements[3].problem",
+      "detail": "일정과 분담을 조율했다"
+    },
+    {
+      "draft": "g3",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "improvements[5].problem",
+      "detail": "데이터를 근거로 문제를 해결했다"
+    },
+    {
+      "draft": "g3",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "improvements[5].problem",
+      "detail": "같은 방식으로 일했다"
+    },
+    {
+      "draft": "g3",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "scores.intent_fit",
+      "detail": "데이터에 근거한 해결"
+    },
+    {
+      "draft": "g3",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "scores.company_fit",
+      "detail": "품질·결함 데이터로 원인을 찾겠다"
+    },
+    {
+      "draft": "g3",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "rewrite_examples[2].reason",
+      "detail": "같은 방식으로 일했다"
+    },
+    {
+      "draft": "f1",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "strengths[3]",
+      "detail": "기록 형식이 서로 달라 기준을 맞추는 일"
+    },
+    {
+      "draft": "f1",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "improvements[1].problem",
+      "detail": "점검 시간과 판단 편차"
+    },
+    {
+      "draft": "f1",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "improvements[4].problem",
+      "detail": "불량 원인 분석과 수율 개선"
+    },
+    {
+      "draft": "f1",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "improvements[4].problem",
+      "detail": "돌이켜 보면 가장 도전적이었다"
+    },
+    {
+      "draft": "f1",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "scores.company_fit",
+      "detail": "불량 원인 분석, 수율 개선"
+    },
+    {
+      "draft": "f2",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "strengths[3]",
+      "detail": "정확도에서 멈추지 않고 현장에서 걸리는 점검 시간으로 성과를 확인했다"
+    },
+    {
+      "draft": "f2",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "improvements[3].problem",
+      "detail": "일정과 분담을 조율했다"
+    },
+    {
+      "draft": "f3",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "strengths[1]",
+      "detail": "탐지 시간 40% 단축"
+    },
+    {
+      "draft": "f3",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "strengths[3]",
+      "detail": "주간 리포트 자동화"
+    },
+    {
+      "draft": "f3",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "improvements[2].problem",
+      "detail": "대기업이라 배울 것이 많고 안정적이다"
+    },
+    {
+      "draft": "f3",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "missing_info[1]",
+      "detail": "반도체 공정 데이터 분석"
+    },
+    {
+      "draft": "f3",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "scores.intent_fit",
+      "detail": "왜 반도체 공정 데이터 분석인가, 왜 이 회사인가"
+    },
+    {
+      "draft": "f4",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "improvements[1].problem",
+      "detail": "입사 후 무엇을 할 것인가"
+    },
+    {
+      "draft": "f4",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "improvements[4].problem",
+      "detail": "단점을 계속 보완하는 사람이 되겠다"
+    },
+    {
+      "draft": "f4",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "missing_info[4]",
+      "detail": "품질 데이터 분석을 직업으로 삼고 싶다"
+    },
+    {
+      "draft": "f4",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "scores.intent_fit",
+      "detail": "지원 동기와 입사 후 포부"
+    },
+    {
+      "draft": "f4",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "scores.specificity",
+      "detail": "여유를 두고 마무리"
+    },
+    {
+      "draft": "f5",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "strengths[1]",
+      "detail": "경험(불량 예측 모델) → 성과(탐지 시간 40% 단축) → 직무 기여"
+    },
+    {
+      "draft": "f5",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "strengths[2]",
+      "detail": "전처리 기준 문서화·공유"
+    },
+    {
+      "draft": "f5",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "improvements[1].problem",
+      "detail": "로그 형식이 제각각"
+    },
+    {
+      "draft": "f5",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "improvements[2].problem",
+      "detail": "가장 도전적으로 문제를 해결한 경험"
+    },
+    {
+      "draft": "f5",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "improvements[4].problem",
+      "detail": "일정과 분담을 조율하고 진행 상황을 점검했다"
+    },
+    {
+      "draft": "f5",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "missing_info[3]",
+      "detail": "불량 탐지 시간 40% 단축"
+    },
+    {
+      "draft": "f5",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "scores.intent_fit",
+      "detail": "도전적으로 풀어 간 과정"
+    },
+    {
+      "draft": "f5",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "rewrite_examples[1].reason",
+      "detail": "정확도에서 현장 지표로 확인"
+    },
+    {
+      "draft": "m1",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "strengths[3]",
+      "detail": "데이터 전처리 담당"
+    },
+    {
+      "draft": "m1",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "improvements[1].problem",
+      "detail": "어려웠던 점과 그것을 푼 과정"
+    },
+    {
+      "draft": "m1",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "scores.company_fit",
+      "detail": "불량 원인을 찾고 수율을 높이는 일에 활용하겠다"
+    },
+    {
+      "draft": "m2",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "improvements[4].problem",
+      "detail": "꼭 필요한 사람이 되겠다"
+    },
+    {
+      "draft": "m2",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "improvements[4].problem",
+      "detail": "협업을 통해 성과를 내겠다"
+    },
+    {
+      "draft": "m2",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "improvements[5].problem",
+      "detail": "분석의 힘을 실감했다"
+    },
+    {
+      "draft": "m2",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "improvements[5].problem",
+      "detail": "팀장으로서 조율했다"
+    },
+    {
+      "draft": "m2",
+      "stage": "final",
+      "kind": "quote_not_in_draft",
+      "field": "scores.intent_fit",
+      "detail": "왜 현대자동차, 왜 차량 품질 데이터 분석인가"
+    }
+  ],
+  "config": {
+    "usage": {
+      "calls": 10,
+      "input_tokens": 40977,
+      "output_tokens": 61861,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "answer_key_version": 2,
+    "model": "claude-sonnet-5-5"
+  },
+  "notes": [
+    "고정 입력(data/eval/review_pilot), 초안당 1회(N=1). 정답표는 첨삭 호출에 넣지 않았다.",
+    "글자 수 초과는 코드(count_chars)가 판단하므로 LLM 탐지율과 따로 본다.",
+    "최종 위반은 코드 필터 후 출력의 규칙 검사(항상 0이어야 정상), 원응답 위반은 필터 전 수정 예시의 검사다. 흠 탐지율·기타 지적·루브릭 점수는 review_judge에서 판정한다.",
+    "초안별 출력과 시트 매핑: 2026-12-15_review_run_outputs.json",
+    "사람 채점 시트(정답표·judge 점수 없음) 생성: review_sheet_2026-12-15.csv"
+  ]
+}

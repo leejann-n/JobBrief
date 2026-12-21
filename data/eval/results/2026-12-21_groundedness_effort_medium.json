@@ -1,0 +1,146 @@
+{
+  "suite": "groundedness",
+  "run_date": "2026-12-21",
+  "metrics": {
+    "items_judged": 44,
+    "items_supported": 31,
+    "items_partially_supported": 13,
+    "items_unsupported": 0,
+    "citation_accuracy": 1.0,
+    "strict_citation_accuracy": 0.7045454545454546,
+    "target": 0.9,
+    "passed": true,
+    "strict_passed": false,
+    "claims_judged": 236,
+    "claim_support_rate": 0.9322033898305084,
+    "raw_items_before_removal": 44,
+    "missing_citation_items": 0,
+    "final_items_without_citation": 0,
+    "missing_citation_passed": true,
+    "judge_errors": 0,
+    "supported_with_invalid_evidence": 0
+  },
+  "breakdown": {
+    "회사별 citation_accuracy(lenient)": {
+      "삼성전자": 1.0,
+      "이마트": 1.0,
+      "현대자동차": 1.0,
+      "신한지주": 1.0
+    },
+    "회사별 strict_citation_accuracy": {
+      "삼성전자": 0.7272727272727273,
+      "이마트": 0.45454545454545453,
+      "현대자동차": 0.7272727272727273,
+      "신한지주": 0.9090909090909091
+    },
+    "제거 사유(제거 전 기준)": {
+      "인용 chunk_id 없음": 0.0,
+      "입력에 없는 chunk_id뿐": 0.0,
+      "제목·설명 비어 있음": 0.0
+    }
+  },
+  "failures": [
+    {
+      "item_id": "00126380:risk:1",
+      "title": "DRAM 점유율 하락과 경쟁 심화",
+      "verdict": "partially_supported",
+      "note": "점유율이 41.5%에서 34.0%로 낮아진 것은 청크에 있으나, DRAM 시장의 경쟁 심화는 청크에 언급되지 않고 Foundry Mature 공정의 가격 경쟁만 나옵니다."
+    },
+    {
+      "item_id": "00126380:business_direction:3",
+      "title": "AI 수요 겨냥 메모리 전략",
+      "verdict": "partially_supported",
+      "note": "청크에는 HBM4와 서버 DRAM 고용량화가 시장 전망으로만 나오고, 이에 대한 회사의 대응 계획은 확인되지 않습니다."
+    },
+    {
+      "item_id": "00126380:business_direction:4",
+      "title": "Foundry 선단 공정·고객 확대",
+      "verdict": "partially_supported",
+      "note": "2나노·4나노 공정 강화는 청크에 있으나, 고객 확대는 Mature 노드 수주 다변화로만 언급되고 선단 공정의 고객 확대는 명시되어 있지 않습니다."
+    },
+    {
+      "item_id": "00872984:risk:1",
+      "title": "식품 위생·표시 위반 제재 반복",
+      "verdict": "partially_supported",
+      "note": "청크에는 금액만 나와 있고 그 규모가 크지 않다는 평가나 기준은 없다."
+    },
+    {
+      "item_id": "00872984:risk:4",
+      "title": "유통업 규제 환경",
+      "verdict": "partially_supported",
+      "note": "청크는 법령의 내용만 나열할 뿐, 이것이 이마트의 출점과 영업 방식에 제약이 된다는 설명은 없다."
+    },
+    {
+      "item_id": "00872984:risk:5",
+      "title": "단기 차입 의존과 유동성 부담",
+      "verdict": "partially_supported",
+      "note": "차입금 일부를 CP 등 단기자금으로 조달하는 사실은 청크에 있으나, '의존'이나 '유동성 부담'이라는 평가는 청크에 없고 청크는 유동성위험을 선제적으로 관리한다고만 설명합니다."
+    },
+    {
+      "item_id": "00872984:risk:6",
+      "title": "변동금리 차입금의 이자율 노출",
+      "verdict": "partially_supported",
+      "note": "청크에는 현금흐름 이자율위험 노출과 이자율 변동에 따른 손익 효과 계산만 있고, '이자비용'에 미치는 영향은 직접 언급되어 있지 않습니다."
+    },
+    {
+      "item_id": "00872984:business_direction:1",
+      "title": "신규점·물류 중심 시설투자",
+      "verdict": "partially_supported",
+      "note": "청크는 신규점 출점, 기존점 보완, 물류센터 등을 투자 내용으로 나열할 뿐 신규점·물류가 중심이라는 비중이나 구성은 밝히지 않습니다."
+    },
+    {
+      "item_id": "00872984:business_direction:5",
+      "title": "AI·결제 기술 기반 효율화",
+      "verdict": "partially_supported",
+      "note": "청크에는 AI 결제 등 기술 혁신(결제 편의성 개선)과 관계사 협력을 통한 운영 효율화가 따로 나오며, AI·결제 기술이 효율화의 기반이라는 연결은 없습니다."
+    },
+    {
+      "item_id": "00164742:risk:1",
+      "title": "세타2 엔진 리콜·제조물책임 소송",
+      "verdict": "partially_supported",
+      "note": "청크에는 세타2 엔진 리콜 관련 관계기관 조사와 별도의 제조물책임 소송 계류가 각각 적혀 있으나, 세타2 엔진 리콜 관련 제조물책임 소송이 있다고는 나와 있지 않습니다."
+    },
+    {
+      "item_id": "00164742:risk:3",
+      "title": "안전·환경 등 자동차 규제 강화",
+      "verdict": "partially_supported",
+      "note": "안전 규제가 점차 강화된다는 내용은 있으나, 환경 규제는 산업에 영향을 미친다고만 되어 있고 강화된다는 서술은 없습니다."
+    },
+    {
+      "item_id": "00164742:risk:5",
+      "title": "원자재 가격 변동 위험",
+      "verdict": "partially_supported",
+      "note": "제공된 청크에는 알루미늄 가격이나 해당 숫자가 없다."
+    },
+    {
+      "item_id": "00382199:risk:2",
+      "title": "개인 투자자 의존과 거래대금 변동",
+      "verdict": "partially_supported",
+      "note": "청크는 이 노력을 신한지주가 아니라 '금융투자업계' 전반의 것으로 서술하며, 회사 자체의 계획으로는 나와 있지 않다."
+    }
+  ],
+  "config": {
+    "corps": [
+      "삼성전자",
+      "이마트",
+      "현대자동차",
+      "신한지주"
+    ],
+    "judge_model": "claude-sonnet-5-5",
+    "generator_model": "claude-sonnet-5-5",
+    "generator_effort": "medium",
+    "judge_effort": "high",
+    "judge_prompt": "prompts/shared/judge_groundedness.md",
+    "llm_calls": 48,
+    "input_tokens": 227240,
+    "output_tokens": 52829
+  },
+  "notes": [
+    "judge는 생성과 같은 모델이다(자기 출력 채점 편향 가능). 사람 표본 점검으로 확인한다.",
+    "공고 없이(posting=None) 실행했다. relevance_to_job은 평가하지 않았다.",
+    "항목은 실행마다 달라질 수 있어(LLM 비결정성) 한 번의 결과다.",
+    "항목별 판정: 2026-12-21_groundedness_items_effort_medium.json",
+    "점검 시트(원본) 생성: groundedness_review_2026-12-21_effort_medium.csv",
+    "사람 점검용 blind 시트 생성: groundedness_review_2026-12-21_effort_medium_blind.csv"
+  ]
+}

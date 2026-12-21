@@ -1,0 +1,87 @@
+{
+  "suite": "review_run_v2",
+  "run_date": "2026-12-16",
+  "metrics": {
+    "drafts": 10,
+    "ok": 10,
+    "errors": 0,
+    "over_limit_detected": 2,
+    "over_limit_expected": 2,
+    "over_limit_false_alarms": 0,
+    "over_limit_clean_drafts": 8,
+    "final_violations": 0,
+    "raw_violations": 0,
+    "raw_examples_total": 27,
+    "final_examples_total": 27,
+    "suggested_wording_total": 21,
+    "cost_usd": 1.2485,
+    "quote_raw_total": 82,
+    "quote_raw_verbatim": 46,
+    "quote_raw_misquoted": 15,
+    "quote_raw_suggested_wording": 21,
+    "quote_accuracy_raw": 0.7541,
+    "quote_final_total": 67,
+    "quote_final_misquoted": 0,
+    "quote_accuracy_final": 1.0,
+    "quote_target": 0.95,
+    "quote_passed_raw": false,
+    "term_lost_examples_raw": 0,
+    "term_lost_examples_final": 0,
+    "improvements_total": 48,
+    "improvements_missing": 11,
+    "improvements_weak": 37,
+    "improvements_unrated": 0,
+    "preregistered_violations_final": 0,
+    "preregistered_violations_raw": 0,
+    "extra_violations_final": 0,
+    "extra_violations_raw": 0
+  },
+  "breakdown": {
+    "초안별 최종 위반 수": {
+      "g1": 0.0,
+      "g2": 0.0,
+      "g3": 0.0,
+      "f1": 0.0,
+      "f2": 0.0,
+      "f3": 0.0,
+      "f4": 0.0,
+      "f5": 0.0,
+      "m1": 0.0,
+      "m2": 0.0
+    },
+    "초안별 원응답 위반 수": {
+      "g1": 0.0,
+      "g2": 0.0,
+      "g3": 0.0,
+      "f1": 0.0,
+      "f2": 0.0,
+      "f3": 0.0,
+      "f4": 0.0,
+      "f5": 0.0,
+      "m1": 0.0,
+      "m2": 0.0
+    }
+  },
+  "failures": [],
+  "config": {
+    "usage": {
+      "calls": 15,
+      "input_tokens": 74770,
+      "output_tokens": 109893,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "answer_key_version": 2,
+    "model": "claude-sonnet-5-5",
+    "prompt": "prompts/documents/essay_reviewer.md (version 2)"
+  },
+  "notes": [
+    "고정 입력(data/eval/review_pilot), 초안당 1회(N=1). 정답표는 첨삭 호출에 넣지 않았다.",
+    "글자 수 초과는 코드(count_chars)가 판단하므로 LLM 탐지율과 따로 본다.",
+    "최종 위반은 코드 필터 후 출력의 규칙 검사(항상 0이어야 정상), 원응답 위반은 필터 전 수정 예시의 검사다. 흠 탐지율·기타 지적·루브릭 점수는 review_judge에서 판정한다.",
+    "**v2 실행**: 프롬프트 essay_reviewer.md v2(severity·원문 인용·회사명 보존), 코드 필터(따옴표 기호 제거, 회사명·직무명 전체 구절 보존). 같은 초안 10개·같은 고정 입력, 사람 채점 시트 없음.",
+    "인용 정확도 사전 목표(≥ 0.95)는 **필터 전 모델 원응답**(quote_accuracy_raw)으로 판정한다. 필터를 거친 최종 값(quote_accuracy_final)은 필터가 기호를 제거해 구조상 높아진다.",
+    "term_lost_examples_*는 수정 예시의 원문에 있던 회사명·직무명 전체 구절이 제안에서 사라진 예시 수다(원응답 / 필터 후).",
+    "초안별 출력(원응답 포함): 2026-12-16_review_run_v2_outputs.json"
+  ]
+}
