@@ -71,8 +71,15 @@ def _run_review(
     text = render_review(review, question)
     target = out_dir / f"{brief.id}.review-{question.id}.md"
     target.write_text(text, encoding="utf-8")
+    # 화면(`ui/state.py`)이 다시 보여 주는 JSON도 같은 이름으로 저장한다
+    (out_dir / f"{brief.id}.review-{question.id}.json").write_text(
+        review.model_dump_json(indent=2), encoding="utf-8"
+    )
     print(text)
     print(f"첨삭 저장: {target}")
+    print(
+        f"LLM 토큰: in={llm.usage.input_tokens} out={llm.usage.output_tokens} ({llm.usage.calls}회)"
+    )
     return 0
 
 

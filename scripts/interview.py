@@ -82,8 +82,15 @@ def _run_answer(args: argparse.Namespace, brief: JobBrief, out_dir: Path, store:
     if target.exists():  # 같은 분에 다시 실행해도 덮어쓰지 않는다
         target = target.with_name(f"{target.stem}-{datetime.now():%S}.md")
     target.write_text(text, encoding="utf-8")
+    if result.set_id:  # 화면(`ui/state.py`)이 다시 보여 주는 JSON도 같은 이름으로 저장한다
+        review = review.model_copy(update={"set_id": result.set_id})
+        json_path = out_dir / f"{brief.id}.answer-{question.id}.{result.set_id}.json"
+        json_path.write_text(review.model_dump_json(indent=2), encoding="utf-8")
     print(text)
     print(f"피드백 저장: {target}")
+    print(
+        f"LLM 토큰: in={llm.usage.input_tokens} out={llm.usage.output_tokens} ({llm.usage.calls}회)"
+    )
     return 0
 
 

@@ -1,0 +1,179 @@
+{
+  "id": "가상식품-브랜드-마케팅-담당자-20261221",
+  "created_at": "2026-12-21T15:09:38.034714",
+  "posting": {
+    "company_name": "가상식품(주)",
+    "job_title": "브랜드 마케팅 담당자",
+    "responsibilities": [
+      "신제품 브랜드 캠페인 기획 및 집행",
+      "온라인 채널(SNS) 콘텐츠 운영",
+      "온라인 채널(SNS) 성과 분석"
+    ],
+    "requirements": [
+      {
+        "name": "마케팅·광고·경영 관련 전공",
+        "category": "domain",
+        "required": true,
+        "evidence_text": "마케팅·광고·경영 관련 전공자"
+      },
+      {
+        "name": "엑셀 데이터 정리·분석",
+        "category": "hard_skill",
+        "required": true,
+        "evidence_text": "엑셀 등 데이터 정리·분석 능력"
+      },
+      {
+        "name": "커뮤니케이션",
+        "category": "soft_skill",
+        "required": true,
+        "evidence_text": "원활한 의사소통 능력"
+      },
+      {
+        "name": "SNS 계정 운영 경험",
+        "category": "experience",
+        "required": false,
+        "evidence_text": "SNS 계정 운영 경험"
+      },
+      {
+        "name": "공모전 수상 경력",
+        "category": "experience",
+        "required": false,
+        "evidence_text": "공모전 수상 경력"
+      },
+      {
+        "name": "영어",
+        "category": "certificate",
+        "required": false,
+        "evidence_text": "영어 또는 일본어 가능자"
+      },
+      {
+        "name": "일본어",
+        "category": "certificate",
+        "required": false,
+        "evidence_text": "영어 또는 일본어 가능자"
+      }
+    ],
+    "essay_questions": [],
+    "deadline": "채용시 마감",
+    "keywords": [
+      "브랜드 마케팅",
+      "브랜드 캠페인",
+      "신제품",
+      "SNS",
+      "콘텐츠 운영",
+      "성과 분석",
+      "데이터 분석",
+      "의사소통"
+    ]
+  },
+  "company": {
+    "corp_code": null,
+    "profile": {},
+    "financials": [],
+    "fs_basis": null,
+    "business_overview": "",
+    "overview_citations": [],
+    "summary": "",
+    "talking_points": [],
+    "available": false
+  },
+  "news": {
+    "disclosures": [],
+    "topics": [],
+    "requested_days": 90
+  },
+  "risks": [],
+  "business_direction": [],
+  "report_year": null,
+  "gaps": [
+    {
+      "requirement": "마케팅·광고·경영 관련 전공",
+      "strength": "partial",
+      "evidence_experience_ids": [
+        "exp-01"
+      ],
+      "reasoning": "산업공학과 학사(exp-01)는 마케팅·광고·경영 전공과 직접 일치하지 않습니다. 일반적으로 산업공학은 운영·관리 분야와 맞닿아 있지만, 입력에는 경영·마케팅 관련 수강 기록이 없어 학과명에서 추정할 수밖에 없습니다. 브랜드 마케팅과 성과 분석을 중시하는 공고라 전공 공백을 다른 경험으로 메워야 합니다.",
+      "suggestion": "자기소개서에서 산업공학의 데이터 기반 문제 해결 관점을 마케팅 성과 분석과 연결해 설명하세요. 마케팅 기초나 퍼포먼스 지표(전환율, CTR 등)를 온라인 강의로 학습하고, 지원 브랜드 캠페인 1건을 직접 분석한 한 페이지 메모를 만들어 두면 좋습니다."
+    },
+    {
+      "requirement": "엑셀 데이터 정리·분석",
+      "strength": "strong",
+      "evidence_experience_ids": [
+        "exp-03"
+      ],
+      "reasoning": "데이터팀 인턴(exp-03)의 actions에 '출고 데이터를 엑셀과 SQL로 집계'와 '주간 리포트 자동화'가 있고, results에 '주간 리포트 자동화'와 '보고서 양식 통일'이 기록되어 있어 엑셀 기반 데이터 정리 경험이 직접 확인됩니다. 다만 마케팅 데이터가 아니라 출고 데이터라는 점은 자소서에서 분석 방식 중심으로 풀어야 합니다.",
+      "suggestion": null
+    },
+    {
+      "requirement": "커뮤니케이션",
+      "strength": "partial",
+      "evidence_experience_ids": [
+        "exp-03",
+        "exp-04"
+      ],
+      "reasoning": "exp-03의 actions에 '부서 간 요청 조율'이 있고 results에 '보고서 양식 통일'이 있지만, 누구와 어떤 갈등이나 요구를 어떻게 조율했는지 기록이 없어 조율과 결과의 연결이 불분명합니다. exp-04의 '신입 부원 15명 교육'과 '스터디 12회 기획·진행'은 소통 상황을 보여 주지만 results가 비어 있습니다.",
+      "suggestion": "exp-03의 부서 간 조율을 '상대 부서의 요구, 내가 취한 조율 행동, 그 결과로 바뀐 점' 순서로 다시 정리하세요. exp-04에서는 교육 후 참여율이나 피드백처럼 확인 가능한 결과를 한 줄 덧붙이세요."
+    },
+    {
+      "requirement": "SNS 계정 운영 경험",
+      "strength": "none",
+      "evidence_experience_ids": [],
+      "reasoning": "입력된 경험 중 SNS 계정이나 콘텐츠를 운영한 기록이 없습니다. 공고 핵심 키워드에 'SNS'와 '콘텐츠 운영'이 포함되어 있어 공백이 눈에 띌 수 있습니다.",
+      "suggestion": "지원 브랜드와 비슷한 주제로 개인 또는 동아리 계정에 2~4주간 콘텐츠를 올리고, 게시물별 반응(조회수, 저장 수 등)을 엑셀로 정리해 보세요. 이렇게 하면 데이터 분석 강점과 SNS 운영을 한 경험으로 묶어 보여 줄 수 있습니다."
+    },
+    {
+      "requirement": "공모전 수상 경력",
+      "strength": "none",
+      "evidence_experience_ids": [],
+      "reasoning": "공모전 참여나 수상 기록이 입력에 없습니다.",
+      "suggestion": "지원 전까지 수상은 보장하기 어렵습니다. 마감이 가까운 마케팅·데이터 분석 공모전에 소규모로 참가해 제출물을 포트폴리오로 남기거나, 기존 불량 예측 프로젝트(exp-02)를 성과 중심으로 정리해 대체 근거로 쓰세요."
+    },
+    {
+      "requirement": "영어",
+      "strength": "partial",
+      "evidence_experience_ids": [
+        "exp-06"
+      ],
+      "reasoning": "TOEIC 820(exp-06)은 영어 능력을 보여 주는 지표지만, 응시 시점(period)이 기록되어 있지 않고 영어를 실제로 사용한 경험도 없습니다. 말하기·쓰기 역량은 이 자료로 확인되지 않습니다.",
+      "suggestion": "시험 일자를 확인해 이력서에 정확히 기재하세요. 영문 자료나 해외 브랜드 캠페인 사례를 읽고 요약한 경험이 있다면 한두 줄로 함께 적어 실사용 근거를 보강하세요."
+    },
+    {
+      "requirement": "일본어",
+      "strength": "none",
+      "evidence_experience_ids": [],
+      "reasoning": "일본어 관련 자격이나 사용 경험이 입력에 없습니다. 공고는 영어 또는 일본어 가능자를 우대하므로 영어로 충족할 수 있어 비중은 낮습니다.",
+      "suggestion": "단기간 보완은 어렵기 때문에 일본어에 힘을 쏟기보다 영어 근거(TOEIC 시점 기재, 실사용 사례)를 보강하는 편이 효율적입니다."
+    }
+  ],
+  "fit_summary": "가장 강한 무기는 엑셀·SQL로 출고 데이터를 집계하고 주간 리포트를 자동화한 인턴 경험(exp-03)과, 예측 정확도 87%와 불량 탐지 시간 40% 단축을 낸 데이터 프로젝트(exp-02)입니다. 공고의 성과 분석·데이터 분석 키워드와 잘 맞습니다. 가장 큰 보완점은 마케팅 전공과 SNS 운영 경험이 모두 비어 있다는 점이고, 커뮤니케이션도 '부서 간 조율'의 구체적 행동과 결과가 부족해 partial입니다. 서류에서는 '마케팅 성과를 데이터로 해석할 수 있는 지원자'로 포지셔닝하고, 소규모 SNS 운영 결과물과 조율 경험의 구체화로 직무 연관성을 보완하세요.",
+  "key_points": {
+    "company": null,
+    "fit": {
+      "text": "가장 큰 강점은 엑셀·SQL로 출고 데이터를 집계하고 주간 리포트를 자동화한 인턴 경험으로, 공고의 데이터·성과 분석 요구와 잘 맞아 충족으로 평가됩니다. 반면 SNS 계정 운영 경험은 부족하므로, 2~4주간 소규모로 콘텐츠를 운영하고 게시물별 반응을 엑셀로 정리해 분석 강점과 하나의 경험으로 묶어 보여 주세요.",
+      "basis": [
+        "gap:엑셀 데이터 정리·분석",
+        "gap:SNS 계정 운영 경험"
+      ]
+    },
+    "recent_issue": null
+  },
+  "data_availability": {
+    "dart": false,
+    "report": false,
+    "news": false,
+    "experiences": true
+  },
+  "company_resolution": "not_found",
+  "errors": {},
+  "timings": {
+    "parse_posting": 4.41,
+    "resolve_company": 0.33,
+    "prepare_company_data": 0.0,
+    "company_snapshot": 0.0,
+    "load_experiences": 0.0,
+    "risk_analysis": 0.0,
+    "gap_analysis": 31.92,
+    "news_digest": 0.0,
+    "key_summary": 6.15
+  }
+}
