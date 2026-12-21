@@ -27,14 +27,26 @@ from jobbrief.schemas.documents import DocumentsResult, EssayReview
 from jobbrief.schemas.experience import Experience
 from jobbrief.schemas.interview import AnswerReview, InterviewQuestion, InterviewResult
 from jobbrief.schemas.posting import EssayQuestion
+from jobbrief.ui.demo import is_demo
 
 logger = logging.getLogger(__name__)
+
+
+class DemoReadOnlyError(RuntimeError):
+    """데모 모드에서 외부 호출이나 저장을 하려 할 때."""
+
+
+def _forbid_in_demo(what: str) -> None:
+    """데모 모드면 `what`을 막는다. 화면이 이미 막아 두지만 코드에서도 한 번 더 막는다."""
+    if is_demo():
+        raise DemoReadOnlyError(f"데모에서는 {what}을(를) 할 수 없습니다.")
 
 
 # ── 캐시된 무거운 객체 ──
 @st.cache_resource
 def get_llm() -> LLMClient:
-    """LLM 클라이언트(키가 없으면 예외)."""
+    """LLM 클라이언트(키가 없으면 예외). 데모 모드에서는 만들지 않는다."""
+    _forbid_in_demo("LLM 호출")
     return AnthropicClient()
 
 
@@ -43,7 +55,9 @@ def get_base_deps() -> BriefDeps:
     """DART·검색기(임베딩 모델)를 포함한 실제 의존성. 임베딩 모델은 백그라운드로 미리 로드.
 
     브리프 그래프만 `LLM_EFFORT_BRIEF` 설정을 따른다(서류·면접은 `get_llm()`, 항상 기본값).
+    데모 모드에서는 만들지 않는다.
     """
+    _forbid_in_demo("브리프 분석")
     deps = default_deps(make_brief_client(), ingest=True)
     retriever = deps.retriever
     if retriever is not None:
@@ -69,8 +83,9 @@ def api_status() -> dict[str, bool]:
 
 
 def user_dir() -> Path:
-    """사용자 데이터 디렉터리(`data/user`)."""
-    return get_settings().user_dir
+    """사용자 데이터 디렉터리(`data/user`). 데모 모드에서는 저장된 예시(`data/demo`)."""
+    s = get_settings()
+    return s.demo_data_dir if s.demo_mode else s.user_dir
 
 
 def experience_store() -> ExperienceStore:
@@ -84,10 +99,33 @@ def experience_names() -> dict[str, str]:
 
 
 # ── 브리프 ──
+def _demo_created_at(path: Path) -> str:
+    """데모 브리프 정렬 키(생성 시각). 체크아웃마다 달라지는 파일 수정 시각은 쓰지 않는다."""
+    try:
+        return str(JobBrief.model_validate_json(path.read_text(encoding="utf-8-sig")).created_at)
+    except Exception:
+        logger.exception("데모 브리프 읽기 실패: %s", path.name)
+        return ""
+
+
 def list_briefs() -> list[str]:
-    """저장된 브리프 ID, 최근 것부터."""
-    files = sorted((user_dir() / "briefs").glob("*.json"), key=lambda p: p.stat().st_mtime)
-    return [p.stem for p in reversed(files)]
+    """저장된 브리프 ID, 최근 것부터. 데모 모드에서는 생성 시각 기준이다."""
+    files = list((user_dir() / "briefs").glob("*.json"))
+    key = _demo_created_at if is_demo() else (lambda p: p.stat().st_mtime)
+    return [p.stem for p in sorted(files, key=key, reverse=True)]
+
+
+def ensure_demo_brief() -> None:
+    """데모 모드에서 현재 브리프가 없으면 첫 예시를 불러온다(들어오자마자 내용이 보이게)."""
+    if not is_demo() or current_brief() is not None:
+        return
+    for brief_id in list_briefs():
+        try:
+            set_brief(read_brief(brief_id))
+        except Exception:
+            logger.exception("데모 브리프 불러오기 실패: %s", brief_id)
+        else:
+            return
 
 
 def read_brief(brief_id: str) -> JobBrief:
@@ -136,9 +174,12 @@ def brief_title(brief: JobBrief) -> str:
 
 
 # ── 서류 ──
-def _docs_dir() -> Path:
+def _docs_dir(*, create: bool = False) -> Path:
+    """서류 결과 폴더. 읽을 때는 만들지 않는다(데모 폴더가 읽기만으로 바뀌면 안 된다)."""
     path = user_dir() / "documents"
-    path.mkdir(parents=True, exist_ok=True)
+    if create:
+        _forbid_in_demo("저장")
+        path.mkdir(parents=True, exist_ok=True)
     return path
 
 
@@ -157,7 +198,7 @@ def save_documents(
     brief: JobBrief,
 ) -> None:
     """서류 준비 결과를 JSON과 마크다운으로 저장한다."""
-    out = _docs_dir()
+    out = _docs_dir(create=True)
     (out / f"{result.brief_id}.documents.json").write_text(
         result.model_dump_json(indent=2), "utf-8"
     )
@@ -176,7 +217,7 @@ def load_essay_review(brief_id: str, question_id: str) -> EssayReview | None:
 
 def save_essay_review(brief_id: str, review: EssayReview, question: EssayQuestion) -> None:
     """첨삭 결과를 JSON(재표시용)과 마크다운으로 저장한다."""
-    out = _docs_dir()
+    out = _docs_dir(create=True)
     (out / f"{brief_id}.review-{question.id}.json").write_text(
         review.model_dump_json(indent=2), "utf-8"
     )
@@ -186,9 +227,12 @@ def save_essay_review(brief_id: str, review: EssayReview, question: EssayQuestio
 
 
 # ── 면접 ──
-def _interview_dir() -> Path:
+def _interview_dir(*, create: bool = False) -> Path:
+    """면접 결과 폴더. 읽을 때는 만들지 않는다."""
     path = user_dir() / "interview"
-    path.mkdir(parents=True, exist_ok=True)
+    if create:
+        _forbid_in_demo("저장")
+        path.mkdir(parents=True, exist_ok=True)
     return path
 
 
@@ -212,7 +256,7 @@ def _legacy_set_id(result: InterviewResult) -> str:
 
 def save_interview(result: InterviewResult, experiences: list[Experience]) -> None:
     """예상 질문을 JSON과 마크다운으로 저장한다."""
-    out = _interview_dir()
+    out = _interview_dir(create=True)
     (out / f"{result.brief_id}.interview.json").write_text(
         result.model_dump_json(indent=2), "utf-8"
     )
@@ -242,7 +286,7 @@ def save_answer_review(
     brief_id: str, review: AnswerReview, question: InterviewQuestion, set_id: str
 ) -> None:
     """답변 피드백을 JSON(세트·질문별 최신 1건)과 시각이 붙은 마크다운(이력)으로 저장한다."""
-    out = _interview_dir()
+    out = _interview_dir(create=True)
     review = review.model_copy(update={"set_id": set_id})
     _answer_path(brief_id, question.id, set_id).write_text(
         review.model_dump_json(indent=2), "utf-8"

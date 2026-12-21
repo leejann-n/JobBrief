@@ -18,6 +18,7 @@ from jobbrief.schemas.documents import DocumentsResult, EssayReview
 from jobbrief.schemas.experience import Experience
 from jobbrief.schemas.posting import EssayQuestion
 from jobbrief.ui.components import md_safe, require_brief
+from jobbrief.ui.demo import demo_notice, is_demo
 from jobbrief.ui.desk import COUNT_HINT, desk
 from jobbrief.ui.documents_column import FOOTNOTE_PREFIX, render_aside, render_main
 from jobbrief.ui.notice import count_html, notice
@@ -76,8 +77,11 @@ def _questions(brief: JobBrief) -> list[EssayQuestion]:
         "info",
         "공고에서 자소서 문항을 찾지 못했습니다. 문항을 직접 입력하면 같은 방식으로 준비합니다.",
     )
-    text = st.text_area("문항 직접 입력", key=f"custom_q_{brief.id}", height=80)
-    limit = st.number_input("글자 수 제한(0이면 없음)", 0, 5000, 0, key=f"custom_lim_{brief.id}")
+    demo = is_demo()
+    text = st.text_area("문항 직접 입력", key=f"custom_q_{brief.id}", height=80, disabled=demo)
+    limit = st.number_input(
+        "글자 수 제한(0이면 없음)", 0, 5000, 0, key=f"custom_lim_{brief.id}", disabled=demo
+    )
     return (
         [EssayQuestion(id="q1", text=text.strip(), char_limit=limit or None)]
         if text.strip()
@@ -112,7 +116,12 @@ def _render_review(review: EssayReview) -> None:
 
 def _review_section(brief: JobBrief, result: DocumentsResult, question: EssayQuestion) -> None:
     st.markdown("### 초안 첨삭 받기", anchors=False)
-    draft = st.text_area("내 초안", key=f"draft_{brief.id}_{question.id}", height=220)
+    demo = is_demo()
+    draft = st.text_area(
+        "내 초안", key=f"draft_{brief.id}_{question.id}", height=220, disabled=demo
+    )
+    if demo:
+        demo_notice()
     chars = count_chars(draft, question.char_limit)
     limit = f" / {chars.limit}자" if chars.limit else ""
     msg = f"공백 포함 {chars.with_spaces}자{limit} · 공백 제외 {chars.without_spaces}자"
@@ -123,7 +132,10 @@ def _review_section(brief: JobBrief, result: DocumentsResult, question: EssayQue
     )
     st.caption(COUNT_HINT)
     if st.button(
-        "첨삭 받기", type="primary", disabled=not draft.strip(), key=f"rev_{brief.id}_{question.id}"
+        "첨삭 받기",
+        type="primary",
+        disabled=demo or not draft.strip(),
+        key=f"rev_{brief.id}_{question.id}",
     ):
         try:
             with st.spinner("초안을 첨삭하는 중…"):
@@ -154,8 +166,13 @@ def render_documents_tab() -> None:
     experiences = experience_store().load()
     result = load_documents(brief.id)
     label = "서류 준비 다시 만들기" if result else "서류 준비 만들기"
+    if is_demo():
+        demo_notice()
     if st.button(
-        label, type="primary" if result is None else "secondary", key=f"mk_doc_{brief.id}"
+        label,
+        type="primary" if result is None else "secondary",
+        key=f"mk_doc_{brief.id}",
+        disabled=is_demo(),
     ):
         try:
             with st.spinner("문항 해석 → 소재 추천 → 개요 설계 중… (약 1분)"):

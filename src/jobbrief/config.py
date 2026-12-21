@@ -46,6 +46,11 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
     news_lookback_days: int = 90  # "요즘 이 회사는"의 DART 공시 조회 기간(일)
     demo_label: bool = False  # 화면에 "가상 공고 · 예시 화면" 표시(데모·스크린샷용)
+    # 읽기 전용 데모(DEMO_MODE): `demo_data_dir`의 저장된 예시만 보여 주고, 외부 클라이언트를
+    # 만들지 않으며 아무것도 저장하지 않는다. 키가 있어도 쓰지 않는다.
+    demo_mode: bool = False
+    # 저장소의 data/demo. 작업 디렉터리가 아니라 이 파일 위치 기준이라 배포 환경에서도 같다
+    demo_data_dir: Path = Path(__file__).resolve().parents[2] / "data" / "demo"
 
     @property
     def raw_dir(self) -> Path:

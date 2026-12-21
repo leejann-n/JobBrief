@@ -19,6 +19,7 @@ from jobbrief.schemas.interview import (
     InterviewResult,
 )
 from jobbrief.ui.components import no_data, require_brief
+from jobbrief.ui.demo import demo_notice, is_demo
 from jobbrief.ui.desk import COUNT_HINT, desk
 from jobbrief.ui.interview_column import (
     FOOTNOTE_PREFIX,
@@ -59,13 +60,22 @@ def _keep_drafts(brief: JobBrief, result: InterviewResult) -> None:
 def _answer_section(
     brief: JobBrief, q: InterviewQuestion, experiences: list[Experience], set_id: str
 ) -> None:
+    demo = is_demo()
     answer = st.text_area(
-        "답. 내 답변 (말하듯 써 보세요)", key=_answer_key(brief.id, set_id, q.id), height=180
+        "답. 내 답변 (말하듯 써 보세요)",
+        key=_answer_key(brief.id, set_id, q.id),
+        height=180,
+        disabled=demo,
     )
+    if demo:
+        demo_notice()
     st.caption(answer_count(answer))
     st.caption(COUNT_HINT)
     if st.button(
-        "피드백 받기", type="primary", disabled=not answer.strip(), key=f"fb_{brief.id}_{q.id}"
+        "피드백 받기",
+        type="primary",
+        disabled=demo or not answer.strip(),
+        key=f"fb_{brief.id}_{q.id}",
     ):
         try:
             with st.spinner("답변을 검토하는 중…"):
@@ -148,7 +158,14 @@ def render_interview_tab() -> None:
     experiences = experience_store().load()
     result = load_interview(brief.id)
     label = "예상 질문 다시 만들기" if result else "예상 질문 만들기"
-    if st.button(label, type="primary" if result is None else "secondary", key=f"mk_iv_{brief.id}"):
+    if is_demo():
+        demo_notice()
+    if st.button(
+        label,
+        type="primary" if result is None else "secondary",
+        key=f"mk_iv_{brief.id}",
+        disabled=is_demo(),
+    ):
         if _generate(brief, experiences) is not None:
             st.rerun()  # 위에 이미 그린 버튼 이름까지 새 상태로
     if result is None or not result.questions:

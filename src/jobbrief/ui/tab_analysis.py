@@ -12,6 +12,7 @@ from jobbrief.graph.render import render_markdown
 from jobbrief.ui import runner
 from jobbrief.ui.commentary import render_gap, render_risks
 from jobbrief.ui.components import render_progress
+from jobbrief.ui.demo import demo_notice, is_demo
 from jobbrief.ui.headline import render_key_points, render_sources
 from jobbrief.ui.notice import notice
 from jobbrief.ui.runner import BriefRun, BriefView, view_from_brief
@@ -97,14 +98,18 @@ def _choice_form(run: BriefRun) -> None:
 
 def _posting_form(*, has_brief: bool, busy: bool) -> None:
     """공고 입력. 브리프가 없을 때만 펼쳐 둔다. 누르면 실행을 시작하고 다시 그린다."""
-    with st.expander("새 공고 분석하기", expanded=not has_brief):
+    demo = is_demo()  # 데모는 입력도 생성도 막고, 저장된 예시만 보여 준다
+    with st.expander("새 공고 분석하기", expanded=not has_brief and not demo):
         text = st.text_area(
             "채용 공고 텍스트",
             key="posting_text",
             height=200,
             placeholder="채용 공고를 그대로 붙여넣으세요(자격 요건, 우대 사항, 자소서 문항 포함).",
+            disabled=demo,
         )
-        if not st.button("브리프 만들기", type="primary", disabled=busy):
+        if demo:
+            demo_notice()
+        if not st.button("브리프 만들기", type="primary", disabled=busy or demo):
             return
         if not text.strip():
             notice("warning", "공고 텍스트를 입력해 주세요.")

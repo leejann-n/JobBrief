@@ -16,6 +16,7 @@ from jobbrief.ui.state import current_brief
 TAGLINE = "공고 하나로 읽는 지원 준비 조간 · 분석 지면에는 출처가 붙습니다"
 PAGES = ("1면 분석 · 2면 서류 준비", "3면 면접 준비 · 4면 내 경험")
 DEMO_TEXT = "가상 공고 · 예시 화면"
+DEMO_MODE_TEXT = "데모 모드 · 가상 공고 · 예시 화면"  # DEMO_MODE에서는 끌 수 없는 고정 표시
 AI_NOTICE = (
     "이 지면의 문장은 AI가 작성했으며 틀릴 수 있습니다. 출처를 눌러 원문을 확인하세요. "
     "자기소개서는 대신 써 드리지 않습니다."
@@ -70,7 +71,9 @@ def _box(title: str, lines: list[str] | tuple[str, ...]) -> str:
     return f'<div class="jb-box"><b>{title}</b>{body}</div>'
 
 
-def masthead_html(brief: JobBrief | None, *, today: date, demo: bool) -> str:
+def masthead_html(
+    brief: JobBrief | None, *, today: date, demo: bool, demo_text: str = DEMO_TEXT
+) -> str:
     """머리 전체 HTML. 마크다운이 코드 블록으로 읽지 않도록 줄바꿈 없이 만든다."""
     day = brief.created_at.date() if brief else today
     subject = ""
@@ -79,7 +82,7 @@ def masthead_html(brief: JobBrief | None, *, today: date, demo: bool) -> str:
         if due := d_day_label(brief.posting.deadline, today):
             parts.append(due)
         subject = " · ".join(parts)
-    badge = f'<span class="jb-demo">{DEMO_TEXT}</span>' if demo else "<span></span>"
+    badge = f'<span class="jb-demo">{demo_text}</span>' if demo else "<span></span>"
     return (
         f'<div class="jb-dateline"><span>{dateline(day)}</span>'
         f"<span>{escape(subject)}</span>{badge}</div>"
@@ -91,7 +94,13 @@ def masthead_html(brief: JobBrief | None, *, today: date, demo: bool) -> str:
 
 def render_masthead() -> None:
     """현재 브리프 기준으로 머리를 그린다."""
-    html = masthead_html(current_brief(), today=date.today(), demo=get_settings().demo_label)
+    s = get_settings()
+    html = masthead_html(
+        current_brief(),
+        today=date.today(),
+        demo=s.demo_label or s.demo_mode,
+        demo_text=DEMO_MODE_TEXT if s.demo_mode else DEMO_TEXT,
+    )
     st.markdown(html, unsafe_allow_html=True, anchors=False)
 
 

@@ -6,6 +6,7 @@ import logging
 
 import streamlit as st
 
+from jobbrief.ui.demo import DEMO_NOTICE, is_demo
 from jobbrief.ui.notice import notice
 from jobbrief.ui.state import (
     api_status,
@@ -22,10 +23,15 @@ logger = logging.getLogger(__name__)
 def render_sidebar() -> None:
     """사이드바 전체."""
     with st.sidebar:
-        st.subheader("API 키 상태")
-        for name, ok in api_status().items():
-            st.markdown(f"{name} — {'설정됨' if ok else '없음'}")
-        st.caption("네이버™는 NAVER®의 등록상표입니다.")
+        # 데모는 키를 쓰지 않고 네이버 기능도 없으므로 키 상태·상표 문구를 빼고 안내만 둔다
+        if is_demo():
+            st.subheader("데모")
+            st.caption(DEMO_NOTICE)
+        else:
+            st.subheader("API 키 상태")
+            for name, ok in api_status().items():
+                st.markdown(f"{name} — {'설정됨' if ok else '없음'}")
+            st.caption("네이버™는 NAVER®의 등록상표입니다.")
         st.divider()
         st.subheader("저장된 브리프")
         briefs = list_briefs()

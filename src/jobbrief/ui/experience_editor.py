@@ -12,6 +12,7 @@ import streamlit as st
 
 from jobbrief.analysis.experience import ExperienceStore, extract_experiences, load_resume
 from jobbrief.schemas.experience import Experience, ExperienceType
+from jobbrief.ui.demo import demo_notice, is_demo
 from jobbrief.ui.notice import notice
 from jobbrief.ui.state import experience_store, get_llm
 
@@ -88,6 +89,10 @@ def render_experience_editor() -> None:
     """경험 DB 편집 UI."""
     store = experience_store()
     st.subheader("내 경험 DB")
+    if is_demo():  # 업로드·추출·수정·저장은 없고, 소재 추천이 참조한 가상 경험을 읽기만 한다
+        demo_notice()
+        st.dataframe(experiences_to_frame(store.load()), hide_index=True)
+        return
     uploaded = st.file_uploader("이력서 업로드 (PDF/TXT/MD)", type=["pdf", "txt", "md"])
     if uploaded is not None and st.button("경험 추출하기"):
         try:

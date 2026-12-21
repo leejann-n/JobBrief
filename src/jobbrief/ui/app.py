@@ -10,9 +10,11 @@ from collections.abc import Callable
 import streamlit as st
 
 from jobbrief.logging_setup import setup_logging
+from jobbrief.ui.demo import is_demo
 from jobbrief.ui.experience_editor import render_experience_editor
 from jobbrief.ui.masthead import render_ai_notice, render_masthead
 from jobbrief.ui.sidebar import render_sidebar
+from jobbrief.ui.state import ensure_demo_brief
 from jobbrief.ui.tab_analysis import render_analysis_tab
 from jobbrief.ui.tab_documents import render_documents_tab
 from jobbrief.ui.tab_interview import render_interview_tab
@@ -37,15 +39,17 @@ def _with_ai_notice(render: Callable[[], None]) -> None:
 
 
 def main() -> None:
-    """앱 레이아웃: 사이드바 + 제호 + 다섯 개의 탭."""
+    """앱 레이아웃: 사이드바 + 제호 + 다섯 개의 탭(데모 모드는 뉴스 검색 없이 네 개)."""
     st.set_page_config(page_title="JobBrief", page_icon=FAVICON, layout="wide")
     setup_logging()
     st.html(CSS)
+    ensure_demo_brief()  # 데모 모드에서만: 첫 예시를 바로 보여 준다
     render_sidebar()
     render_masthead()
-    analysis, documents, interview, experiences, news = st.tabs(
-        ["1면 · 분석", "2면 · 서류 준비", "3면 · 면접 준비", "4면 · 내 경험", "뉴스 검색"]
-    )
+    labels = ["1면 · 분석", "2면 · 서류 준비", "3면 · 면접 준비", "4면 · 내 경험"]
+    demo = is_demo()
+    tabs = st.tabs(labels if demo else [*labels, "뉴스 검색"])
+    analysis, documents, interview, experiences = tabs[:4]
     with analysis:
         _with_ai_notice(render_analysis_tab)
     # 2·3면 본문은 신문 단 너비(720px)로 읽는다. 옆에 보조 단이 있어 각 면 안(ui/desk.py)에서
@@ -56,8 +60,9 @@ def main() -> None:
         _with_ai_notice(render_interview_tab)
     with experiences:
         render_experience_editor()
-    with news:
-        render_news_tab()
+    if not demo:  # 네이버 뉴스 검색은 데모에 없다(외부 호출)
+        with tabs[4]:
+            render_news_tab()
 
 
 main()
