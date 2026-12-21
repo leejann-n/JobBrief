@@ -191,7 +191,7 @@
 
 포트폴리오용으로 개발을 이어 간다. **진행 순서: 10 → 11 → 12 → 17 → 14 → 13 → 15 → 개발기 작성.** 번호는 Phase 번호이고 순서와 다르다. 각 Phase는 시작 전에 계획을 먼저 보여 주고 확인받는다.
 
-- [ ] Phase 10. CI (GitHub Actions: push·PR마다 테스트·ruff 검사) — 승인된 계획(2026-12-21)
+- [x] Phase 10. CI (GitHub Actions: push·PR마다 테스트·ruff 검사) — 승인된 계획(2026-12-21), 첫 실행 통과(커밋 `c61626b`): 작업 41초(의존성 설치 4초, ruff 1초 미만, pytest 25초), 실행 전체 약 49초. 계획 단계의 예상(약 2분)보다 짧았다. 이 값은 캐시가 없는 첫 실행
   - `.github/workflows/ci.yml`: push(main)·PR, ubuntu-latest, Python 3.11, `uv sync --locked` → `ruff check` → `ruff format --check` → `pytest -q`(기본 마커, 통합 제외). 비밀키(secrets) 미사용, `HF_HUB_OFFLINE=1`
   - torch·sentence-transformers·CUDA 계열(`nvidia-*`, `triton`, `cuda-*`, 리눅스에서 약 3GB)은 설치에서 제외한다(**A안**). 테스트는 가짜 임베더를 쓰고 `LocalEmbedder`는 지연 로딩이라 필요 없음(제거한 채 650개 통과 확인). torch를 올리면 이 제외 목록을 `uv.lock`과 다시 맞춘다
   - README 상단 CI 배지. pre-commit 훅은 넣지 않음(CI가 같은 검사를 함)
