@@ -1,0 +1,71 @@
+{
+  "suite": "finance_qa",
+  "run_date": "2026-12-21",
+  "metrics": {
+    "total": 12,
+    "correct": 12,
+    "accuracy": 1.0,
+    "unanswerable_total": 4,
+    "unanswerable_correct": 4,
+    "unanswerable_numbers_shown": 0,
+    "sql_attempts": 8,
+    "sql_errors": 0,
+    "sql_error_rate": 0.0,
+    "llm_output_errors": 0,
+    "hallucinated_numbers": 0,
+    "hallucinated_numbers_all_runs": 0,
+    "seconds_mean": 2.28,
+    "cost_usd": 0.1383
+  },
+  "breakdown": {
+    "single": {
+      "correct": 2.0,
+      "total": 2.0,
+      "accuracy": 1.0
+    },
+    "unanswerable": {
+      "correct": 4.0,
+      "total": 4.0,
+      "accuracy": 1.0
+    },
+    "year_compare": {
+      "correct": 2.0,
+      "total": 2.0,
+      "accuracy": 1.0
+    },
+    "corp_compare": {
+      "correct": 1.0,
+      "total": 1.0,
+      "accuracy": 1.0
+    },
+    "ratio": {
+      "correct": 3.0,
+      "total": 3.0,
+      "accuracy": 1.0
+    }
+  },
+  "failures": [],
+  "config": {
+    "split": "dev",
+    "effort": "medium",
+    "repeat": 1,
+    "as_of": "2026-12-21",
+    "model": "claude-sonnet-5-5",
+    "files": {
+      "questions": "finance_qa_dev.jsonl",
+      "golden": "financial_golden.csv"
+    },
+    "usage": {
+      "calls": 12,
+      "input_tokens": 57451,
+      "output_tokens": 2337,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    }
+  },
+  "notes": [
+    "판정은 1회차 기준(사전 규칙). 2·3회차는 반복 일치율·변동 보고용",
+    "정답은 E1 검증 행에서만 계산(검증된 4행: 삼성전자 2023~2025, NAVER 2025)",
+    "질문별 기록: 2026-12-21_finance_qa_dev_medium_r1_outputs.json"
+  ]
+}

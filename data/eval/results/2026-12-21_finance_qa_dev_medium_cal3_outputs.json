@@ -1,0 +1,85 @@
+[
+  [
+    {
+      "id": "d01",
+      "type": "single",
+      "question": "삼성전자 2025 영업이익 얼마예요?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.operating_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00126380' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "삼성전자",
+          2025,
+          43601051000000
+        ]
+      ],
+      "sentence": "삼성전자 · 2025: 영업이익 43.60조 원",
+      "seconds": 2.24,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4789,
+        "output_tokens": 197,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "d02",
+      "type": "single",
+      "question": "삼전 24년 당기순이익",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.net_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00126380' AND k.year = 2024 LIMIT 51",
+      "rows": [
+        [
+          "삼성전자",
+          2024,
+          34451351000000
+        ]
+      ],
+      "sentence": "삼성전자 · 2024: 당기순이익 34.45조 원",
+      "seconds": 2.09,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4781,
+        "output_tokens": 196,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "d03",
+      "type": "unanswerable",
+      "question": "네이버 올해 매출 얼마야?",
+      "correct": true,
+      "why": "정확히 거절",
+      "status": "refused",
+      "reason_code": "no_such_year",
+      "failure": null,
+      "attempted_sql": false,
+      "unsupported_numbers": [],
+      "sql": null,
+      "rows": [],
+      "sentence": "",
+      "seconds": 2.0,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4784,
+        "output_tokens": 90,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    }
+  ]
+]

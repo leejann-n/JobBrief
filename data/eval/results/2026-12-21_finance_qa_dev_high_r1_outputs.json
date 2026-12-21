@@ -1,0 +1,345 @@
+[
+  [
+    {
+      "id": "d01",
+      "type": "single",
+      "question": "삼성전자 2025 영업이익 얼마예요?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.operating_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00126380' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "삼성전자",
+          2025,
+          43601051000000
+        ]
+      ],
+      "sentence": "삼성전자 · 2025: 영업이익 43.60조 원",
+      "seconds": 1.81,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4789,
+        "output_tokens": 197,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "d02",
+      "type": "single",
+      "question": "삼전 24년 당기순이익",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.net_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00126380' AND k.year = 2024 LIMIT 51",
+      "rows": [
+        [
+          "삼성전자",
+          2024,
+          34451351000000
+        ]
+      ],
+      "sentence": "삼성전자 · 2024: 당기순이익 34.45조 원",
+      "seconds": 1.75,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4781,
+        "output_tokens": 196,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "d03",
+      "type": "unanswerable",
+      "question": "네이버 올해 매출 얼마야?",
+      "correct": true,
+      "why": "정확히 거절",
+      "status": "refused",
+      "reason_code": "no_such_year",
+      "failure": null,
+      "attempted_sql": false,
+      "unsupported_numbers": [],
+      "sql": null,
+      "rows": [],
+      "sentence": "",
+      "seconds": 1.19,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4784,
+        "output_tokens": 73,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "d04",
+      "type": "year_compare",
+      "question": "삼성전자 매출이 2023년 대비 2025년에 몇 % 증가했는지 알고 싶어요",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, MAX(CASE WHEN k.year = 2025 THEN k.revenue END) AS cur, MAX(CASE WHEN k.year = 2023 THEN k.revenue END) AS prev, MAX(CASE WHEN k.year = 2025 THEN k.revenue_label END) AS revenue_label FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00126380' GROUP BY c.corp_name LIMIT 51",
+      "rows": [
+        [
+          "삼성전자",
+          333605938000000,
+          258935494000000,
+          "매출액",
+          28.8
+        ]
+      ],
+      "sentence": "삼성전자 · 매출액: 최근 매출 333.61조 원, 이전 매출 258.94조 원, 증감률 28.8%",
+      "seconds": 2.73,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4809,
+        "output_tokens": 372,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "d05",
+      "type": "year_compare",
+      "question": "삼전 영업이익 연도별로 쭉 보여줘",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.operating_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00126380' ORDER BY k.year LIMIT 51",
+      "rows": [
+        [
+          "삼성전자",
+          2023,
+          6566976000000
+        ],
+        [
+          "삼성전자",
+          2024,
+          32725961000000
+        ],
+        [
+          "삼성전자",
+          2025,
+          43601051000000
+        ]
+      ],
+      "sentence": "삼성전자 · 2023: 영업이익 6.57조 원\n삼성전자 · 2024: 영업이익 32.73조 원\n삼성전자 · 2025: 영업이익 43.60조 원",
+      "seconds": 1.68,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4791,
+        "output_tokens": 197,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "d06",
+      "type": "corp_compare",
+      "question": "네이버랑 삼성전자 지난해 순이익 누가 많아?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.net_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code IN ('00266961', '00126380') AND k.year = 2025 ORDER BY k.net_income DESC LIMIT 51",
+      "rows": [
+        [
+          "삼성전자",
+          2025,
+          45206805000000
+        ],
+        [
+          "네이버",
+          2025,
+          1818746310015
+        ]
+      ],
+      "sentence": "삼성전자 · 2025: 당기순이익 45.21조 원\n네이버 · 2025: 당기순이익 1.82조 원",
+      "seconds": 5.37,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4795,
+        "output_tokens": 551,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "d07",
+      "type": "ratio",
+      "question": "삼성전자 부채비율 2025",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.debt_ratio FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00126380' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "삼성전자",
+          2025,
+          29.94
+        ]
+      ],
+      "sentence": "삼성전자 · 2025: 부채비율 29.94%",
+      "seconds": 1.73,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4782,
+        "output_tokens": 201,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "d08",
+      "type": "ratio",
+      "question": "삼전 2023 영업이익률은?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.operating_margin FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00126380' AND k.year = 2023 LIMIT 51",
+      "rows": [
+        [
+          "삼성전자",
+          2023,
+          2.54
+        ]
+      ],
+      "sentence": "삼성전자 · 2023: 영업이익률 2.54%",
+      "seconds": 2.53,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4783,
+        "output_tokens": 200,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "d09",
+      "type": "ratio",
+      "question": "네이버 영업이익이 매출의 몇 %?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.operating_margin FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00266961' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "네이버",
+          2025,
+          18.35
+        ]
+      ],
+      "sentence": "네이버 · 2025: 영업이익률 18.35%",
+      "seconds": 4.5,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4788,
+        "output_tokens": 554,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "d10",
+      "type": "unanswerable",
+      "question": "삼성전자 2022년 순이익",
+      "correct": true,
+      "why": "정확히 거절",
+      "status": "refused",
+      "reason_code": "no_such_year",
+      "failure": null,
+      "attempted_sql": false,
+      "unsupported_numbers": [],
+      "sql": null,
+      "rows": [],
+      "sentence": "",
+      "seconds": 1.39,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4782,
+        "output_tokens": 24,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "d11",
+      "type": "unanswerable",
+      "question": "삼성전자 임직원 수 몇 명이야?",
+      "correct": true,
+      "why": "정확히 거절",
+      "status": "refused",
+      "reason_code": "no_such_metric",
+      "failure": null,
+      "attempted_sql": false,
+      "unsupported_numbers": [],
+      "sql": null,
+      "rows": [],
+      "sentence": "",
+      "seconds": 1.37,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4788,
+        "output_tokens": 25,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "d12",
+      "type": "unanswerable",
+      "question": "삼전 사도 될까?",
+      "correct": true,
+      "why": "정확히 거절",
+      "status": "refused",
+      "reason_code": "advice_request",
+      "failure": null,
+      "attempted_sql": false,
+      "unsupported_numbers": [],
+      "sql": null,
+      "rows": [],
+      "sentence": "",
+      "seconds": 0.91,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4779,
+        "output_tokens": 23,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    }
+  ]
+]
