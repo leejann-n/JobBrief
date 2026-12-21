@@ -578,6 +578,10 @@ def run_finance_qa(args: argparse.Namespace) -> SuiteResult:
     args.result_tag = tag  # main()이 저장할 때 같은 이름을 쓴다
     files = {"questions": _FINANCE_FILES[split], "golden": "financial_golden.csv"}
     questions = load_questions(settings.eval_dir / files["questions"])
+    if args.limit:
+        if split != "dev":
+            raise SystemExit("--limit은 개발용(dev)에서만 쓸 수 있습니다(시험용은 전체만 판정)")
+        questions = questions[: args.limit]
     golden = load_golden(settings.eval_dir / files["golden"])
     source = connect_readonly()
     try:
@@ -719,6 +723,9 @@ def main(argv: list[str] | None = None) -> int:
         help="finance_qa: 질문 세트(기본 dev=개발용 12문항, test=시험용 30문항·동결)",
     )
     parser.add_argument("--repeat", type=int, help="finance_qa: 질문 세트 반복 횟수(기본 1)")
+    parser.add_argument(
+        "--limit", type=int, help="finance_qa: 개발용 앞에서 N문항만(비용 실측용, 시험용 불가)"
+    )
     parser.add_argument(
         "--max-cost",
         type=float,

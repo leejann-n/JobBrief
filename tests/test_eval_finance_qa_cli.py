@@ -71,7 +71,14 @@ def env(settings: Settings, monkeypatch: pytest.MonkeyPatch):  # noqa: ANN201
 
 
 def _args(**kw: object) -> argparse.Namespace:
-    base = {"split": None, "effort": None, "result_tag": None, "max_cost": None, "repeat": None}
+    base = {
+        "split": None,
+        "effort": None,
+        "result_tag": None,
+        "max_cost": None,
+        "repeat": None,
+        "limit": None,
+    }
     return argparse.Namespace(**{**base, **kw})
 
 
@@ -129,6 +136,17 @@ def test_the_cost_cap_stops_before_the_next_question_and_marks_the_record_partia
     assert not llm.calls
     assert list(results.glob("*_PARTIAL.json"))
     assert not list(results.glob("*_finance_qa_dev_medium.json"))  # 판정용 결과는 만들지 않는다
+
+
+def test_limit_runs_only_the_first_dev_questions_and_is_refused_for_the_test_split(
+    env, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    script, _ = env
+    _fake_client(monkeypatch, FakeLLMClient([VALUE_PLAN]))
+    result = script.run_finance_qa(_args(limit=1, result_tag="cal"))
+    assert result.metrics["total"] == 1
+    with pytest.raises(SystemExit, match="개발용"):
+        script.run_finance_qa(_args(split="test", limit=1, result_tag="cal_t"))
 
 
 def test_precheck_suite_confirms_the_golden_matches_the_database(env) -> None:
