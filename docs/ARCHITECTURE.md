@@ -232,7 +232,12 @@ CREATE TABLE disclosures (
 ### 재무 조회 도구 (안전한 SQL)
 
 - P0: 미리 정의한 함수 `get_key_metrics(corp_code, years)`만 사용
-- P1: 자연어 → SQL. 제약: `SELECT`만 허용, 허용 테이블/뷰 화이트리스트, `LIMIT` 강제, sqlglot으로 파싱 검증, 읽기 전용 연결(`mode=ro`)
+- P1(Phase 12, 구현됨·평가 전): 자연어 → SQL. LLM은 질문마다 1회 호출해 SQL과 열 표시 정보(JSON)만 만들고, 표·문장은 코드가 DB 결과로 만든다(`analysis/finance_qa.py`, `finance_render.py`). 안전장치는 겹겹이 둔다(`db/safe_sql.py`).
+  1. sqlglot: 한 문장 `SELECT`만, 주석 금지, **허용한 구문 노드만**(나눗셈·`UNION`·`WITH`·윈도·표 함수·스키마 한정자 거부), 표·열·함수 허용 목록
+  2. 바깥 `LIMIT`을 코드가 정함(상한 50행), 검증한 AST를 다시 SQL로 만들어 실행
+  3. 실행은 실제 DB가 아니라 **허용 표만 복사한 메모리 DB**(`db/sandbox.py`: `companies`, `key_metrics`, `financial_statements`. 열 이름은 `year`·`amount`로 통일)에서 `query_only` + SQLite 인가 콜백(허용 표·열·함수의 읽기만) + 시간 상한 2초
+  - `key_metrics` 표는 `get_key_metrics()`(E1로 검증된 계정 매칭·비율 계산) 결과를 담는다. 비율·증감률은 SQL이 아니라 코드(`ratio_percent`, `growth_percent`)가 `calcs`로 계산한다.
+  - 표 열 라벨은 숫자를 못 담는다(LLM이 쓴 글이 한 줄 답에 들어가므로 숫자가 든 라벨은 코드가 버린다). SQL 거부·오류가 나도 LLM에게 고쳐 쓰게 하지 않는다(측정을 단순하게).
 
 ### ChromaDB
 
@@ -267,9 +272,9 @@ src/jobbrief/
 ├── schemas/    citation.py, report.py, posting.py, experience.py, company.py, news.py, brief.py, documents.py, interview.py
 ├── data/dart/  client.py, corp_codes.py, ingest.py, report_fetcher.py
 ├── data/news/  client.py (뉴스 검색 탭 전용, 캐시 없음)
-├── db/         schema.sql, connection.py, metrics.py, safe_sql.py
+├── db/         schema.sql, connection.py, metrics.py, sandbox.py(질의용 메모리 DB·허용 목록), safe_sql.py(SQL 검증·실행)
 ├── rag/        report_parser.py, chunker.py, embedder.py, store.py, retriever.py, dedup.py, indexer.py
-├── analysis/   posting.py, experience.py, company.py, news_policy.py, disclosures.py, risk.py, gap.py
+├── analysis/   posting.py, experience.py, company.py, news_policy.py, disclosures.py, risk.py, gap.py, finance_qa.py(재무 질의 파이프라인), finance_render.py(표기·한 줄 답·거절 문구)
 ├── documents/  interpret.py, materials.py, outline.py, review.py, context.py(프롬프트용 브리프 요약), notes.py(2면 각주 번호, 화면·마크다운 공용), render.py(마크다운)
 ├── interview/  questions.py, review.py, mock.py
 ├── graph/      brief_graph.py, deps.py, render.py, footnotes.py(근거 ID·출처 제목 → 각주, 화면·마크다운 공용), experience_names.py(경험 ID → 제목, 표시 때만), state.py, documents_graph.py, interview_graph.py

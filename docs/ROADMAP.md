@@ -210,7 +210,13 @@
     - 의존성: extra 분리 덕에 기본 설치만 하며 torch 계열은 설치·로드되지 않는다(1단계). 메모리는 로컬 측정 최대 약 165MB(4단계)
     - **데모 운영 비용 0원**: Community Cloud 무료 플랜이고 데모 모드는 LLM·DART·검색 API를 호출하지 않는다. 비용은 예시 데이터를 한 번 만든 $0.8588(3단계)뿐
     - README 상단·데모 섹션에 링크 반영
-- [ ] Phase 12. 재무 자연어 질의 (E2) — 기존 "이후"의 **재무 자연어 질의(Text-to-SQL, 안전장치)** 를 여기로 옮김
+- [ ] Phase 12. 재무 자연어 질의 (E2) — 기존 "이후"의 **재무 자연어 질의(Text-to-SQL, 안전장치)** 를 여기로 옮김. 계획 승인(2026-12-21): 비율·증감률은 SQL 나눗셈 금지 + `key_metrics` 표 + 코드 화이트리스트, 연도 비교는 삼성전자 3개년만(E1 확장은 Phase 14), effort는 개발용 12문항 사전 규칙으로 결정, **유료 비용 상한 $2.5**(이미 쓴 금액 포함). 단계별 커밋, 4단계(유료) 전에 멈추고 보고
+  - [x] 1단계: EVALUATION.md E2 사전 목표·채점·effort 결정 규칙, 질문 42개(개발용 12 + 시험용 30, **결과를 보기 전에 커밋**), 정답은 E1 검증 행에서만 계산(`eval/finance_qa_golden.py`). 발견: E1 골든 CSV에서 **`verified=y`는 삼성전자 2023~2025와 NAVER 2025, 4행뿐**이라 시험용 질문의 회사가 이 둘로 제한된다(계획서의 "검증된 12행"은 오기였다)
+  - [x] 2단계: `db/sandbox.py`(허용 표만 복사한 메모리 DB, `key_metrics`는 `get_key_metrics()` 결과), `db/safe_sql.py`(sqlglot 허용 노드 화이트리스트, 나눗셈·UNION·WITH·윈도·표 함수 거부, 코드가 정하는 LIMIT 상한 50행, SQLite 인가 콜백, 시간 상한 2초). 공격 SQL 60여 개 + 검증을 우회해도 엔진이 막는지 테스트(인가 콜백을 끄면 우회 SQL이 실제로 데이터를 내놓음을 확인해 테스트가 방어를 재는 것을 검증). 사용자 LIMIT이 상한 이내인데 `truncated`로 보고되던 버그를 테스트로 잡아 수정
+  - [x] 3단계: `schemas/finance_qa.py`, `prompts/analysis/finance_sql.md`, `analysis/finance_qa.py`(질문당 LLM 1회, SQL 실패 시 재시도 없음), `analysis/finance_render.py`(표·한 줄 답을 코드가 생성, 거절·실패 문구는 사유 코드에서), `eval/finance_qa.py`(채점·suite·비용 상한 `BudgetExceeded`), `run_eval.py --suite finance_qa`(유료, `--all` 제외, 기본 dev·medium, 같은 이름 결과는 덮어쓰지 않음, 실행당 비용 상한 기본 $0.6) 와 `--suite finance_qa_check`(무료). 가짜 LLM 테스트. 사전 점검(무료): **질문 42개의 정답과 DB `key_metrics` 불일치 0**. 테스트가 잡은 설계 빈틈: 열 라벨이 한 줄 답에 그대로 들어가 LLM이 라벨로 숫자를 실을 수 있었다 → 숫자가 든 라벨은 코드가 한국어 열 이름으로 대체
+  - [ ] 4단계(유료): 호출당 비용 실측(3문항) → 개발용 조정(최대 4라운드) → effort 결정(개발용 medium·high 각 1회) → 시험용 동결 실행(1회차로 판정, 반복은 예산이 남을 때) → EVAL_LOG 기록
+  - [ ] 5단계: UI(1면 경제면 아래 "숫자로 물어보기", 데모 모드는 저장된 예시 질의·답변만 `data/demo/finance_qa.json`)와 데모 예시 생성
+  - [ ] 6단계: ARCHITECTURE·PRD·README·EVALUATION 결과 반영
 - [ ] Phase 17. 실제 사용 + E5
 - [ ] Phase 14. 평가 데이터 분석 (반복 변동·신뢰구간·judge-사람 일치도·비용/속도/품질 관계, 노트북 + 대시보드)
 - [ ] Phase 13. 모의 면접 UI

@@ -1,0 +1,16 @@
+{
+  "suite": "finance_qa_check",
+  "run_date": "2026-12-21",
+  "metrics": {
+    "questions_dev": 12,
+    "questions_test": 30,
+    "mismatches": 0,
+    "ok": true
+  },
+  "breakdown": {},
+  "failures": [],
+  "config": {},
+  "notes": [
+    "정답은 E1 검증 행(삼성전자 2023~2025, NAVER 2025), 비교 대상은 샌드박스 key_metrics"
+  ]
+}

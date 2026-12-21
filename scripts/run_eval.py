@@ -516,9 +516,106 @@ def run_performance(args: argparse.Namespace) -> SuiteResult:
     return result
 
 
+_FINANCE_FILES = {"dev": "finance_qa_dev.jsonl", "test": "finance_qa_test.jsonl"}
+
+
+def run_finance_qa_check(args: argparse.Namespace) -> SuiteResult:
+    """E2 사전 점검(LLM 없음): 질문의 정답(E1 검증 행)이 DB의 key_metrics와 같은지 본다."""
+    from jobbrief.db.connection import connect_readonly
+    from jobbrief.db.sandbox import build_sandbox
+    from jobbrief.eval.common import today_str
+    from jobbrief.eval.finance_qa import check_golden_against_sandbox
+    from jobbrief.eval.finance_qa_golden import load_questions
+    from jobbrief.eval.financial import load_golden
+
+    eval_dir = get_settings().eval_dir
+    golden = load_golden(eval_dir / "financial_golden.csv")
+    source = connect_readonly()
+    try:
+        box = build_sandbox(source)
+    finally:
+        source.close()
+    problems: list[str] = []
+    counts: dict[str, int] = {}
+    for split, name in _FINANCE_FILES.items():
+        questions = load_questions(eval_dir / name)
+        counts[f"questions_{split}"] = len(questions)
+        problems += [f"[{split}] {p}" for p in check_golden_against_sandbox(questions, golden, box)]
+    return SuiteResult(
+        suite="finance_qa_check",
+        run_date=today_str(),
+        metrics={**counts, "mismatches": len(problems), "ok": not problems},
+        failures=[{"problem": p} for p in problems],
+        notes=[
+            "정답은 E1 검증 행(삼성전자 2023~2025, NAVER 2025), 비교 대상은 샌드박스 key_metrics"
+        ],
+    )
+
+
+def run_finance_qa(args: argparse.Namespace) -> SuiteResult:
+    """E2: 재무 자연어 질의 평가(유료). 기본은 개발용 세트이고 시험용은 `--split test`로만 돈다."""
+    import json
+
+    from jobbrief.db.connection import connect_readonly
+    from jobbrief.db.sandbox import build_sandbox
+    from jobbrief.eval.common import today_str
+    from jobbrief.eval.finance_qa import BudgetExceeded, run_finance_qa_suite
+    from jobbrief.eval.finance_qa_golden import AS_OF, load_questions
+    from jobbrief.eval.financial import load_golden
+    from jobbrief.llm.client import AnthropicClient
+
+    settings = get_settings()
+    split, effort = args.split or "dev", args.effort or "medium"
+    tag = args.result_tag or f"{split}_{effort}"
+    out_dir = settings.eval_dir / "results"
+    result_path = out_dir / f"{today_str()}_finance_qa_{tag}.json"
+    outputs_path = out_dir / f"{today_str()}_finance_qa_{tag}_outputs.json"
+    if result_path.exists() or outputs_path.exists():
+        raise SystemExit(
+            f"이미 있는 결과입니다: {result_path.name}. 덮어쓰지 않습니다. "
+            "다시 돌리려면 --result-tag로 다른 이름을 주세요."
+        )
+    args.result_tag = tag  # main()이 저장할 때 같은 이름을 쓴다
+    files = {"questions": _FINANCE_FILES[split], "golden": "financial_golden.csv"}
+    questions = load_questions(settings.eval_dir / files["questions"])
+    golden = load_golden(settings.eval_dir / files["golden"])
+    source = connect_readonly()
+    try:
+        box = build_sandbox(source)
+    finally:
+        source.close()
+    llm = AnthropicClient(settings)
+    cap = args.max_cost if args.max_cost is not None else 0.6
+    try:
+        result, runs = run_finance_qa_suite(
+            llm,
+            box,
+            questions,
+            golden,
+            split=split,
+            effort=effort,
+            repeat=args.repeat or 1,
+            as_of=AS_OF,
+            files=files,
+            model=settings.llm_model,
+            max_cost_usd=cap,
+        )
+    except BudgetExceeded as exc:
+        out_dir.mkdir(parents=True, exist_ok=True)
+        partial = outputs_path.with_name(outputs_path.stem + "_PARTIAL.json")
+        partial.write_text(json.dumps(exc.runs, ensure_ascii=False, indent=2) + "\n", "utf-8")
+        raise SystemExit(f"{exc}. 부분 기록: {partial.name}(판정에 쓰지 않음)") from exc
+    out_dir.mkdir(parents=True, exist_ok=True)
+    outputs_path.write_text(json.dumps(runs, ensure_ascii=False, indent=2) + "\n", "utf-8")
+    result.notes.append(f"질문별 기록: {outputs_path.name}")
+    return result
+
+
 # 구현된 suite. 이후 단계에서 posting 등을 여기에 추가한다.
 SUITES: dict[str, Callable[[argparse.Namespace], SuiteResult]] = {
     "financial": run_financial,
+    "finance_qa_check": run_finance_qa_check,
+    "finance_qa": run_finance_qa,
     "rag": run_rag,
     "rag_embedding": run_rag_embedding,
     "groundedness": run_groundedness,
@@ -538,6 +635,7 @@ SUITES: dict[str, Callable[[argparse.Namespace], SuiteResult]] = {
 }
 # LLM을 호출하는 suite(--all에서는 비용 확인 없이 돌리지 않는다).
 LLM_SUITES: set[str] = {
+    "finance_qa",
     "groundedness",
     "performance",
     "gap_consistency",
@@ -614,6 +712,17 @@ def main(argv: list[str] | None = None) -> int:
         choices=EFFORT_LEVELS,
         help="groundedness·gap_consistency·performance: 생성 호출의 추론 강도(기본은 설정 "
         "LLM_EFFORT_BRIEF, 없으면 high). judge 호출에는 적용하지 않는다",
+    )
+    parser.add_argument(
+        "--split",
+        choices=("dev", "test"),
+        help="finance_qa: 질문 세트(기본 dev=개발용 12문항, test=시험용 30문항·동결)",
+    )
+    parser.add_argument("--repeat", type=int, help="finance_qa: 질문 세트 반복 횟수(기본 1)")
+    parser.add_argument(
+        "--max-cost",
+        type=float,
+        help="finance_qa: 이 실행의 LLM 비용 상한(USD, 기본 0.6). 닿으면 멈추고 부분 기록만 남긴다",
     )
     parser.add_argument("--emit-json", help="결과를 이 경로에 JSON으로 쓰고 저장·출력은 생략")
     args = parser.parse_args(argv)
