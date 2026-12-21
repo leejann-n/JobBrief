@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# 같은 브랜치·PR에서 새 실행이 시작되면 이전 실행을 취소한다.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # 테스트는 키도, 네트워크로 받는 모델도 쓰지 않는다. 나중에 누가 모델을 내려받는 테스트를
+  # 추가하면 CI에서 바로 실패하게 한다.
+  HF_HUB_OFFLINE: "1"
+  # 로그 가독성.
+  UV_NO_PROGRESS: "1"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.11"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      # torch·sentence-transformers(bge-m3 로컬 임베딩)는 테스트에 필요 없다. 테스트는 가짜
+      # 임베더를 쓰고 LocalEmbedder는 지연 로딩이다. 리눅스에서 PyPI의 torch는 CUDA 패키지
+      # (nvidia-*, triton, cuda-*) 약 3GB를 함께 받으므로 모두 제외한다. 이 목록은 uv.lock의
+      # torch 의존 관계와 같아야 한다(torch를 올리면 `uv.lock`에서 다시 확인).
+      # --locked: pyproject.toml과 uv.lock이 어긋나면 실패한다.
+      - name: 의존성 설치 (torch·CUDA 제외)
+        run: >
+          uv sync --locked
+          --no-install-package torch
+          --no-install-package sentence-transformers
+          --no-install-package triton
+          --no-install-package cuda-bindings
+          --no-install-package cuda-pathfinder
+          --no-install-package cuda-toolkit
+          --no-install-package nvidia-cublas
+          --no-install-package nvidia-cuda-cccl
+          --no-install-package nvidia-cuda-cupti
+          --no-install-package nvidia-cuda-nvrtc
+          --no-install-package nvidia-cuda-runtime
+          --no-install-package nvidia-cudnn-cu13
+          --no-install-package nvidia-cufft
+          --no-install-package nvidia-cufile
+          --no-install-package nvidia-cusolver
+          --no-install-package nvidia-cusparse
+          --no-install-package nvidia-cusparselt-cu13
+          --no-install-package nvidia-nccl-cu13
+          --no-install-package nvidia-nvjitlink
+          --no-install-package nvidia-nvshmem-cu13
+          --no-install-package nvidia-nvtx
+
+      - name: ruff check
+        run: uv run --no-sync ruff check .
+
+      - name: ruff format 검사
+        run: uv run --no-sync ruff format --check .
+
+      # 기본 마커: pyproject의 addopts가 integration(실제 API 호출) 테스트를 제외한다.
+      - name: pytest
+        run: uv run --no-sync pytest -q

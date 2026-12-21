@@ -1,5 +1,7 @@
 # JobBrief
 
+[![CI](https://github.com/leejann-n/JobBrief/actions/workflows/ci.yml/badge.svg)](https://github.com/leejann-n/JobBrief/actions/workflows/ci.yml)
+
 > 공고 맞춤 AI 취업 준비 에이전트
 > 채용 공고 하나로 기업 분석, 이력서 갭 분석, 자소서·면접 준비까지
 

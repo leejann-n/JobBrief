@@ -187,10 +187,27 @@
     - [ ] **노드별 effort(리스크 high, 나머지 medium)**: 1차 표로 계산한 직렬 구간은 약 57초로 목표 90초 안이다(계산이지 측정이 아니다). 먼저 검증할 수단이 필요한 노드: **공고 파싱**(E5 미측정이라 품질 기준선이 없음), **핵심 요약**(평가 자체가 없음), **갭**(medium 1회에서 strong이 5 → 7로 늘었고, 후한 판정인지는 E6 분포로 봐야 함). E4가 재는 것은 리스크 노드뿐이다
     - [ ] **medium + "Think the problem through before you answer." 한 줄**(공식 문서가 권하는 방식, [Prompting Claude Sonnet 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5#reasoning-tasks-with-json-output)): 프롬프트 변경이라 효과와 effort를 분리할 수 없고 E4·E6 재측정이 필요하다
 
+## Phase 10~17 (계획, 2026-12-21 기록)
+
+포트폴리오용으로 개발을 이어 간다. **진행 순서: 10 → 11 → 12 → 17 → 14 → 13 → 15 → 개발기 작성.** 번호는 Phase 번호이고 순서와 다르다. 각 Phase는 시작 전에 계획을 먼저 보여 주고 확인받는다.
+
+- [ ] Phase 10. CI (GitHub Actions: push·PR마다 테스트·ruff 검사) — 승인된 계획(2026-12-21)
+  - `.github/workflows/ci.yml`: push(main)·PR, ubuntu-latest, Python 3.11, `uv sync --locked` → `ruff check` → `ruff format --check` → `pytest -q`(기본 마커, 통합 제외). 비밀키(secrets) 미사용, `HF_HUB_OFFLINE=1`
+  - torch·sentence-transformers·CUDA 계열(`nvidia-*`, `triton`, `cuda-*`, 리눅스에서 약 3GB)은 설치에서 제외한다(**A안**). 테스트는 가짜 임베더를 쓰고 `LocalEmbedder`는 지연 로딩이라 필요 없음(제거한 채 650개 통과 확인). torch를 올리면 이 제외 목록을 `uv.lock`과 다시 맞춘다
+  - README 상단 CI 배지. pre-commit 훅은 넣지 않음(CI가 같은 검사를 함)
+- [ ] Phase 11. 온라인 데모 (읽기 전용) — 기존 "이후"의 **배포(Streamlit Community Cloud 또는 Docker)** 를 여기로 옮김
+  - 계획 때 함께 검토: torch·sentence-transformers를 선택 설치 그룹(extras 또는 dependency group)으로 분리하는 안. Streamlit Cloud도 리눅스라 같은 약 3GB 문제가 생기고, 읽기 전용 데모는 임베딩이 필요 없다. 분리하면 Phase 10의 CI 제외 목록도 그룹 선택 한 줄로 줄일 수 있다
+- [ ] Phase 12. 재무 자연어 질의 (E2) — 기존 "이후"의 **재무 자연어 질의(Text-to-SQL, 안전장치)** 를 여기로 옮김
+- [ ] Phase 17. 실제 사용 + E5
+- [ ] Phase 14. 평가 데이터 분석 (반복 변동·신뢰구간·judge-사람 일치도·비용/속도/품질 관계, 노트북 + 대시보드)
+- [ ] Phase 13. 모의 면접 UI
+- [ ] Phase 15. 첨삭 v3
+- [ ] 개발기 작성 (번호 없음)
+- [ ] Phase 16. 면 사이 연결 (선택)
+
 ## 이후 (P1/P2)
-- [ ] 재무 자연어 질의 (Text-to-SQL, 안전장치)
+(재무 자연어 질의는 Phase 12, 배포는 Phase 11로 옮겼다. 2026-12-21)
 - [ ] 브리프 PDF 내보내기
 - [ ] 모의 면접 꼬리 질문 루프
 - [ ] 고용24 직무 트렌드
 - [ ] 지원 현황 트래커
-- [ ] 배포 (Streamlit Community Cloud 또는 Docker)
