@@ -202,7 +202,7 @@
     - `scripts/documents.py --review`와 `scripts/interview.py --answer`가 화면과 같은 이름의 JSON도 저장하고 토큰 합계를 출력하도록 고쳤다
     - `scripts/build_demo_data.py`(복사·인용 정리·검사)와 `src/jobbrief/demo_data.py`, 테스트 `tests/test_demo_data.py`. 검사: 스키마, 인용 조각 200자 이하, 위험 패턴(경로·키·이메일·전화번호·검색 서비스 흔적과 실행 환경의 사용자·git 이름), 뉴스 인용·주제, 답변 피드백의 질문 세트 일치, 고아 파일. 결과: **문제 없음**. 인용 조각 25개(서로 다른 청크 15개)가 모두 정확히 200자, 합계 5,000자, 200자 초과로 잘라낸 것 0개
     - [ ] 후보(기록만, 실행 안 함): **저장 시 단어 단위로 자르기.** 지금은 코드가 청크 앞부분을 `text[:200]`으로 잘라 저장해서 낱말 중간에서 끊긴다(화면은 `excerpt()`가 다듬어 보여 준다). 저장할 때 `trim_snippet`처럼 공백 경계에서 자르면 된다. 바꾸면 브리프 저장 형식이 달라지므로 데모 데이터 재생성은 필요 없지만 관련 테스트를 손봐야 한다
-  - [ ] 4단계: 진입 파일 `streamlit_app.py`(`DEMO_MODE`를 코드에서 설정), README 데모 링크·안내(링크는 배포 후), ~~`DATA_SOURCES.md`·README에 인용 길이 적용 범위 구분~~(3단계 커밋에서 반영: 평가 결과 파일의 AI 인용 최대 70자 / 데모 데이터와 앱 화면의 인용 원문 조각당 200자 이하)
+  - [x] 4단계: 진입 파일 `streamlit_app.py`(`DEMO_MODE`를 파일 안에서 켜서 Secrets·환경 설정이 필요 없고, `src`를 import 경로에 넣어 패키지가 설치되지 않은 배포 환경에서도 동작, `runpy`로 매 실행마다 앱을 다시 실행). 테스트 2개(`tests/test_streamlit_entry.py`: `DEMO_MODE=false`여도 데모로 뜸, `src` 경로 추가 — 경로 삽입을 빼면 실패함을 확인). README에 데모 링크 자리(링크는 5단계 배포 후)와 "저장된 가상 데이터만 보여 줍니다" 안내, 로컬 미리보기 명령(`uv run streamlit run streamlit_app.py`). `DATA_SOURCES.md`·README의 인용 길이 적용 범위 구분은 3단계 커밋에서 반영(평가 결과 파일의 AI 인용 최대 70자 / 데모 데이터와 앱 화면의 인용 원문 조각당 200자 이하). 메모리 측정(이 PC, Windows, 서버 오버헤드 제외, 세션 1개): 데모 첫 화면 렌더 후 최대 약 165MB, torch·sentence-transformers·chromadb는 로드되지 않음(Cloud 문서상 한도: 최소 690MB, 최대 2.7GB, 예고 없이 변경될 수 있음)
   - [ ] 5단계: Streamlit Community Cloud 배포(사용자가 클릭, `server.address = "localhost"`는 첫 배포에서 그대로 두고 확인), 링크 반영
 - [ ] Phase 12. 재무 자연어 질의 (E2) — 기존 "이후"의 **재무 자연어 질의(Text-to-SQL, 안전장치)** 를 여기로 옮김
 - [ ] Phase 17. 실제 사용 + E5
