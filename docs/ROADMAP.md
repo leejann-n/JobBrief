@@ -194,7 +194,7 @@
 - [x] Phase 10. CI (GitHub Actions: push·PR마다 테스트·ruff 검사) — 승인된 계획(2026-12-21), 첫 실행 통과(커밋 `c61626b`): 작업 41초(의존성 설치 4초, ruff 1초 미만, pytest 25초), 실행 전체 약 49초. 계획 단계의 예상(약 2분)보다 짧았다. 이 값은 캐시가 없는 첫 실행
   - `.github/workflows/ci.yml`: push(main)·PR, ubuntu-latest, Python 3.11, `uv sync --locked` → `ruff check` → `ruff format --check` → `pytest -q`(기본 마커, 통합 제외). 비밀키(secrets) 미사용, `HF_HUB_OFFLINE=1`
   - torch·sentence-transformers·CUDA 계열(`nvidia-*`, `triton`, `cuda-*`, 리눅스에서 약 3GB)은 설치에서 제외한다(**A안**; Phase 11 1단계에서 extra 분리로 대체, 제외 목록은 없앰). 테스트는 가짜 임베더를 쓰고 `LocalEmbedder`는 지연 로딩이라 필요 없음(제거한 채 650개 통과 확인)  - README 상단 CI 배지. pre-commit 훅은 넣지 않음(CI가 같은 검사를 함)
-- [ ] Phase 11. 온라인 데모 (읽기 전용) — 기존 "이후"의 **배포(Streamlit Community Cloud 또는 Docker)** 를 여기로 옮김. 계획 승인(2026-12-21), 단계별 커밋
+- [x] Phase 11. 온라인 데모 (읽기 전용) — 기존 "이후"의 **배포(Streamlit Community Cloud 또는 Docker)** 를 여기로 옮김. 계획 승인(2026-12-21), 단계별 커밋
   - [x] 1단계: torch·sentence-transformers를 `local-embedding` extra로 분리(`uv lock` 재잠금에서 패키지 163개 버전 변동 0). 기본 `uv sync`에는 torch·CUDA 계열이 없다(Streamlit Cloud도 리눅스라 같은 약 3GB 문제가 생기고 읽기 전용 데모는 임베딩이 필요 없음). Phase 10의 CI 제외 목록(`--no-install-package` 21줄)은 없애고 `uv sync --locked` + "기본 설치에 torch 계열 없음" 검사로 바꿨다. 로컬은 `uv sync --extra local-embedding`(extra 없이 `uv sync`하면 torch가 지워짐 — README·CLAUDE.md에 주의 기재). extra 없이 로컬 임베딩을 쓰면 설치 방법을 알려 주는 `ImportError`
   - [x] 2단계: 데모 모드(`DEMO_MODE`, 기본 꺼짐) — `data/demo/` 예시만 읽기 전용, 클라이언트 미생성(네트워크 차단 테스트), 생성·첨삭·피드백 버튼 비활성화, 뉴스 탭·이력서 업로드 숨김, 4면은 읽기 전용 표, 상단 "데모 모드 · 가상 공고 · 예시 화면" 고정. 테스트 7개(`tests/test_demo_mode.py`): 소켓·이름 조회 차단 + `AnthropicClient`·`DartClient`·`NaverNewsClient`·`default_deps`·로컬 임베딩 접근 시 실패 상태에서 전 탭 렌더, 가짜 키가 있어도 클라이언트 미생성, 생성 버튼·입력칸 비활성화, 실행 전후 데모 폴더 해시 동일. 읽기 경로가 폴더를 만들던 코드(`mkdir`)는 쓰기 경로로 한정. 데모에서는 첫 예시 브리프를 자동으로 불러온다(들어오자마자 내용이 보이게). 데모 데이터(`data/demo/`)는 3단계에서 만든다
   - [x] 3단계(유료, 승인 후 실행, 2026-12-21): 예시 데이터를 새로 생성해 `data/demo/`에 넣었다(저장소에는 불러올 수 있는 예시 브리프 JSON이 없었다). posting_a(삼성전자 가상 공고)는 브리프·서류 준비·예상 질문 15개·첨삭 1건(q2)·답변 피드백 1건(iq-01), posting_b(가상 회사)는 브리프만. 가상 답변 파일 첫 줄에 "가상 답변(데모용)" 표시. 파일명 끝은 `20261221`이고 화면에 보이는 날짜도 실제 생성일(2026-12-21)이다(테스트로 확인).
@@ -203,7 +203,13 @@
     - `scripts/build_demo_data.py`(복사·인용 정리·검사)와 `src/jobbrief/demo_data.py`, 테스트 `tests/test_demo_data.py`. 검사: 스키마, 인용 조각 200자 이하, 위험 패턴(경로·키·이메일·전화번호·검색 서비스 흔적과 실행 환경의 사용자·git 이름), 뉴스 인용·주제, 답변 피드백의 질문 세트 일치, 고아 파일. 결과: **문제 없음**. 인용 조각 25개(서로 다른 청크 15개)가 모두 정확히 200자, 합계 5,000자, 200자 초과로 잘라낸 것 0개
     - [ ] 후보(기록만, 실행 안 함): **저장 시 단어 단위로 자르기.** 지금은 코드가 청크 앞부분을 `text[:200]`으로 잘라 저장해서 낱말 중간에서 끊긴다(화면은 `excerpt()`가 다듬어 보여 준다). 저장할 때 `trim_snippet`처럼 공백 경계에서 자르면 된다. 바꾸면 브리프 저장 형식이 달라지므로 데모 데이터 재생성은 필요 없지만 관련 테스트를 손봐야 한다
   - [x] 4단계: 진입 파일 `streamlit_app.py`(`DEMO_MODE`를 파일 안에서 켜서 Secrets·환경 설정이 필요 없고, `src`를 import 경로에 넣어 패키지가 설치되지 않은 배포 환경에서도 동작, `runpy`로 매 실행마다 앱을 다시 실행). 테스트 2개(`tests/test_streamlit_entry.py`: `DEMO_MODE=false`여도 데모로 뜸, `src` 경로 추가 — 경로 삽입을 빼면 실패함을 확인). README에 데모 링크 자리(링크는 5단계 배포 후)와 "저장된 가상 데이터만 보여 줍니다" 안내, 로컬 미리보기 명령(`uv run streamlit run streamlit_app.py`). `DATA_SOURCES.md`·README의 인용 길이 적용 범위 구분은 3단계 커밋에서 반영(평가 결과 파일의 AI 인용 최대 70자 / 데모 데이터와 앱 화면의 인용 원문 조각당 200자 이하). 메모리 측정(이 PC, Windows, 서버 오버헤드 제외, 세션 1개): 데모 첫 화면 렌더 후 최대 약 165MB, torch·sentence-transformers·chromadb는 로드되지 않음(Cloud 문서상 한도: 최소 690MB, 최대 2.7GB, 예고 없이 변경될 수 있음)
-  - [ ] 5단계: Streamlit Community Cloud 배포(사용자가 클릭, `server.address = "localhost"`는 첫 배포에서 그대로 두고 확인), 링크 반영
+  - [x] 5단계(2026-12-21): Streamlit Community Cloud에 사용자가 직접 배포 — **https://jobbrief-demo.streamlit.app/**. 저장소 `leejann-n/JobBrief`, 브랜치 `main`, 진입 파일 `streamlit_app.py`, Secrets 비움. 사용자가 화면에서 확인한 것: 데모 배지, 삼성전자 첫 화면(생성일 2026-12-21), 뉴스 탭 없음, 생성 버튼 비활성화
+    - **`server.address = "localhost"`는 그대로 둔 채 Cloud에서 문제없이 동작했다**(첫 배포 확인 항목 종결, 설정 변경 없음). 문서에 덮어쓰기 여부가 없었는데 실제 배포로 확인됨
+    - 배포 Python 버전: 설정 화면에서 3.11로 지정하도록 안내했다(프로젝트·CI 기준). 사용자 보고에는 버전이 없어서 **실제 선택값은 미확인**(Cloud 설정 화면에서 확인 필요)
+    - 첫 부팅 소요: 사용자 측정값은 없다. 참고로 배포 후 내가 주소에 처음 요청했을 때 응답까지 14.7초(로그인 핸드셰이크 리다이렉트 포함, 앱이 깨어 있었는지는 모름). 12시간 무접속 후 잠들면 첫 접속이 느림
+    - 의존성: extra 분리 덕에 기본 설치만 하며 torch 계열은 설치·로드되지 않는다(1단계). 메모리는 로컬 측정 최대 약 165MB(4단계)
+    - **데모 운영 비용 0원**: Community Cloud 무료 플랜이고 데모 모드는 LLM·DART·검색 API를 호출하지 않는다. 비용은 예시 데이터를 한 번 만든 $0.8588(3단계)뿐
+    - README 상단·데모 섹션에 링크 반영
 - [ ] Phase 12. 재무 자연어 질의 (E2) — 기존 "이후"의 **재무 자연어 질의(Text-to-SQL, 안전장치)** 를 여기로 옮김
 - [ ] Phase 17. 실제 사용 + E5
 - [ ] Phase 14. 평가 데이터 분석 (반복 변동·신뢰구간·judge-사람 일치도·비용/속도/품질 관계, 노트북 + 대시보드)
