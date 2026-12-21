@@ -279,12 +279,14 @@ src/jobbrief/
 ├── interview/  questions.py, review.py, mock.py
 ├── graph/      brief_graph.py, deps.py, render.py, footnotes.py(근거 ID·출처 제목 → 각주, 화면·마크다운 공용), experience_names.py(경험 ID → 제목, 표시 때만), state.py, documents_graph.py, interview_graph.py
 └── ui/         app.py(진입점), tab_analysis/tab_documents/tab_interview/tab_news.py, experience_editor.py("내 경험" 탭),
-                sidebar.py(API 키 상태·저장된 브리프 목록), headline.py(1면 머리기사), sections.py(경제면·공시 단신), commentary.py(해설·칼럼), page_notes.py(1면 각주 번호·출처 목록 HTML), documents_column.py(2면 본문·취재 수첩), interview_column.py(3면 질문·편집자 의견·면접 전 체크), desk.py(2·3면 두 단 배치), components.py(출처 링크·배지·진행 표시), notice.py(안내·완료·주의·오류 상자),
+                sidebar.py(API 키 상태·저장된 브리프 목록), headline.py(1면 머리기사), sections.py(경제면·공시 단신), finance_qa.py(경제면 아래 "숫자로 물어보기": 질의창·결과 표·접힌 SQL·출처, 데모는 저장된 예시 버튼만), commentary.py(해설·칼럼), page_notes.py(1면 각주 번호·출처 목록 HTML), documents_column.py(2면 본문·취재 수첩), interview_column.py(3면 질문·편집자 의견·면접 전 체크), desk.py(2·3면 두 단 배치), components.py(출처 링크·배지·진행 표시), notice.py(안내·완료·주의·오류 상자),
                 runner.py(그래프 실행 스레드·이벤트 큐), state.py(캐시·저장 파일·브리프 표시 이름)
 
 UI 구성: 탭 4개(분석 · 서류 준비 · 면접 준비 · 내 경험). 사이드바는 API 키 상태(설정됨/없음만, 값은 노출 안 함)와 저장된 브리프 목록("회사 · 직무 · 날짜")만 둔다. 1면은 머리기사, 3단(경제면·해설·칼럼), 공시 단신, 출처 순이고, 갭은 역량별 한 줄(충족·일부·부족)에 판단 근거·구분·근거 경험을 접기로 둔다. 2면은 작은 제호 아래 문항 버튼, 본문(문항 해설·문단 설계·첨삭, 720px)과 취재 수첩(소재·회사 연결 포인트) 두 단, 출처 순이다. 회사 연결 포인트는 출처 제목을 브리프 안 항목에서 찾은 것만 보이고, 각주 번호는 고른 문항 기준이다(마크다운은 문서 전체에서 이어짐). 3면은 작은 제호 아래 분류 버튼, 본문(질문별 묻는 이유·답변 재료, 고른 질문의 답변 입력과 편집자 의견, 720px)과 "면접 전 체크"(연습 현황·외워 갈 것) 두 단, 출처 순이다. 연습 현황은 현재 질문 세트에서 피드백을 받은 질문 수다. 창이 좁으면 2·3면의 보조 단은 본문 아래로 내려간다.
 
 온라인 데모(Phase 11): 진입 파일 `streamlit_app.py`가 `DEMO_MODE`를 켜고 `src/jobbrief/ui/app.py`를 `runpy`로 실행한다. 데모 모드는 `data/demo/`의 저장된 가상 예시만 읽고 외부 클라이언트를 만들지 않는다(자세한 조건은 `data/demo/README.md`). Streamlit Community Cloud(<https://jobbrief-demo.streamlit.app/>)에 배포했고, `.streamlit/config.toml`의 `server.address = "localhost"`를 그대로 둔 채 첫 배포에서 앱이 정상 동작했다(2026-12-21, 사용자가 화면 확인). Cloud 문서에는 이 설정을 덮어쓰는지 나와 있지 않았으므로 실제로 확인한 사실로 기록한다.
+
+재무 질의 화면(Phase 12): 1면 첫 단(경제면) 바로 아래에 `ui/finance_qa.py`가 "숫자로 물어보기"를 그린다. 분석이 끝난 뒤(브리프가 있고 실행 중이 아닐 때)에만 나온다. 실행 모드는 질문마다 실제 DB의 허용 표를 메모리 DB로 복사한 뒤(`build_sandbox`) `ask_finance`로 답하고 복사본은 바로 닫는다. 결과는 한 줄 답, 표, 접힌 "실행한 SQL", 출처 문구 순이며 거절·실패는 이유만 보인다. 데모 모드는 입력칸을 비활성화하고 `data/demo/finance_qa.json`의 저장된 예시를 버튼으로만 보여 주며, LLM 클라이언트와 DB를 만들지 않는다(테스트로 확인). 데모 예시 파일은 `scripts/make_demo_finance_qa.py`가 만들고, `demo_data.validate_demo_dir`이 스키마·저장된 SQL의 안전 검증·문장 속 숫자의 표 근거·거절 예시 유무·고아 파일을 검사한다.
 
 신문 컨셉 구현: 공통 테마·탭 모양은 `ui/theme.py`(CSS), 제호는 `ui/masthead.py`(1면은 큰 제호, 2·3면은 작은 제호), "가상 공고 · 예시 화면" 표시는 설정 `DEMO_LABEL`(기본 꺼짐)이다. CSS 대상은 `st.container(key=...)`가 만드는 `st-key-*` 클래스와 Streamlit의 `data-testid`에 기대므로 Streamlit 버전을 올리면 화면을 다시 확인한다. theme.py 수정은 서버를 다시 띄워야 반영된다.
 

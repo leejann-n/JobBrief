@@ -89,6 +89,7 @@ uv run python scripts/make_blind_sheet.py --sheet data/eval/groundedness_review_
 uv run python scripts/run_eval.py --suite gap_consistency   # E6 (유료, --all 제외). 이어서 --suite gap_judge(유료), 사람 채점 후 --suite gap_review --review-sheet data/eval/gap_review_<날짜>.csv
 uv run python scripts/run_eval.py --suite finance_qa_check  # E2 사전 점검(LLM 없음): 질문의 정답(E1 검증 행)이 DB key_metrics와 같은지
 uv run python scripts/run_eval.py --suite finance_qa --split dev --effort medium  # E2 (유료, --all 제외). 기본은 개발용 12문항, 시험용은 `--split test`(동결, 사전 규칙 먼저 EVALUATION.md). `--repeat N`, `--max-cost`(실행당 비용 상한, 기본 $0.6), 같은 이름 결과는 덮어쓰지 않음(`--result-tag`로 이름을 바꿔 재실행)
+uv run python scripts/make_demo_finance_qa.py --max-cost 0.2  # 데모용 재무 질의 예시 6개를 실제 DB로 만들어 data/demo/finance_qa.json에 저장(유료 LLM 6회, 기존 파일은 --force 없이 덮어쓰지 않음)
 uv run python scripts/run_eval.py --suite review_run        # E7 (유료, --all 제외). 초안 10개 첨삭 + 규칙 검사 + 사람 채점 시트(data/eval/review_sheet_<날짜>.csv). 이어서 --suite review_recount(LLM 없음, 저장된 출력 재집계). 사람 채점 후 `--suite review_judge`(유료, --all 제외), 이어서 `--suite review_review --review-sheet data/eval/review_sheet_<날짜>.csv`(LLM 없음). 사후 오탐 분석: `--suite review_fp --review-sheet data/eval/review_pilot/fp_cases_<날짜>.csv`(LLM 없음). E7 v2: `--suite review_run_v2`(유료, --all 제외, 같은 날 outputs 파일이 있으면 거부) → `--suite review_judge_v2`(유료 20회, --all 제외) → `--suite review_compare`(LLM 없음, v1 대 v2 표)
 ```
 

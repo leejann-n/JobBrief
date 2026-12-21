@@ -115,6 +115,78 @@ def test_files_of_an_unknown_brief_are_reported(demo_dir: Path) -> None:  # noqa
     assert any("없는-브리프" in p for p in validate_demo_dir(demo_dir))
 
 
+def _with_finance_qa(root: Path) -> Path:
+    """저장소의 실제 재무 질의 예시를 데모 폴더에 복사하고 그 경로를 돌려준다."""
+    target = root / "finance_qa.json"
+    target.write_text((REPO_DEMO / "finance_qa.json").read_text(encoding="utf-8"), "utf-8")
+    return target
+
+
+def test_committed_finance_qa_examples_cover_the_planned_kinds() -> None:
+    data = json.loads((REPO_DEMO / "finance_qa.json").read_text(encoding="utf-8"))
+    kinds = {e["kind"] for e in data["examples"]}
+    assert {"single", "year_compare", "corp_compare", "ratio", "refusal"} <= kinds
+    assert 5 <= len(data["examples"]) <= 6
+    assert any(e["answer"]["status"] == "refused" for e in data["examples"])
+
+
+def test_valid_finance_qa_passes_and_allows_the_company_name_only(
+    demo_dir: Path,  # noqa: F811
+) -> None:
+    _with_finance_qa(demo_dir)
+    assert validate_demo_dir(demo_dir) == []  # 표에 회사 이름 "네이버"가 있어도 통과
+
+
+def test_finance_qa_still_reports_other_search_service_traces(demo_dir: Path) -> None:  # noqa: F811
+    path = _with_finance_qa(demo_dir)
+
+    def change(d: dict) -> None:
+        d["examples"][0]["answer"]["message"] = "naverapihub 호출"
+
+    _edit(path, change)
+    assert any("위험 패턴(네이버)" in p for p in validate_demo_dir(demo_dir))
+
+
+def test_finance_qa_reports_a_broken_schema(demo_dir: Path) -> None:  # noqa: F811
+    (demo_dir / "finance_qa.json").write_text('{"examples": []}', encoding="utf-8")
+    assert any("finance_qa.json: 스키마 오류" in p for p in validate_demo_dir(demo_dir))
+
+
+def test_finance_qa_reports_an_unsafe_saved_sql(demo_dir: Path) -> None:  # noqa: F811
+    path = _with_finance_qa(demo_dir)
+
+    def change(d: dict) -> None:
+        d["examples"][0]["answer"]["sql"] = "SELECT * FROM sqlite_master"
+
+    _edit(path, change)
+    assert any("안전 검증" in p for p in validate_demo_dir(demo_dir))
+
+
+def test_finance_qa_reports_a_number_missing_from_the_table(demo_dir: Path) -> None:  # noqa: F811
+    path = _with_finance_qa(demo_dir)
+
+    def change(d: dict) -> None:
+        d["examples"][0]["answer"]["sentence"] += " 99.99조 원"
+
+    _edit(path, change)
+    assert any("표에 없는 숫자" in p for p in validate_demo_dir(demo_dir))
+
+
+def test_finance_qa_needs_a_refusal_example(demo_dir: Path) -> None:  # noqa: F811
+    path = _with_finance_qa(demo_dir)
+
+    def change(d: dict) -> None:
+        d["examples"] = [e for e in d["examples"] if e["answer"]["status"] != "refused"]
+
+    _edit(path, change)
+    assert any("거절 예시가 없습니다" in p for p in validate_demo_dir(demo_dir))
+
+
+def test_unknown_top_level_file_is_reported_as_an_orphan(demo_dir: Path) -> None:  # noqa: F811
+    (demo_dir / "stray.json").write_text("{}", encoding="utf-8")
+    assert any("stray.json" in p and "고아" in p for p in validate_demo_dir(demo_dir))
+
+
 def test_demo_dir_without_briefs_is_reported(tmp_path: Path) -> None:
     (tmp_path / "briefs").mkdir()
     assert any("브리프가 없습니다" in p for p in validate_demo_dir(tmp_path))

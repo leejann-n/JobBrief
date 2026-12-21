@@ -146,6 +146,9 @@ CSS = f"""
 .jb-fin thead th{{border-top:2px solid {INK};border-bottom:1px solid {INK}}}
 .jb-fin tbody tr:last-child>*{{border-bottom:2px solid {INK}}}
 .jb-fin .jb-yoy{{color:{MUTED}}}
+.jb-fq-q{{margin:10px 0 4px;font-size:13px;font-weight:700;color:{SUB}}}
+.jb-fq-sentence{{margin:0 0 8px;font-size:15px;font-weight:700;line-height:1.7;color:{INK}}}
+.jb-fin tbody td:first-child{{text-align:left;padding-left:0}}
 .jb-article{{border-bottom:1px solid #DDD5C4;padding-bottom:10px;margin-bottom:10px}}
 .jb-article>span{{font-size:11px;font-weight:700;color:{MUTED}}}
 [data-testid="stMarkdownContainer"] .jb-article h4{{margin:2px 0 4px;padding:0;font-size:17px}}

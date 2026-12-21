@@ -97,3 +97,19 @@ class FinanceAnswer(BaseModel):
     sentence: str = ""
     truncated: bool = False
     source_note: str = ""
+
+
+class FinanceQaExample(BaseModel):
+    """데모 모드가 보여 주는 저장된 질의 하나(`data/demo/finance_qa.json`)."""
+
+    id: str
+    kind: str  # single | year_compare | corp_compare | ratio | refusal
+    answer: FinanceAnswer
+
+
+class FinanceQaDemo(BaseModel):
+    """데모용 저장 질의 모음. 생성 시점(`as_of`)과 모델을 함께 남긴다."""
+
+    as_of: str
+    model: str
+    examples: list[FinanceQaExample] = Field(min_length=1)

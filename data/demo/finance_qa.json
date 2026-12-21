@@ -1,0 +1,304 @@
+{
+  "as_of": "2026-12-21",
+  "model": "claude-sonnet-5-5",
+  "examples": [
+    {
+      "id": "q1",
+      "kind": "single",
+      "answer": {
+        "question": "삼성전자 작년 영업이익이 얼마였어?",
+        "status": "answered",
+        "reason_code": null,
+        "failure": null,
+        "message": "",
+        "attempted_sql": true,
+        "sql": "SELECT c.corp_name, k.year, k.operating_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00126380' AND k.year = 2025 LIMIT 51",
+        "columns": [
+          {
+            "name": "corp_name",
+            "label": "회사",
+            "kind": "text"
+          },
+          {
+            "name": "year",
+            "label": "연도",
+            "kind": "year"
+          },
+          {
+            "name": "operating_income",
+            "label": "영업이익",
+            "kind": "amount"
+          }
+        ],
+        "rows": [
+          [
+            "삼성전자",
+            2025,
+            43601051000000
+          ]
+        ],
+        "display_rows": [
+          [
+            "삼성전자",
+            "2025",
+            "43.60조 원"
+          ]
+        ],
+        "sentence": "삼성전자 · 2025: 영업이익 43.60조 원",
+        "truncated": false,
+        "source_note": "출처: DART 사업보고서 재무제표(OpenDART), 연결 기준 우선. 금액은 원 단위 원자료를 조·억 원으로 줄여 표시했고, 비율·증감률은 코드가 계산했습니다."
+      }
+    },
+    {
+      "id": "q2",
+      "kind": "year_compare",
+      "answer": {
+        "question": "삼성전자 순이익이 2023년부터 2025년까지 어떻게 변했는지 연도별로 보여줘",
+        "status": "answered",
+        "reason_code": null,
+        "failure": null,
+        "message": "",
+        "attempted_sql": true,
+        "sql": "SELECT c.corp_name, k.year, k.net_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00126380' AND k.year IN (2023, 2024, 2025) ORDER BY k.year LIMIT 51",
+        "columns": [
+          {
+            "name": "corp_name",
+            "label": "회사",
+            "kind": "text"
+          },
+          {
+            "name": "year",
+            "label": "연도",
+            "kind": "year"
+          },
+          {
+            "name": "net_income",
+            "label": "당기순이익",
+            "kind": "amount"
+          }
+        ],
+        "rows": [
+          [
+            "삼성전자",
+            2023,
+            15487100000000
+          ],
+          [
+            "삼성전자",
+            2024,
+            34451351000000
+          ],
+          [
+            "삼성전자",
+            2025,
+            45206805000000
+          ]
+        ],
+        "display_rows": [
+          [
+            "삼성전자",
+            "2023",
+            "15.49조 원"
+          ],
+          [
+            "삼성전자",
+            "2024",
+            "34.45조 원"
+          ],
+          [
+            "삼성전자",
+            "2025",
+            "45.21조 원"
+          ]
+        ],
+        "sentence": "삼성전자 · 2023: 당기순이익 15.49조 원\n삼성전자 · 2024: 당기순이익 34.45조 원\n삼성전자 · 2025: 당기순이익 45.21조 원",
+        "truncated": false,
+        "source_note": "출처: DART 사업보고서 재무제표(OpenDART), 연결 기준 우선. 금액은 원 단위 원자료를 조·억 원으로 줄여 표시했고, 비율·증감률은 코드가 계산했습니다."
+      }
+    },
+    {
+      "id": "q3",
+      "kind": "year_compare",
+      "answer": {
+        "question": "삼성전자 매출은 2024년보다 2025년에 몇 % 늘었어?",
+        "status": "answered",
+        "reason_code": null,
+        "failure": null,
+        "message": "",
+        "attempted_sql": true,
+        "sql": "SELECT c.corp_name, MAX(CASE WHEN k.year = 2025 THEN k.revenue END) AS cur, MAX(CASE WHEN k.year = 2024 THEN k.revenue END) AS prev, MAX(CASE WHEN k.year = 2025 THEN k.revenue_label END) AS revenue_label FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00126380' GROUP BY c.corp_name LIMIT 51",
+        "columns": [
+          {
+            "name": "corp_name",
+            "label": "회사",
+            "kind": "text"
+          },
+          {
+            "name": "cur",
+            "label": "최근 매출",
+            "kind": "amount"
+          },
+          {
+            "name": "prev",
+            "label": "이전 매출",
+            "kind": "amount"
+          },
+          {
+            "name": "revenue_label",
+            "label": "매출 계정",
+            "kind": "text"
+          },
+          {
+            "name": "growth",
+            "label": "증감률",
+            "kind": "percent"
+          }
+        ],
+        "rows": [
+          [
+            "삼성전자",
+            333605938000000,
+            300870903000000,
+            "매출액",
+            10.9
+          ]
+        ],
+        "display_rows": [
+          [
+            "삼성전자",
+            "333.61조 원",
+            "300.87조 원",
+            "매출액",
+            "10.9%"
+          ]
+        ],
+        "sentence": "삼성전자 · 매출액: 최근 매출 333.61조 원, 이전 매출 300.87조 원, 증감률 10.9%",
+        "truncated": false,
+        "source_note": "출처: DART 사업보고서 재무제표(OpenDART), 연결 기준 우선. 금액은 원 단위 원자료를 조·억 원으로 줄여 표시했고, 비율·증감률은 코드가 계산했습니다."
+      }
+    },
+    {
+      "id": "q4",
+      "kind": "corp_compare",
+      "answer": {
+        "question": "삼성전자랑 NAVER 중에 2025년 영업이익률이 더 높은 곳은?",
+        "status": "answered",
+        "reason_code": null,
+        "failure": null,
+        "message": "",
+        "attempted_sql": true,
+        "sql": "SELECT c.corp_name, k.year, k.operating_margin FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code IN ('00126380', '00266961') AND k.year = 2025 LIMIT 51",
+        "columns": [
+          {
+            "name": "corp_name",
+            "label": "회사",
+            "kind": "text"
+          },
+          {
+            "name": "year",
+            "label": "연도",
+            "kind": "year"
+          },
+          {
+            "name": "operating_margin",
+            "label": "영업이익률",
+            "kind": "percent"
+          }
+        ],
+        "rows": [
+          [
+            "삼성전자",
+            2025,
+            13.07
+          ],
+          [
+            "네이버",
+            2025,
+            18.35
+          ]
+        ],
+        "display_rows": [
+          [
+            "삼성전자",
+            "2025",
+            "13.07%"
+          ],
+          [
+            "네이버",
+            "2025",
+            "18.35%"
+          ]
+        ],
+        "sentence": "삼성전자 · 2025: 영업이익률 13.07%\n네이버 · 2025: 영업이익률 18.35%",
+        "truncated": false,
+        "source_note": "출처: DART 사업보고서 재무제표(OpenDART), 연결 기준 우선. 금액은 원 단위 원자료를 조·억 원으로 줄여 표시했고, 비율·증감률은 코드가 계산했습니다."
+      }
+    },
+    {
+      "id": "q5",
+      "kind": "ratio",
+      "answer": {
+        "question": "삼성전자 2024년 부채비율 알려줘",
+        "status": "answered",
+        "reason_code": null,
+        "failure": null,
+        "message": "",
+        "attempted_sql": true,
+        "sql": "SELECT c.corp_name, k.year, k.debt_ratio FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00126380' AND k.year = 2024 LIMIT 51",
+        "columns": [
+          {
+            "name": "corp_name",
+            "label": "회사",
+            "kind": "text"
+          },
+          {
+            "name": "year",
+            "label": "연도",
+            "kind": "year"
+          },
+          {
+            "name": "debt_ratio",
+            "label": "부채비율",
+            "kind": "percent"
+          }
+        ],
+        "rows": [
+          [
+            "삼성전자",
+            2024,
+            27.93
+          ]
+        ],
+        "display_rows": [
+          [
+            "삼성전자",
+            "2024",
+            "27.93%"
+          ]
+        ],
+        "sentence": "삼성전자 · 2024: 부채비율 27.93%",
+        "truncated": false,
+        "source_note": "출처: DART 사업보고서 재무제표(OpenDART), 연결 기준 우선. 금액은 원 단위 원자료를 조·억 원으로 줄여 표시했고, 비율·증감률은 코드가 계산했습니다."
+      }
+    },
+    {
+      "id": "q6",
+      "kind": "refusal",
+      "answer": {
+        "question": "삼성전자 2021년 영업이익은 얼마였어?",
+        "status": "refused",
+        "reason_code": "no_such_year",
+        "failure": null,
+        "message": "적재되지 않은 연도입니다. 적재된 사업연도의 재무만 조회할 수 있습니다.",
+        "attempted_sql": false,
+        "sql": null,
+        "columns": [],
+        "rows": [],
+        "display_rows": [],
+        "sentence": "",
+        "truncated": false,
+        "source_note": ""
+      }
+    }
+  ]
+}

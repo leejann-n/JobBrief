@@ -14,8 +14,11 @@ from typing import Any
 from pydantic import BaseModel, ValidationError
 
 from jobbrief.analysis.experience import ExperienceStore
+from jobbrief.analysis.finance_render import unsupported_numbers
+from jobbrief.db.safe_sql import SafeSqlError, validate_sql
 from jobbrief.schemas.brief import JobBrief
 from jobbrief.schemas.documents import DocumentsResult, EssayReview
+from jobbrief.schemas.finance_qa import FinanceQaDemo
 from jobbrief.schemas.interview import AnswerReview, InterviewResult
 from jobbrief.schemas.report import SNIPPET_MAX
 
@@ -32,6 +35,10 @@ RISK_PATTERNS: dict[str, re.Pattern[str]] = {
     "네이버": re.compile(r"네이버|naver", re.IGNORECASE),
 }
 TEXT_SUFFIXES = {".json", ".md", ".txt"}
+FINANCE_QA_FILE = "finance_qa.json"
+TOP_LEVEL_FILES = {"experiences.json", FINANCE_QA_FILE, "README.md"}  # 이 밖의 최상위 파일은 고아
+# 재무 질의 예시에서 회사 이름으로만 허용하는 표기(검색 서비스 흔적 검사에서 이 낱말만 뺀다).
+FINANCE_QA_COMPANY_NAMES = ("네이버", "NAVER")
 
 
 def _strings(obj: Any) -> Iterator[str]:
@@ -149,6 +156,10 @@ def validate_demo_dir(root: Path, extra_names: Iterable[str] = ()) -> list[str]:
         except (OSError, ValueError, ValidationError):
             problems.append("experiences.json: 스키마 오류")
     _check_answer_sets(root, parsed, problems)
+    _check_finance_qa(root, problems)
+    for path in sorted(root.glob("*")):
+        if path.is_file() and path.name not in TOP_LEVEL_FILES:
+            problems.append(f"{path.name}: 알 수 없는 최상위 파일(고아 파일)")
     for path in sorted(p for p in root.rglob("*") if p.suffix in TEXT_SUFFIXES):
         rel = path.relative_to(root).as_posix()
         text = path.read_text(encoding="utf-8")
@@ -157,9 +168,48 @@ def validate_demo_dir(root: Path, extra_names: Iterable[str] = ()) -> list[str]:
                 text = "\n".join(_strings(json.loads(text)))  # 이스케이프를 푼 값으로 검사
             except ValueError:
                 pass
+        if path.name == FINANCE_QA_FILE:
+            for name in FINANCE_QA_COMPANY_NAMES:  # 회사 이름 표기만 허용
+                text = text.replace(name, "")
         for kind in scan_risks(text, extra):
             problems.append(f"{rel}: 위험 패턴({kind})")
     return problems
+
+
+def _check_finance_qa(root: Path, problems: list[str]) -> None:
+    """재무 질의 예시(`finance_qa.json`): 스키마, 저장된 SQL의 안전 검증, 문장 속 숫자의 근거.
+
+    파일이 없으면 검사하지 않는다(예시는 선택). 거절 예시가 하나 이상 있어야 한다.
+    """
+    path = root / FINANCE_QA_FILE
+    if not path.is_file():
+        return
+    try:
+        demo = FinanceQaDemo.model_validate_json(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError, ValidationError):
+        problems.append(f"{FINANCE_QA_FILE}: 스키마 오류")
+        return
+    ids = [e.id for e in demo.examples]
+    if len(ids) != len(set(ids)):
+        problems.append(f"{FINANCE_QA_FILE}: 예시 id가 겹칩니다")
+    if not any(e.answer.status == "refused" for e in demo.examples):
+        problems.append(f"{FINANCE_QA_FILE}: 거절 예시가 없습니다")
+    for example in demo.examples:
+        answer = example.answer
+        label = f"{FINANCE_QA_FILE}[{example.id}]"
+        if answer.status == "failed":
+            problems.append(f"{label}: 실패한 질의는 예시로 쓰지 않습니다")
+        if answer.sql:
+            try:
+                validate_sql(answer.sql)
+            except SafeSqlError:
+                problems.append(f"{label}: 저장된 SQL이 안전 검증을 통과하지 못합니다")
+        if answer.status == "answered" and not answer.sql:
+            problems.append(f"{label}: 답변에 실행한 SQL이 없습니다")
+        if unsupported_numbers(answer):
+            problems.append(f"{label}: 문장에 표에 없는 숫자가 있습니다")
+        if answer.status == "refused" and (answer.rows or re.search(r"\d", answer.message)):
+            problems.append(f"{label}: 거절 예시에 숫자가 있습니다")
 
 
 def _check_answer_sets(root: Path, parsed: dict[Path, Any], problems: list[str]) -> None:

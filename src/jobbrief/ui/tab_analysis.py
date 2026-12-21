@@ -13,6 +13,7 @@ from jobbrief.ui import runner
 from jobbrief.ui.commentary import render_gap, render_risks
 from jobbrief.ui.components import render_progress
 from jobbrief.ui.demo import demo_notice, is_demo
+from jobbrief.ui.finance_qa import render_finance_qa
 from jobbrief.ui.headline import render_key_points, render_sources
 from jobbrief.ui.notice import notice
 from jobbrief.ui.runner import BriefRun, BriefView, view_from_brief
@@ -37,6 +38,7 @@ def _page_slots() -> dict[str, st.delta_generator.DeltaGenerator]:
         columns = st.columns([1, 1.3, 1])
         for name, column in zip(("company", "risks", "gap"), columns, strict=True):
             slots[name] = column.empty()
+        slots["finance_qa"] = columns[0].container()  # 경제면 바로 아래(분석이 끝난 뒤에만 그린다)
     slots["news"] = st.empty()
     return slots
 
@@ -157,6 +159,8 @@ def render_analysis_tab() -> None:
     if run is not None and run.running:
         _pump(run, progress, slots)
     elif brief is not None and not awaiting_choice:
+        with slots["finance_qa"]:
+            render_finance_qa(brief)
         with download.container(key="jb-download"):
             st.download_button(
                 "마크다운 다운로드",
