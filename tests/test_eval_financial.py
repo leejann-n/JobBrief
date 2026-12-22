@@ -120,6 +120,30 @@ def test_unverified_rows_are_skipped(tmp_path: Path, conn) -> None:
     assert result.notes
 
 
+def test_verified_by_column_is_optional_and_aggregated(tmp_path: Path, conn) -> None:
+    """검증 주체 열이 없으면 '(미표기)', 있으면 주체별로 정확도·확인 값 수를 따로 센다."""
+    plain = evaluate_financial(
+        load_golden(_golden_file(tmp_path, "00000001,가나다,2025,CFS,y,100,10,8,7,50,60,KRW,\n")),
+        conn,
+    )
+    assert plain.breakdown["검증 주체별 정확도"] == {"(미표기)": 1.0}
+
+    path = tmp_path / "with_by.csv"
+    path.write_text(
+        HEADER.rstrip("\n")
+        + ",verified_by\n"
+        + "00000001,가나다,2025,CFS,y,100,10,8,7,50,60,KRW,,human\n"
+        + "00000001,가나다,2025,CFS,y,100,11,8,7,50,60,KRW,,claude\n",
+        encoding="utf-8",
+    )
+    golden = load_golden(path)
+    assert [g.verified_by for g in golden] == ["human", "claude"]
+    result = evaluate_financial(golden, conn)
+    by_verifier = result.breakdown["검증 주체별 정확도"]
+    assert by_verifier == {"human": 1.0, "claude": pytest.approx(5 / 6, abs=1e-3)}
+    assert result.breakdown["검증 주체별 확인 값 수"] == {"human": 6.0, "claude": 6.0}
+
+
 def test_year_not_loaded_counts_as_failure(tmp_path: Path, conn) -> None:
     path = _golden_file(tmp_path, "00000001,가나다,2023,CFS,y,1,2,3,4,5,6,KRW,\n")
     result = evaluate_financial(load_golden(path), conn)

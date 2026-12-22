@@ -99,12 +99,13 @@ def test_expected_values_use_the_services_own_rounding(golden: list[GoldenRow]) 
 
 
 def test_unverified_golden_rows_are_refused(golden: list[GoldenRow]) -> None:
-    unverified = next(r for r in golden if not r.verified)
+    # 골든이 전부 검증된 상태여도 가드를 확인하도록, 검증된 행 하나를 미검증으로 바꾼 사본을 쓴다.
+    unverified = golden[0].model_copy(update={"verified": False})
     cell = ValueCell(
         kind="value", corp=unverified.corp_name, year=unverified.year, metric="revenue"
     )
     with pytest.raises(ValueError, match="검증되지 않은"):
-        expected_value(cell, golden)
+        expected_value(cell, [unverified])
 
 
 def test_unanswerable_questions_have_only_reasons_and_answerable_ones_only_cells(

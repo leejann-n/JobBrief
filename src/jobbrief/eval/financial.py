@@ -1,6 +1,7 @@
 """E1 재무 골든셋 평가: 골든 CSV와 `get_key_metrics()` 결과의 정확 일치율.
 
-- 골든 CSV는 사람이 DART 원문에서 직접 입력한다(파이프라인 값을 복사하지 않는다).
+- 골든 CSV는 DART 원문에서 직접 입력한다(파이프라인 값을 복사하지 않는다). 누가 원문과 대조했는지는
+  `verified_by` 열(human/claude 등)에 적고, 결과의 "검증 주체별 정확도"로 나눠 본다.
 - `verified=y`인 행만 채점한다. 검증된 행에서 금액 칸이 비어 있으면 "None이 정답"이다
   (매출 계정이 없는 금융업 등). 아직 안 채운 행은 `verified=n`으로 둔다.
 - 비교는 원 단위 정확 일치다.
@@ -29,6 +30,7 @@ REQUIRED_COLUMNS = {"corp_code", "corp_name", "year", "fs_div", "verified", "uni
 TARGET_ACCURACY = 0.95  # docs/EVALUATION.md E1 목표
 YEARS_LOOKUP = 20  # DB에 적재된 연도를 모두 훑기 위한 상한
 NOT_LOADED = "(적재 없음)"
+UNMARKED_VERIFIER = "(미표기)"
 
 _TRUE = {"y", "yes", "true", "1"}
 _FALSE = {"n", "no", "false", "0"}
@@ -44,6 +46,7 @@ class GoldenRow(BaseModel):
     verified: bool
     expected: dict[str, int | None]  # 비어 있으면 None이 정답
     source_note: str = ""
+    verified_by: str = ""  # 검증 주체(human/claude 등). 열이 없거나 비어 있으면 미표기
 
     @property
     def case_id(self) -> str:
@@ -91,6 +94,7 @@ def load_golden(path: Path) -> list[GoldenRow]:
                     verified=_parse_verified(rec["verified"], where),
                     expected={f: _parse_amount(rec[f], where) for f in AMOUNT_FIELDS},
                     source_note=(rec.get("source_note") or "").strip(),
+                    verified_by=(rec.get("verified_by") or "").strip(),
                 )
             )
     return rows
@@ -107,6 +111,7 @@ def evaluate_financial(
     verified = [r for r in golden if r.verified]
     by_metric = {f: [0, 0] for f in AMOUNT_FIELDS}  # [맞음, 전체]
     by_company: dict[str, list[int]] = {}
+    by_verifier: dict[str, list[int]] = {}
     failures: list[dict] = []
     fs_div_ok = 0
     notes: list[str] = []
@@ -128,15 +133,18 @@ def evaluate_financial(
                 }
             )
         company = by_company.setdefault(row.corp_name, [0, 0])
+        verifier = by_verifier.setdefault(row.verified_by or UNMARKED_VERIFIER, [0, 0])
         for field in AMOUNT_FIELDS:
             expected = row.expected[field]
             actual = NOT_LOADED if fy is None else getattr(fy, field)
             ok = actual == expected
             by_metric[field][1] += 1
             company[1] += 1
+            verifier[1] += 1
             if ok:
                 by_metric[field][0] += 1
                 company[0] += 1
+                verifier[0] += 1
                 continue
             fail = {"case": row.case_id, "metric": field, "expected": expected, "actual": actual}
             if field == "revenue" and fy is not None and fy.revenue_is_proxy:
@@ -161,6 +169,8 @@ def evaluate_financial(
         breakdown={
             "지표별 정확도": {f: _ratio(c, t) for f, (c, t) in by_metric.items()},
             "회사별 정확도": {name: _ratio(c, t) for name, (c, t) in by_company.items()},
+            "검증 주체별 정확도": {name: _ratio(c, t) for name, (c, t) in by_verifier.items()},
+            "검증 주체별 확인 값 수": {name: float(t) for name, (_, t) in by_verifier.items()},
         },
         failures=failures,
         config={"golden": golden_path},
