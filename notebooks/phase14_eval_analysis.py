@@ -21,7 +21,7 @@ from matplotlib import font_manager
 
 from jobbrief.eval_analysis import analyses as an
 from jobbrief.eval_analysis import stats
-from jobbrief.eval_analysis.redact import file_sha256
+from jobbrief.eval_analysis.redact import file_sha256, file_size
 
 for _fam in ("Malgun Gothic", "NanumGothic", "AppleGothic"):
     if any(f.name == _fam for f in font_manager.fontManager.ttflist):
@@ -401,7 +401,8 @@ md(
 # %% [markdown]
 # ## 부록. 입력 파일과 해시
 #
-# 이 노트북이 읽은 결과 파일의 SHA-256 앞 12자리입니다(파일이 바뀌면 이 표가 달라집니다).
+# 이 노트북이 읽은 결과 파일의 SHA-256 앞 12자리와 바이트 수입니다. 줄바꿈을 LF로 정규화한 내용 기준이라
+# Windows(CRLF)·Linux에서 같습니다. 파일이 바뀌면 이 표가 달라집니다.
 
 # %%
 used = sorted(
@@ -429,7 +430,7 @@ md(
             [
                 f"{n}.json",
                 file_sha256(an.RESULTS / f"{n}.json")[:12],
-                (an.RESULTS / f"{n}.json").stat().st_size,
+                file_size(an.RESULTS / f"{n}.json"),
             ]
             for n in used
         ],

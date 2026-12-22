@@ -177,7 +177,8 @@
 
 ## 부록. 입력 파일과 해시
 
-이 노트북이 읽은 결과 파일의 SHA-256 앞 12자리입니다(파일이 바뀌면 이 표가 달라집니다).
+이 노트북이 읽은 결과 파일의 SHA-256 앞 12자리와 바이트 수입니다. 줄바꿈을 LF로 정규화한 내용 기준이라
+Windows(CRLF)·Linux에서 같습니다. 파일이 바뀌면 이 표가 달라집니다.
 
 
 | 파일 | SHA-256(앞 12자리) | 바이트 |
@@ -201,8 +202,8 @@
 | 2026-12-16_review_judge_v2.json | 5487f036525f | 73132 |
 | 2026-12-17_performance_news_removed.json | 060d95b1f153 | 12263 |
 | 2026-12-21_effort_probe.json | c04b7b794b3c | 15061 |
-| 2026-12-21_finance_qa_dev_high_r1.json | 7c931882dd50 | 1699 |
-| 2026-12-21_finance_qa_dev_medium_r1.json | 137438ad6ff8 | 1704 |
-| 2026-12-21_finance_qa_test_medium_outputs.json | bf2ea8a40f42 | 91371 |
+| 2026-12-21_finance_qa_dev_high_r1.json | 89b3f45f9805 | 1628 |
+| 2026-12-21_finance_qa_dev_medium_r1.json | 0ac0362e180c | 1633 |
+| 2026-12-21_finance_qa_test_medium_outputs.json | 8ce0ec0ece05 | 88573 |
 | 2026-12-21_groundedness_effort_medium.json | 417eb8145876 | 6580 |
 | 2026-12-21_groundedness_items_effort_medium.json | 0520df4a17d1 | 89273 |

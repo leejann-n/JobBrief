@@ -105,7 +105,7 @@ def export_report(nb: nbformat.NotebookNode, out_dir: Path) -> None:
         old.unlink()
     for name, data in resources.get("outputs", {}).items():
         (out_dir / name).write_bytes(data)
-    (out_dir / "REPORT.md").write_text(HEADER + body.strip() + "\n", encoding="utf-8")
+    (out_dir / "REPORT.md").write_bytes((HEADER + body.strip() + "\n").encode("utf-8"))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -122,7 +122,8 @@ def main(argv: list[str] | None = None) -> int:
     if risks:
         logger.error("위험 패턴이 있어 저장하지 않습니다: %s", risks)
         return 1
-    nbformat.write(nb, NOTEBOOK)
+    text = nbformat.writes(nb)
+    NOTEBOOK.write_bytes((text if text.endswith("\n") else text + "\n").encode("utf-8"))  # LF
     export_report(nb, REPORT_DIR)
     report_risks = find_risks({"REPORT.md": (REPORT_DIR / "REPORT.md").read_text(encoding="utf-8")})
     if report_risks:

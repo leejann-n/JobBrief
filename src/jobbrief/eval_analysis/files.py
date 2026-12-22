@@ -86,11 +86,14 @@ def convert_json_files(
         raise FileExistsError(f"이미 있는 파일은 덮어쓰지 않습니다: {record_path.name}")
     out_dir.mkdir(parents=True, exist_ok=True)
     for _, target, obj in converted:
-        target.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        _write_lf(target, json.dumps(obj, ensure_ascii=False, indent=2) + "\n")
     record = redact.redaction_record(
         [(raw, target) for raw, target, _ in converted], shortened=shortened, stripped=stripped
     )
-    record_path.write_text(
-        json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
+    _write_lf(record_path, json.dumps(record, ensure_ascii=False, indent=2) + "\n")
     return record
+
+
+def _write_lf(path: Path, text: str) -> None:
+    """줄바꿈을 LF로 쓴다(Windows의 write_text는 CRLF로 바꿔 저장소 형식과 달라진다)."""
+    path.write_bytes(text.encode("utf-8"))

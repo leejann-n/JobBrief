@@ -78,6 +78,15 @@ def test_check_committable_flags_long_match_and_snippet() -> None:
     assert redact.check_committable({"snippet": "x" * 200, "t": "무관한 문장"}, GRAMS) == []
 
 
+def test_hash_and_size_ignore_crlf_vs_lf(tmp_path: Path) -> None:
+    """Windows(CRLF) 작업 폴더와 Linux(LF) 체크아웃에서 해시·크기가 같아야 CI가 안 깨진다."""
+    lf, crlf = tmp_path / "lf.json", tmp_path / "crlf.json"
+    lf.write_bytes(b'{\n  "a": 1\n}\n')
+    crlf.write_bytes(b'{\r\n  "a": 1\r\n}\r\n')
+    assert redact.file_sha256(lf) == redact.file_sha256(crlf)
+    assert redact.file_size(lf) == redact.file_size(crlf) == 13
+
+
 def test_redaction_record_hashes(tmp_path: Path) -> None:
     raw, out = tmp_path / "raw.json", tmp_path / "out.json"
     raw.write_text(json.dumps({"t": REF}, ensure_ascii=False), encoding="utf-8")

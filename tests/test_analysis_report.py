@@ -11,7 +11,7 @@ import pytest
 
 from jobbrief.demo_data import scan_risks
 from jobbrief.eval_analysis import analyses
-from jobbrief.eval_analysis.redact import file_sha256
+from jobbrief.eval_analysis.redact import file_sha256, file_size
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "docs" / "analysis" / "REPORT.md"
@@ -31,7 +31,7 @@ def test_report_input_hashes_match_current_result_files() -> None:
         path = analyses.RESULTS / name
         assert path.exists(), name
         assert file_sha256(path).startswith(short), f"{name}: 리포트가 오래됨 → build_analysis.py"
-        assert path.stat().st_size == int(size)
+        assert file_size(path) == int(size)
 
 
 def test_report_figures_exist() -> None:

@@ -151,9 +151,20 @@ def check_committable(
     return problems
 
 
+def normalized_bytes(path: Path) -> bytes:
+    """파일 내용에서 줄바꿈 CRLF를 LF로 바꾼 바이트. 저장소는 LF로 보관하지만 Windows 작업 폴더는
+    CRLF일 수 있어, 해시·크기는 이 정규화 후 값으로 재야 어느 OS에서도 같다."""
+    return path.read_bytes().replace(b"\r\n", b"\n")
+
+
 def file_sha256(path: Path) -> str:
-    """파일 내용의 SHA-256(16진수)."""
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    """줄바꿈을 LF로 정규화한 내용의 SHA-256(16진수)."""
+    return hashlib.sha256(normalized_bytes(path)).hexdigest()
+
+
+def file_size(path: Path) -> int:
+    """줄바꿈을 LF로 정규화한 내용의 바이트 수."""
+    return len(normalized_bytes(path))
 
 
 def redaction_record(
