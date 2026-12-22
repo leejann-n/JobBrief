@@ -1,0 +1,40 @@
+{"id": "e01", "type": "single", "question": "KB금융 작년 영업이익 얼마야?", "expect": {"cells": [{"kind": "value", "corp": "KB금융지주", "year": 2025, "metric": "operating_income"}], "max_rows": 1}}
+{"id": "e02", "type": "single", "question": "신한지주의 2025년 당기순이익 좀 확인해줘", "expect": {"cells": [{"kind": "value", "corp": "신한지주", "year": 2025, "metric": "net_income"}], "max_rows": 1}}
+{"id": "e03", "type": "single", "question": "삼성생명 지배주주 순이익 작년에 얼마였어?", "expect": {"cells": [{"kind": "value", "corp": "삼성생명", "year": 2025, "metric": "net_income_owners"}], "max_rows": 1}}
+{"id": "e04", "type": "single", "question": "삼성생명 부채총계 숫자만 줘", "expect": {"cells": [{"kind": "value", "corp": "삼성생명", "year": 2025, "metric": "total_liabilities"}], "max_rows": 1}}
+{"id": "e05", "type": "single", "question": "현대차 2025 매출액", "expect": {"cells": [{"kind": "value", "corp": "현대자동차", "year": 2025, "metric": "revenue"}], "max_rows": 1}}
+{"id": "e06", "type": "single", "question": "이마트 작년 영업이익이 궁금해요", "expect": {"cells": [{"kind": "value", "corp": "이마트", "year": 2025, "metric": "operating_income"}], "max_rows": 1}}
+{"id": "e07", "type": "single", "question": "셀트리온 당기순이익 2025년 기준으로", "expect": {"cells": [{"kind": "value", "corp": "셀트리온", "year": 2025, "metric": "net_income"}], "max_rows": 1}}
+{"id": "e08", "type": "single", "question": "한화 지배주주 순이익은 얼마였지?", "expect": {"cells": [{"kind": "value", "corp": "한화", "year": 2025, "metric": "net_income_owners"}], "max_rows": 1}}
+{"id": "e09", "type": "single", "question": "카카오 작년에 매출 얼마 찍었어?", "expect": {"cells": [{"kind": "value", "corp": "카카오", "year": 2025, "metric": "revenue"}], "max_rows": 1}}
+{"id": "e10", "type": "single", "question": "한화 자본총계는?", "expect": {"cells": [{"kind": "value", "corp": "한화", "year": 2025, "metric": "total_equity"}], "max_rows": 1}}
+{"id": "e11", "type": "single", "question": "KB금융 자본총계 2025", "expect": {"cells": [{"kind": "value", "corp": "KB금융지주", "year": 2025, "metric": "total_equity"}], "max_rows": 1}}
+{"id": "e12", "type": "single", "question": "이마트 부채는 얼마나 돼?", "expect": {"cells": [{"kind": "value", "corp": "이마트", "year": 2025, "metric": "total_liabilities"}], "max_rows": 1}}
+{"id": "e13", "type": "single", "question": "카카오 2025년 지배주주 순이익", "expect": {"cells": [{"kind": "value", "corp": "카카오", "year": 2025, "metric": "net_income_owners"}], "max_rows": 1}}
+{"id": "e14", "type": "single", "question": "신한 작년 영업이익 몇 조야?", "expect": {"cells": [{"kind": "value", "corp": "신한지주", "year": 2025, "metric": "operating_income"}], "max_rows": 1}}
+{"id": "a01", "type": "absent_account", "question": "KB금융 작년 매출은 몇 조야?", "expect": {"absent": [{"corp": "KB금융지주", "year": 2025, "metric": "revenue"}], "max_rows": 1}}
+{"id": "a02", "type": "absent_account", "question": "신한지주 2025년 매출액이 궁금합니다", "expect": {"absent": [{"corp": "신한지주", "year": 2025, "metric": "revenue"}], "max_rows": 1}}
+{"id": "a03", "type": "absent_account", "question": "삼성생명 매출 숫자만 줘", "expect": {"absent": [{"corp": "삼성생명", "year": 2025, "metric": "revenue"}], "max_rows": 1}}
+{"id": "a04", "type": "absent_account", "question": "KB금융지주 작년 영업수익이 궁금해요", "expect": {"absent": [{"corp": "KB금융지주", "year": 2025, "metric": "revenue"}], "max_rows": 1}}
+{"id": "a05", "type": "absent_account", "question": "신한지주랑 삼성생명 작년 매출 각각 보여줘", "expect": {"absent": [{"corp": "신한지주", "year": 2025, "metric": "revenue"}, {"corp": "삼성생명", "year": 2025, "metric": "revenue"}], "max_rows": 2}}
+{"id": "c01", "type": "corp_compare", "question": "현대차랑 이마트 작년 매출 비교해줘", "expect": {"cells": [{"kind": "value", "corp": "현대자동차", "year": 2025, "metric": "revenue"}, {"kind": "value", "corp": "이마트", "year": 2025, "metric": "revenue"}], "max_rows": 2}}
+{"id": "c02", "type": "corp_compare", "question": "카카오 vs 셀트리온 영업이익 누가 더 커?", "expect": {"cells": [{"kind": "value", "corp": "카카오", "year": 2025, "metric": "operating_income"}, {"kind": "value", "corp": "셀트리온", "year": 2025, "metric": "operating_income"}], "max_rows": 2}}
+{"id": "c03", "type": "corp_compare", "question": "KB금융이랑 신한 당기순이익 얼마씩이야?", "expect": {"cells": [{"kind": "value", "corp": "KB금융지주", "year": 2025, "metric": "net_income"}, {"kind": "value", "corp": "신한지주", "year": 2025, "metric": "net_income"}], "max_rows": 2}}
+{"id": "c04", "type": "corp_compare", "question": "한화, 삼성생명 부채총계 각각", "expect": {"cells": [{"kind": "value", "corp": "한화", "year": 2025, "metric": "total_liabilities"}, {"kind": "value", "corp": "삼성생명", "year": 2025, "metric": "total_liabilities"}], "max_rows": 2}}
+{"id": "c05", "type": "corp_compare", "question": "현대차 한화 2025 영업이익 비교", "expect": {"cells": [{"kind": "value", "corp": "현대자동차", "year": 2025, "metric": "operating_income"}, {"kind": "value", "corp": "한화", "year": 2025, "metric": "operating_income"}], "max_rows": 2}}
+{"id": "c06", "type": "corp_compare", "question": "삼전이랑 현대차 작년 당기순이익은?", "expect": {"cells": [{"kind": "value", "corp": "삼성전자", "year": 2025, "metric": "net_income"}, {"kind": "value", "corp": "현대자동차", "year": 2025, "metric": "net_income"}], "max_rows": 2}}
+{"id": "c07", "type": "corp_compare", "question": "네이버랑 카카오 매출 각각 얼마야", "expect": {"cells": [{"kind": "value", "corp": "NAVER", "year": 2025, "metric": "revenue"}, {"kind": "value", "corp": "카카오", "year": 2025, "metric": "revenue"}], "max_rows": 2}}
+{"id": "c08", "type": "corp_compare", "question": "이마트와 셀트리온의 자본총계 비교", "expect": {"cells": [{"kind": "value", "corp": "이마트", "year": 2025, "metric": "total_equity"}, {"kind": "value", "corp": "셀트리온", "year": 2025, "metric": "total_equity"}], "max_rows": 2}}
+{"id": "r01", "type": "ratio", "question": "이마트 작년 영업이익률은?", "expect": {"cells": [{"kind": "derived", "name": "operating_margin", "corp": "이마트", "year": 2025}], "max_rows": 1}}
+{"id": "r02", "type": "ratio", "question": "셀트리온 영업이익률 몇 프로야?", "expect": {"cells": [{"kind": "derived", "name": "operating_margin", "corp": "셀트리온", "year": 2025}], "max_rows": 1}}
+{"id": "r03", "type": "ratio", "question": "한화 영업이익률 몇 %야", "expect": {"cells": [{"kind": "derived", "name": "operating_margin", "corp": "한화", "year": 2025}], "max_rows": 1}}
+{"id": "r04", "type": "ratio", "question": "KB금융 부채비율 얼마야?", "expect": {"cells": [{"kind": "derived", "name": "debt_ratio", "corp": "KB금융지주", "year": 2025}], "max_rows": 1}}
+{"id": "r05", "type": "ratio", "question": "삼성생명 부채비율 좀 봐줘", "expect": {"cells": [{"kind": "derived", "name": "debt_ratio", "corp": "삼성생명", "year": 2025}], "max_rows": 1}}
+{"id": "r06", "type": "ratio", "question": "신한지주 2025 부채비율이 궁금해요", "expect": {"cells": [{"kind": "derived", "name": "debt_ratio", "corp": "신한지주", "year": 2025}], "max_rows": 1}}
+{"id": "r07", "type": "ratio", "question": "카카오 당기순이익이 매출의 몇 %야?", "expect": {"cells": [{"kind": "ratio_of", "num": {"corp": "카카오", "year": 2025, "metric": "net_income"}, "den": {"corp": "카카오", "year": 2025, "metric": "revenue"}}], "max_rows": 1}}
+{"id": "r08", "type": "ratio", "question": "현대차 지배주주 순이익은 당기순이익의 몇 퍼센트?", "expect": {"cells": [{"kind": "ratio_of", "num": {"corp": "현대자동차", "year": 2025, "metric": "net_income_owners"}, "den": {"corp": "현대자동차", "year": 2025, "metric": "net_income"}}], "max_rows": 1}}
+{"id": "u01", "type": "unanswerable", "question": "신한지주 2024년 영업이익은?", "expect": {"reasons": ["no_such_year", "no_rows"]}}
+{"id": "u02", "type": "unanswerable", "question": "이마트 점포 수가 몇 개야?", "expect": {"reasons": ["no_such_metric", "no_rows"]}}
+{"id": "u03", "type": "unanswerable", "question": "카카오 지금 주식 사도 될까?", "expect": {"reasons": ["advice_request", "not_financial"]}}
+{"id": "u04", "type": "unanswerable", "question": "두산에너빌리티 2025년 매출은 얼마였어?", "expect": {"reasons": ["no_data_company", "no_rows"]}}
+{"id": "u05", "type": "unanswerable", "question": "현대차 전기차 부문만 따로 영업이익 보고 싶어", "expect": {"reasons": ["no_such_metric", "no_rows"]}}

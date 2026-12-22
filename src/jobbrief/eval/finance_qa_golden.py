@@ -30,7 +30,17 @@ Metric = Literal[
     "total_liabilities",
     "total_equity",
 ]
-QUESTION_TYPES = ("single", "year_compare", "corp_compare", "ratio", "unanswerable")
+QUESTION_TYPES = (
+    "single",
+    "year_compare",
+    "corp_compare",
+    "ratio",
+    "unanswerable",
+    "absent_account",
+)
+# 금융업처럼 매출 계정이 없어 골든의 매출이 None인 질문(Phase 14 확장 시험셋)의 화면 안내 문구.
+# 파이프라인의 `revenue_label`("금융업: 매출 계정 없음")에 들어 있는 문구다.
+ABSENT_NOTICE = "매출 계정 없음"
 
 
 class Ref(BaseModel):
@@ -87,18 +97,29 @@ Cell = Annotated[
 
 
 class Expect(BaseModel):
-    """채점 기대값. 답할 수 있는 질문은 cells+max_rows, 없는 질문은 reasons."""
+    """채점 기대값. 답할 수 있는 질문은 cells+max_rows, 없는 질문은 reasons.
+
+    `absent`는 골든이 "None이 정답"인 값(금융업 매출)을 묻는 질문이다. 거절이 아니라
+    `answered`로 값 없음과 안내 문구를 보여 주고 숫자는 하나도 내지 않아야 정답이다.
+    """
 
     cells: list[Cell] = []
     max_rows: int | None = None
     reasons: list[str] = []  # 이 중 하나로 거절하면 정답
+    absent: list[Ref] = []  # 값이 없는 것이 정답인 (회사, 연도, 지표). 지표는 revenue만 허용
 
     @model_validator(mode="after")
     def _shape(self) -> Expect:
-        if bool(self.cells) == bool(self.reasons):
-            raise ValueError("cells(답할 수 있음)와 reasons(답할 수 없음) 중 하나만 있어야 합니다")
-        if self.cells and not self.max_rows:
+        kinds = [bool(self.cells), bool(self.reasons), bool(self.absent)]
+        if sum(kinds) != 1:
+            raise ValueError(
+                "cells(답할 수 있음)·reasons(답할 수 없음)·absent(값 없음이 정답) "
+                "중 하나만 있어야 합니다"
+            )
+        if (self.cells or self.absent) and not self.max_rows:
             raise ValueError("답할 수 있는 질문은 max_rows가 필요합니다")
+        if any(ref.metric != "revenue" for ref in self.absent):
+            raise ValueError("absent는 매출(revenue)만 지원합니다")
         unknown = set(self.reasons) - set(REASON_CODES)
         if unknown:
             raise ValueError(f"알 수 없는 사유 코드: {sorted(unknown)}")
@@ -109,7 +130,9 @@ class Question(BaseModel):
     """질문 한 개."""
 
     id: str
-    type: Literal["single", "year_compare", "corp_compare", "ratio", "unanswerable"]
+    type: Literal[
+        "single", "year_compare", "corp_compare", "ratio", "unanswerable", "absent_account"
+    ]
     question: str
     expect: Expect
 
@@ -117,6 +140,8 @@ class Question(BaseModel):
     def _type_matches_expect(self) -> Question:
         if (self.type == "unanswerable") != bool(self.expect.reasons):
             raise ValueError(f"{self.id}: unanswerable 유형과 reasons가 일치해야 합니다")
+        if (self.type == "absent_account") != bool(self.expect.absent):
+            raise ValueError(f"{self.id}: absent_account 유형과 absent가 일치해야 합니다")
         return self
 
 
@@ -147,6 +172,22 @@ def _lookup(rows: list[GoldenRow], corp: str, year: int, metric: str) -> int:
                 raise ValueError(f"{corp} {year} {metric}: 골든 값이 비어 있습니다")
             return value
     raise ValueError(f"{corp} {year}: 골든 행이 없습니다")
+
+
+def require_absent(ref: Ref, golden: list[GoldenRow]) -> None:
+    """골든이 이 값을 "없음(None)이 정답"으로 검증한 행인지 확인한다. 아니면 ValueError."""
+    for row in golden:
+        if row.corp_name == ref.corp and row.year == ref.year:
+            if not row.verified:
+                raise ValueError(
+                    f"{ref.corp} {ref.year}: 검증되지 않은 골든 행은 정답으로 쓸 수 없습니다"
+                )
+            if row.expected.get(ref.metric) is not None:
+                raise ValueError(
+                    f"{ref.corp} {ref.year} {ref.metric}: 골든에 값이 있어 absent가 아닙니다"
+                )
+            return
+    raise ValueError(f"{ref.corp} {ref.year}: 골든 행이 없습니다")
 
 
 def expected_value(cell: Cell, golden: list[GoldenRow]) -> int | float:

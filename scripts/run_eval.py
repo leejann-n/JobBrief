@@ -516,7 +516,11 @@ def run_performance(args: argparse.Namespace) -> SuiteResult:
     return result
 
 
-_FINANCE_FILES = {"dev": "finance_qa_dev.jsonl", "test": "finance_qa_test.jsonl"}
+_FINANCE_FILES = {
+    "dev": "finance_qa_dev.jsonl",
+    "test": "finance_qa_test.jsonl",
+    "ext": "finance_qa_ext.jsonl",  # Phase 14 확장 시험셋(동결)
+}
 
 
 def run_finance_qa_check(args: argparse.Namespace) -> SuiteResult:
@@ -547,7 +551,8 @@ def run_finance_qa_check(args: argparse.Namespace) -> SuiteResult:
         metrics={**counts, "mismatches": len(problems), "ok": not problems},
         failures=[{"problem": p} for p in problems],
         notes=[
-            "정답은 E1 검증 행(삼성전자 2023~2025, NAVER 2025), 비교 대상은 샌드박스 key_metrics"
+            "정답은 E1 검증 행(verified=y)에서만 계산하고, 비교 대상은 샌드박스 key_metrics. "
+            "LLM 호출 없음(정답-DB 대조만)"
         ],
     )
 
@@ -719,8 +724,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--split",
-        choices=("dev", "test"),
-        help="finance_qa: 질문 세트(기본 dev=개발용 12문항, test=시험용 30문항·동결)",
+        choices=("dev", "test", "ext"),
+        help="finance_qa: 질문 세트(기본 dev=개발용 12문항, test=시험용 30문항·동결, "
+        "ext=Phase 14 확장 시험셋 40문항·동결)",
     )
     parser.add_argument("--repeat", type=int, help="finance_qa: 질문 세트 반복 횟수(기본 1)")
     parser.add_argument(

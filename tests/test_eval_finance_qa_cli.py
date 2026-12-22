@@ -60,7 +60,7 @@ def env(settings: Settings, monkeypatch: pytest.MonkeyPatch):  # noqa: ANN201
         f"{HEADER}\n{A},가나전자,2025,CFS,y,1200,180,150,150,450,900,KRW,테스트용 가짜\n",
         encoding="utf-8",
     )
-    for name in ("finance_qa_dev.jsonl", "finance_qa_test.jsonl"):
+    for name in ("finance_qa_dev.jsonl", "finance_qa_test.jsonl", "finance_qa_ext.jsonl"):
         (settings.eval_dir / name).write_text(
             "\n".join(json.dumps(q, ensure_ascii=False) for q in QUESTIONS) + "\n", encoding="utf-8"
         )
