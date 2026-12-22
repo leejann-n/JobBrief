@@ -57,6 +57,7 @@ jobbrief/
 │   ├── interview/           # 면접 준비 모듈
 │   ├── graph/               # LangGraph 그래프 정의 (brief, documents, interview)
 │   └── ui/                  # Streamlit 앱
+├── notebooks/               # Phase 14 분석 노트북(원본 .py 셀 형식 + 실행본 .ipynb, 생성물이라 직접 고치지 않음)
 ├── scripts/                 # 수집/색인/평가 실행 스크립트 (CLI)
 ├── data/
 │   ├── raw/                 # API 원본 응답 캐시 (git 제외)
@@ -90,6 +91,9 @@ uv run python scripts/run_eval.py --suite gap_consistency   # E6 (유료, --all 
 uv run python scripts/run_eval.py --suite finance_qa_check  # E2 사전 점검(LLM 없음): 질문의 정답(E1 검증 행)이 DB key_metrics와 같은지
 uv run python scripts/run_eval.py --suite finance_qa --split dev --effort medium  # E2 (유료, --all 제외). 기본은 개발용 12문항, 시험용은 `--split test`(동결, 사전 규칙 먼저 EVALUATION.md). `--repeat N`, `--max-cost`(실행당 비용 상한, 기본 $0.6), 같은 이름 결과는 덮어쓰지 않음(`--result-tag`로 이름을 바꿔 재실행)
 uv run python scripts/make_demo_finance_qa.py --max-cost 0.2  # 데모용 재무 질의 예시 6개를 실제 DB로 만들어 data/demo/finance_qa.json에 저장(유료 LLM 6회, 기존 파일은 --force 없이 덮어쓰지 않음)
+uv sync --group analysis --extra local-embedding   # Phase 14 분석 노트북·리포트 생성용 선택 그룹(matplotlib·nbconvert 등, 기본 설치·CI에는 없음). extra를 쓰는 환경이면 --extra도 함께 줄 것
+uv run python scripts/build_analysis.py                # 분석 노트북(notebooks/phase14_eval_analysis.py)을 실행해 .ipynb와 docs/analysis/REPORT.md·figures 생성(LLM 호출 없음, 평가 결과 파일을 읽기만 함, 직접 고치지 말 것)
+uv run python scripts/phase14_redact.py check <파일·폴더...>   # 공개 전 발췌 검사: 사업보고서 원문과 70자 넘는 연속 일치, snippet 200자(평가 고정 입력은 --fixed-input). 새 평가 결과·시트는 커밋 전에 convert로 변환(--raw, --out-dir, --record-name, --strip-keys)
 uv run python scripts/run_eval.py --suite review_run        # E7 (유료, --all 제외). 초안 10개 첨삭 + 규칙 검사 + 사람 채점 시트(data/eval/review_sheet_<날짜>.csv). 이어서 --suite review_recount(LLM 없음, 저장된 출력 재집계). 사람 채점 후 `--suite review_judge`(유료, --all 제외), 이어서 `--suite review_review --review-sheet data/eval/review_sheet_<날짜>.csv`(LLM 없음). 사후 오탐 분석: `--suite review_fp --review-sheet data/eval/review_pilot/fp_cases_<날짜>.csv`(LLM 없음). E7 v2: `--suite review_run_v2`(유료, --all 제외, 같은 날 outputs 파일이 있으면 거부) → `--suite review_judge_v2`(유료 20회, --all 제외) → `--suite review_compare`(LLM 없음, v1 대 v2 표)
 ```
 

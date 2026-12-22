@@ -32,6 +32,14 @@ dev = [
     "pytest-mock>=3.14",
     "ruff>=0.5",
 ]
+# Phase 14 평가 분석 노트북·리포트 생성용(그림, 노트북 실행). 기본 설치·CI에는 없다.
+# 설치: uv sync --group analysis (주의: extra를 설치한 환경이면 --extra local-embedding도 함께 줄 것)
+analysis = [
+    "matplotlib>=3.8",
+    "nbformat>=5.10",
+    "nbconvert>=7.16",
+    "ipykernel>=6.29",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -50,6 +58,10 @@ exclude = ["*.md"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# 분석 노트북 원본은 서술(마크다운 주석·긴 문장 문자열)이 길다. 줄 길이만 면제한다.
+"notebooks/*" = ["E501"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["jobbrief"]

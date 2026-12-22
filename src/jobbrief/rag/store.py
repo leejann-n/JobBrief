@@ -64,6 +64,16 @@ class ReportStore:
             return self._col.count()
         return len(self._col.get(where={"rcept_no": rcept_no}, include=[])["ids"])
 
+    def all_documents(self, corp_codes: Sequence[str] | None = None) -> list[str]:
+        """저장된 청크 본문 전부(회사 지정 시 그 회사들만). 공개 전 발췌 검사용 읽기 전용 조회."""
+        if corp_codes is None:
+            got = self._col.get(include=["documents"])
+        else:
+            got = self._col.get(
+                where={"corp_code": {"$in": list(corp_codes)}}, include=["documents"]
+            )
+        return [d for d in (got.get("documents") or []) if d]
+
     def replace_report(
         self, ref: ReportRef, chunks: Sequence[Chunk], vectors: Sequence[Sequence[float]]
     ) -> int:

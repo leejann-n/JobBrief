@@ -277,6 +277,7 @@ src/jobbrief/
 ├── analysis/   posting.py, experience.py, company.py, news_policy.py, disclosures.py, risk.py, gap.py, finance_qa.py(재무 질의 파이프라인), finance_render.py(표기·한 줄 답·거절 문구)
 ├── documents/  interpret.py, materials.py, outline.py, review.py, context.py(프롬프트용 브리프 요약), notes.py(2면 각주 번호, 화면·마크다운 공용), render.py(마크다운)
 ├── interview/  questions.py, review.py, mock.py
+├── eval_analysis/  stats.py(Wilson·Fisher·κ·부트스트랩, scipy 없이), analyses.py(저장된 결과 파일 → 재분석 표), redact.py·files.py(공개 전 발췌 변환·70자 연속 일치 검사, Phase 14)
 ├── graph/      brief_graph.py, deps.py, render.py, footnotes.py(근거 ID·출처 제목 → 각주, 화면·마크다운 공용), experience_names.py(경험 ID → 제목, 표시 때만), state.py, documents_graph.py, interview_graph.py
 └── ui/         app.py(진입점), tab_analysis/tab_documents/tab_interview/tab_news.py, experience_editor.py("내 경험" 탭),
                 sidebar.py(API 키 상태·저장된 브리프 목록), headline.py(1면 머리기사), sections.py(경제면·공시 단신), finance_qa.py(경제면 아래 "숫자로 물어보기": 질의창·결과 표·접힌 SQL·출처, 데모는 저장된 예시 버튼만), commentary.py(해설·칼럼), page_notes.py(1면 각주 번호·출처 목록 HTML), documents_column.py(2면 본문·취재 수첩), interview_column.py(3면 질문·편집자 의견·면접 전 체크), desk.py(2·3면 두 단 배치), components.py(출처 링크·배지·진행 표시), notice.py(안내·완료·주의·오류 상자),
