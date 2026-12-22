@@ -1,0 +1,169 @@
+{
+  "suite": "groundedness",
+  "run_date": "2026-12-22",
+  "metrics": {
+    "items_judged": 44,
+    "items_supported": 37,
+    "items_partially_supported": 7,
+    "items_unsupported": 0,
+    "citation_accuracy": 1.0,
+    "strict_citation_accuracy": 0.8409090909090909,
+    "target": 0.9,
+    "passed": true,
+    "strict_passed": false,
+    "claims_judged": 239,
+    "claim_support_rate": 0.9623430962343096,
+    "raw_items_before_removal": 44,
+    "missing_citation_items": 0,
+    "final_items_without_citation": 0,
+    "missing_citation_passed": true,
+    "judge_errors": 0,
+    "supported_with_invalid_evidence": 0
+  },
+  "breakdown": {
+    "회사별 citation_accuracy(lenient)": {
+      "삼성전자": 1.0,
+      "이마트": 1.0,
+      "현대자동차": 1.0,
+      "신한지주": 1.0
+    },
+    "회사별 strict_citation_accuracy": {
+      "삼성전자": 0.9090909090909091,
+      "이마트": 0.6363636363636364,
+      "현대자동차": 0.9090909090909091,
+      "신한지주": 0.9090909090909091
+    },
+    "제거 사유(제거 전 기준)": {
+      "인용 chunk_id 없음": 0.0,
+      "입력에 없는 chunk_id뿐": 0.0,
+      "제목·설명 비어 있음": 0.0
+    }
+  },
+  "failures": [
+    {
+      "item_id": "00126380:risk:1",
+      "title": "DRAM 점유율 하락과 PC·모바일 수요 위축",
+      "verdict": "partially_supported",
+      "note": "DRAM 점유율 하락은 청크에 있지만, PC·모바일 수요 위축은 이미 일어난 일이 아니라 세트 출하량 위축 '가능성'을 모니터링한다는 수준으로만 나옵니다."
+    },
+    {
+      "item_id": "00872984:risk:2",
+      "title": "식품 표시·소비기한 관련 제재 반복",
+      "verdict": "partially_supported",
+      "note": "식품위생 관련 제재는 2023.12.28 소비기한 경과 제품 건 하나만 확인되며, 2024년 항목은 축산물 이력번호, 소방, 가맹사업법, 산업안전 건으로 식품위생법 제재가 아니다."
+    },
+    {
+      "item_id": "00872984:risk:3",
+      "title": "유통업 규제와 영업 제약",
+      "verdict": "partially_supported",
+      "note": "청크는 대규모점포 전체가 아니라 '대통령령으로 정하는 대규모점포'와 준대규모점포로 대상을 한정하는데, 주장에는 이 한정이 빠져 있습니다."
+    },
+    {
+      "item_id": "00872984:risk:5",
+      "title": "단기 차입 의존과 유동성 관리",
+      "verdict": "partially_supported",
+      "note": "청크에는 차입금의 '일정부분'을 CP 등 단기자금으로 조달한다는 내용만 있고, 단기 차입에 '의존'한다는 평가나 이를 리스크로 규정한 표현은 없습니다."
+    },
+    {
+      "item_id": "00872984:business_direction:5",
+      "title": "AI·결제 기술 중심의 디지털 투자",
+      "verdict": "partially_supported",
+      "note": "신세계아이앤씨의 AI·빅데이터 연구개발과 플래티넘페이먼츠의 스마트 결제 계획은 청크에 있지만, 이것이 이마트 전체 사업 방향의 '중심'이라는 내용과 결제 부문의 투자 규모는 청크에 없습니다."
+    },
+    {
+      "item_id": "00164742:risk:4",
+      "title": "안전·환경 규제와 세제 변화",
+      "verdict": "partially_supported",
+      "note": "청크는 과거 개별소비세 감면이 내수 진작을 위한 것이었다고만 언급하며, 2025년 인하나 향후 세제 변화가 내수 수요에 영향을 준다는 설명은 없다."
+    },
+    {
+      "item_id": "00382199:risk:2",
+      "title": "증시 거래대금·개인투자자 의존",
+      "verdict": "partially_supported",
+      "note": "청크에는 IB 수익 다변화 노력이 '금융투자업계' 전반의 노력으로 나와 있고, 신한지주 자체의 방침이라는 내용은 없습니다."
+    }
+  ],
+  "config": {
+    "corps": [
+      "삼성전자",
+      "이마트",
+      "현대자동차",
+      "신한지주"
+    ],
+    "judge_model": "claude-sonnet-5-5",
+    "generator_model": "claude-sonnet-5-5",
+    "generator_effort": "high",
+    "judge_effort": "high",
+    "judge_prompt": "prompts/shared/judge_groundedness.md",
+    "llm_calls": 48,
+    "input_tokens": 227201,
+    "output_tokens": 64189,
+    "cost_usd": 1.0963,
+    "run_context": {
+      "git": {
+        "commit": "87b62770c90a2818fe626cadb3b6d417cbbc4e44",
+        "dirty": false
+      },
+      "prompt_sha256": {
+        "prompts/analysis/company_snapshot.md": "29ef51e7ebb63c9bf220df3c17768275dc19748f4f97a5222c520c74faad5567",
+        "prompts/analysis/experience_extractor.md": "de5da76e464c3488b86fac8e5ad3373b7a306c4f9678f5340b88e15ce422ee36",
+        "prompts/analysis/finance_sql.md": "226f45fda93e5a266deed2105ccd29966b0f03a48c1d245361d2ac9ed7341fe9",
+        "prompts/analysis/gap_analyzer.md": "49e5b1463a942291a94623b6331eede5f772908a6cc62b194ece079ed00c809b",
+        "prompts/analysis/key_summary.md": "8d66d8c6767bffa07509e97fe5ed5ccfc20630e42285e83c808fc4847b9bc333",
+        "prompts/analysis/posting_parser.md": "c8aa74aacc7f4ea6af83274b78e55a3e32dd6940045226857aa9ee7b890bc623",
+        "prompts/analysis/risk_analyzer.md": "480f3b3b13cb4c4b8b9bbdd868abee0f1b5bd8b1bdf1bad624466be3c6407029",
+        "prompts/documents/essay_reviewer.md": "549bda78343b7dafa70b586dd69fbd2824646685914aa355df40a37405d747b3",
+        "prompts/documents/material_matcher.md": "ab7bc62b99a79fc45b603c06a2203dd31b68a504dfc15022be230b8e7742e066",
+        "prompts/documents/outline_designer.md": "b9fd63a6847582d3182f1bcf9ebcd96937fa6de76dc01aa5c3a1e4557ea95fb9",
+        "prompts/documents/question_interpreter.md": "311cfb28bdeb0bf3db4aa4cb7c2e49a16977bb0ae81a8fd2e319df936e66d6c8",
+        "prompts/interview/answer_reviewer.md": "17aae767bc4e99f32e7eaa2533539dce5dc80397e378346c0ca2968871221660",
+        "prompts/interview/mock_interviewer.md": "31a5a0a4d8ec8517144090503e6b60acd8e6512b93f7749a183c9e03ea81cc78",
+        "prompts/interview/question_generator.md": "7a7ed1301b50ea5d7eb6348514cb568b28c7dd10b6d544eb47cf8b4128d2abd5",
+        "prompts/README.md": "d942dac653a352a0ab82c443b18e4f86bd9fb14c01db2d857824c432ebde29f2",
+        "prompts/shared/guardrails.md": "5dc652956dd9a30e018cf178a2ae92b14a10cabd125e2c34cc22a9a37df23ab9",
+        "prompts/shared/judge_gap.md": "fead9b42572bc291dd2910c7eb9fd420346271a4e72aa9ec7d9295efb6412c03",
+        "prompts/shared/judge_groundedness.md": "2e69ee2292701aec1603781be37a186b98d53af09bbdc545690939571cb84324",
+        "prompts/shared/judge_review.md": "8d362d472fe1e18dd12426f7365bf5a67b70c3fdb13daf3c56d9587253711dd7",
+        "prompts/shared/judge_review_flags.md": "b1bb85ec13718067ee719510d45f232dab69f21e8b6e7b6614aa9f2f76e00130"
+      },
+      "model": "claude-sonnet-5-5",
+      "generator_effort": "high",
+      "judge_effort": "high",
+      "index": {
+        "total_chunks": 1011,
+        "corps": {
+          "00126380": {
+            "chunks": 122,
+            "rcept_no": "20260310002820",
+            "bsns_year": 2025
+          },
+          "00872984": {
+            "chunks": 226,
+            "rcept_no": "20260318001024",
+            "bsns_year": 2025
+          },
+          "00164742": {
+            "chunks": 136,
+            "rcept_no": "20260318001394",
+            "bsns_year": 2025
+          },
+          "00382199": {
+            "chunks": 527,
+            "rcept_no": "20261007000218",
+            "bsns_year": 2025
+          }
+        },
+        "embedding_models": [
+          "local:BAAI/bge-m3"
+        ]
+      }
+    }
+  },
+  "notes": [
+    "judge는 생성과 같은 모델이다(자기 출력 채점 편향 가능). 사람 표본 점검으로 확인한다.",
+    "공고 없이(posting=None) 실행했다. relevance_to_job은 평가하지 않았다.",
+    "항목은 실행마다 달라질 수 있어(LLM 비결정성) 한 번의 결과다.",
+    "항목별 판정: items.json",
+    "--raw-dir 사용: 사람 점검 시트는 만들지 않았다(변환 전 원본 보관용)"
+  ]
+}

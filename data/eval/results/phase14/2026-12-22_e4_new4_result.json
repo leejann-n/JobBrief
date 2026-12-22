@@ -1,0 +1,157 @@
+{
+  "suite": "groundedness",
+  "run_date": "2026-12-22",
+  "metrics": {
+    "items_judged": 43,
+    "items_supported": 38,
+    "items_partially_supported": 5,
+    "items_unsupported": 0,
+    "citation_accuracy": 1.0,
+    "strict_citation_accuracy": 0.8837209302325582,
+    "target": 0.9,
+    "passed": true,
+    "strict_passed": false,
+    "claims_judged": 236,
+    "claim_support_rate": 0.9745762711864406,
+    "raw_items_before_removal": 43,
+    "missing_citation_items": 0,
+    "final_items_without_citation": 0,
+    "missing_citation_passed": true,
+    "judge_errors": 0,
+    "supported_with_invalid_evidence": 0
+  },
+  "breakdown": {
+    "회사별 citation_accuracy(lenient)": {
+      "삼성전자": 1.0,
+      "이마트": 1.0,
+      "현대자동차": 1.0,
+      "신한지주": 1.0
+    },
+    "회사별 strict_citation_accuracy": {
+      "삼성전자": 0.9090909090909091,
+      "이마트": 0.8181818181818182,
+      "현대자동차": 1.0,
+      "신한지주": 0.8
+    },
+    "제거 사유(제거 전 기준)": {
+      "인용 chunk_id 없음": 0.0,
+      "입력에 없는 chunk_id뿐": 0.0,
+      "제목·설명 비어 있음": 0.0
+    }
+  },
+  "failures": [
+    {
+      "item_id": "00126380:risk:4",
+      "title": "각국 규제·제재 및 소송 대응",
+      "verdict": "partially_supported",
+      "note": "튀니지 반독점위원회의 과징금(TND 0.5M)은 있으나, 아르헨티나 소비자보호법 위반 제재는 과징금이 아닌 과태료이고 제재기관도 소비자보호 전담 당국이 아니라 지방자치단체입니다. 베트남 과징금은 산업통상자원부가 부과한 것입니다."
+    },
+    {
+      "item_id": "00872984:risk:2",
+      "title": "식품 안전·표시 위반 제재 반복",
+      "verdict": "partially_supported",
+      "note": "청크에는 제재 내역만 나열되어 있고, 점포 운영 관리가 반복되는 과제라는 해석이나 평가는 없습니다."
+    },
+    {
+      "item_id": "00872984:business_direction:1",
+      "title": "신규점·물류·인프라 시설투자",
+      "verdict": "partially_supported",
+      "note": "청크에는 '연도별 신규지점 신설 계획'이 기업 여건에 따라 조정될 수 있다고만 되어 있어, 2026년 투자 전반으로 확장한 것은 청크에 없습니다."
+    },
+    {
+      "item_id": "00382199:risk:3",
+      "title": "신용대출 규제로 성장 둔화",
+      "verdict": "partially_supported",
+      "note": "청크는 '업계의 현황(은행업)' 항목에서 시장 전반의 상황을 말할 뿐, 신한지주 자체가 해야 할 일이라고 밝힌 내용은 없습니다."
+    },
+    {
+      "item_id": "00382199:risk:4",
+      "title": "증권 계열 제재와 내부통제",
+      "verdict": "partially_supported",
+      "note": "신규상장일 호가입력 제한 규정 위반은 청크에 있으나, 한국거래소가 조치했다는 내용은 이 청크에 명시되어 있지 않다."
+    }
+  ],
+  "config": {
+    "corps": [
+      "삼성전자",
+      "이마트",
+      "현대자동차",
+      "신한지주"
+    ],
+    "judge_model": "claude-sonnet-5-5",
+    "generator_model": "claude-sonnet-5-5",
+    "generator_effort": "high",
+    "judge_effort": "high",
+    "judge_prompt": "prompts/shared/judge_groundedness.md",
+    "llm_calls": 47,
+    "input_tokens": 227822,
+    "output_tokens": 65781,
+    "cost_usd": 1.1135,
+    "run_context": {
+      "git": {
+        "commit": "87b62770c90a2818fe626cadb3b6d417cbbc4e44",
+        "dirty": false
+      },
+      "prompt_sha256": {
+        "prompts/analysis/company_snapshot.md": "29ef51e7ebb63c9bf220df3c17768275dc19748f4f97a5222c520c74faad5567",
+        "prompts/analysis/experience_extractor.md": "de5da76e464c3488b86fac8e5ad3373b7a306c4f9678f5340b88e15ce422ee36",
+        "prompts/analysis/finance_sql.md": "226f45fda93e5a266deed2105ccd29966b0f03a48c1d245361d2ac9ed7341fe9",
+        "prompts/analysis/gap_analyzer.md": "49e5b1463a942291a94623b6331eede5f772908a6cc62b194ece079ed00c809b",
+        "prompts/analysis/key_summary.md": "8d66d8c6767bffa07509e97fe5ed5ccfc20630e42285e83c808fc4847b9bc333",
+        "prompts/analysis/posting_parser.md": "c8aa74aacc7f4ea6af83274b78e55a3e32dd6940045226857aa9ee7b890bc623",
+        "prompts/analysis/risk_analyzer.md": "480f3b3b13cb4c4b8b9bbdd868abee0f1b5bd8b1bdf1bad624466be3c6407029",
+        "prompts/documents/essay_reviewer.md": "549bda78343b7dafa70b586dd69fbd2824646685914aa355df40a37405d747b3",
+        "prompts/documents/material_matcher.md": "ab7bc62b99a79fc45b603c06a2203dd31b68a504dfc15022be230b8e7742e066",
+        "prompts/documents/outline_designer.md": "b9fd63a6847582d3182f1bcf9ebcd96937fa6de76dc01aa5c3a1e4557ea95fb9",
+        "prompts/documents/question_interpreter.md": "311cfb28bdeb0bf3db4aa4cb7c2e49a16977bb0ae81a8fd2e319df936e66d6c8",
+        "prompts/interview/answer_reviewer.md": "17aae767bc4e99f32e7eaa2533539dce5dc80397e378346c0ca2968871221660",
+        "prompts/interview/mock_interviewer.md": "31a5a0a4d8ec8517144090503e6b60acd8e6512b93f7749a183c9e03ea81cc78",
+        "prompts/interview/question_generator.md": "7a7ed1301b50ea5d7eb6348514cb568b28c7dd10b6d544eb47cf8b4128d2abd5",
+        "prompts/README.md": "d942dac653a352a0ab82c443b18e4f86bd9fb14c01db2d857824c432ebde29f2",
+        "prompts/shared/guardrails.md": "5dc652956dd9a30e018cf178a2ae92b14a10cabd125e2c34cc22a9a37df23ab9",
+        "prompts/shared/judge_gap.md": "fead9b42572bc291dd2910c7eb9fd420346271a4e72aa9ec7d9295efb6412c03",
+        "prompts/shared/judge_groundedness.md": "2e69ee2292701aec1603781be37a186b98d53af09bbdc545690939571cb84324",
+        "prompts/shared/judge_review.md": "8d362d472fe1e18dd12426f7365bf5a67b70c3fdb13daf3c56d9587253711dd7",
+        "prompts/shared/judge_review_flags.md": "b1bb85ec13718067ee719510d45f232dab69f21e8b6e7b6614aa9f2f76e00130"
+      },
+      "model": "claude-sonnet-5-5",
+      "generator_effort": "high",
+      "judge_effort": "high",
+      "index": {
+        "total_chunks": 1011,
+        "corps": {
+          "00126380": {
+            "chunks": 122,
+            "rcept_no": "20260310002820",
+            "bsns_year": 2025
+          },
+          "00872984": {
+            "chunks": 226,
+            "rcept_no": "20260318001024",
+            "bsns_year": 2025
+          },
+          "00164742": {
+            "chunks": 136,
+            "rcept_no": "20260318001394",
+            "bsns_year": 2025
+          },
+          "00382199": {
+            "chunks": 527,
+            "rcept_no": "20261007000218",
+            "bsns_year": 2025
+          }
+        },
+        "embedding_models": [
+          "local:BAAI/bge-m3"
+        ]
+      }
+    }
+  },
+  "notes": [
+    "judge는 생성과 같은 모델이다(자기 출력 채점 편향 가능). 사람 표본 점검으로 확인한다.",
+    "공고 없이(posting=None) 실행했다. relevance_to_job은 평가하지 않았다.",
+    "항목은 실행마다 달라질 수 있어(LLM 비결정성) 한 번의 결과다.",
+    "항목별 판정: items.json",
+    "--raw-dir 사용: 사람 점검 시트는 만들지 않았다(변환 전 원본 보관용)"
+  ]
+}

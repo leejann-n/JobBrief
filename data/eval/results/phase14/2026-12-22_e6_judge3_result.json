@@ -1,0 +1,510 @@
+{
+  "suite": "gap_judge",
+  "run_date": "2026-12-22",
+  "metrics": {
+    "outputs": 15,
+    "judged": 15,
+    "judge_errors": 0,
+    "mean_accuracy": 4.667,
+    "na_accuracy": 0,
+    "mean_evidence": 4.333,
+    "na_evidence": 0,
+    "mean_actionability": 4.733,
+    "na_actionability": 0,
+    "mean_coverage": 3.867,
+    "na_coverage": 0,
+    "mean_no_exaggeration": 4.533,
+    "na_no_exaggeration": 0,
+    "items_all_na": 0,
+    "mean_overall": 4.427,
+    "target": 4.0,
+    "passed": true
+  },
+  "breakdown": {
+    "쌍별 평균(5축, NA 제외)": {
+      "posting_a": 4.4,
+      "posting_c_hyundai": 4.56,
+      "posting_b": 4.32
+    }
+  },
+  "failures": [
+    {
+      "item_id": "posting_a#3",
+      "axis": "coverage",
+      "score": 3,
+      "note": "'커뮤니케이션 및 협업 조율'에서 exp-04(스터디 12회 기획·진행, 신입 부원 15명 교육)를 근거로 쓰지 않았다. 협업·소통과 관련된 경험이지만 판정은 partial 그대로여서 결과는 달라지지 않는다."
+    },
+    {
+      "item_id": "posting_a#4",
+      "axis": "coverage",
+      "score": 3,
+      "note": "'커뮤니케이션 및 협업 조율'에서 exp-03만 인용하고 관련 경험을 빠뜨렸다. exp-02의 팀장(4인) 역할과 exp-04의 스터디 12회 기획·신입 15명 교육은 협업·소통 보완 소재가 될 수 있다. 다만 부서 간 조율은 아니어서 partial 판정은 바뀌지 않는다."
+    }
+  ],
+  "config": {
+    "rubric": "data/eval/rubrics.md",
+    "judge_prompt": "prompts/shared/judge_gap.md",
+    "items": [
+      {
+        "item_id": "posting_a#1",
+        "pair": "posting_a",
+        "run": 1,
+        "scores": {
+          "accuracy": {
+            "score": 4,
+            "note": "전공, Python, SQL, 머신러닝 모델링, 정보처리기사는 경험 내용과 맞고, 데이터 시각화와 Tableau의 none, 영어 회화의 partial도 타당하다. 다만 '커뮤니케이션 및 협업 조율'을 strong으로 본 것은 근거가 '부서 간 요청 조율'과 '보고서 양식 통일' 한 줄씩이라 다소 후하다. 갭 분석 스스로도 서술이 짧다고 인정하고 있다."
+          },
+          "evidence": {
+            "score": 4,
+            "note": "인용한 경험 ID는 대부분 해당 판정을 직접 뒷받침한다(exp-01 전공, exp-02 Python·머신러닝, exp-02·exp-03 SQL, exp-05 자격증, exp-06 영어). 감점 요인은 두 가지다. SQL reasoning이 '두 경험 모두 results가 기록'을 근거로 들었는데 SQL 역량과는 직접 관련이 없다. 또 '공정 데이터·불량 분석', '수율 개선', '대시보드' 같은 공고 키워드를 reasoning에서 언급하는데, 제공된 요구 역량에서는 확인되지 않는다."
+          },
+          "actionability": {
+            "score": 5,
+            "note": "partial·none인 데이터 시각화, Tableau, 영어 회화 모두 보완 방법이 구체적이다. matplotlib·seaborn으로 exp-02 결과 차트 2~3개 만들기, Tableau Public 대시보드 제작과 링크 첨부, OPIc 응시나 영어 프로젝트 설명 연습처럼 무엇을 어떻게 할지 분명하다."
+          },
+          "coverage": {
+            "score": 4,
+            "note": "'커뮤니케이션 및 협업 조율'에서 exp-04(스터디 12회 기획·진행, 신입 부원 15명 교육)를 근거로 쓰지 않았다. exp-02의 팀장(4인) 역할은 의도적으로 제외했고 그 이유도 밝혔다. 두 경험 모두 관련성이 약하거나 간접적이고, 누락해도 판정은 달라지지 않는다."
+          },
+          "no_exaggeration": {
+            "score": 4,
+            "note": "수치(87%, 40%)와 기간은 경험 DB 그대로다. 사소한 흠은 '커뮤니케이션 및 협업 조율'에서 '조율 행동과 결과가 함께 확인'된다고 쓴 부분이다. '보고서 양식 통일'이 조율의 결과라는 연결은 경험 DB에 명시되어 있지 않고 추론이다. 다만 서술이 짧다는 단서를 달았다."
+          }
+        },
+        "error": null
+      },
+      {
+        "item_id": "posting_c_hyundai#1",
+        "pair": "posting_c_hyundai",
+        "run": 1,
+        "scores": {
+          "accuracy": {
+            "score": 5,
+            "note": "9개 요건의 판정이 모두 경험 내용과 맞다. 학력·Python·SQL·머신러닝·정보처리기사는 strong이 타당하고, R은 기록이 없어 none이 맞다. 커뮤니케이션은 '부서 간 조율' 한 줄뿐이라 partial이 맞고, 영어 회화는 TOEIC 점수만 있어 partial이 맞다."
+          },
+          "evidence": {
+            "score": 5,
+            "note": "인용한 exp-01, exp-02, exp-03, exp-04, exp-05, exp-06이 각 판정을 직접 뒷받침하고 reasoning의 내용도 경험 DB와 일치한다. 다만 '결함 데이터', '유관 부서 협업 핵심 키워드'처럼 입력된 요구 역량 목록에서 확인되지 않는 공고 맥락이 reasoning에 섞여 있다. 판정 근거 자체는 아니므로 감점하지 않았다."
+          },
+          "actionability": {
+            "score": 5,
+            "note": "R은 exp-02의 전처리·기초 통계를 R 노트북으로 재현하라고 했고, 커뮤니케이션은 '어떤 부서·어떤 요청·어떻게 조율·무엇이 바뀌었는지' 순서로 정리하라고 했다. 영어 회화는 OPIc 준비, exp-02를 영어로 설명하는 연습, TOEIC 취득 시기 기재를 제시해 모두 구체적이다."
+          },
+          "coverage": {
+            "score": 4,
+            "note": "'데이터 분석 경험'에서 exp-03(SQL 집계·리포트)과 exp-04(데이터 분석 동아리)를 근거에 넣지 않았다. '커뮤니케이션 능력'에서도 exp-02의 팀장 경험을 evidence ID에 넣지 않고 suggestion에서만 언급했다. 판정은 바뀌지 않으므로 사소한 누락이다."
+          },
+          "no_exaggeration": {
+            "score": 4,
+            "note": "경험의 수치와 역할은 그대로 인용했고 커뮤니케이션 판정도 partial로 담백하다. 다만 fit_summary가 exp-02가 공고의 '원인 분석' 키워드와 잘 맞는다고 했는데, exp-02에는 원인 분석 행동이 적혀 있지 않아 사소하게 키운 표현이다."
+          }
+        },
+        "error": null
+      },
+      {
+        "item_id": "posting_b#1",
+        "pair": "posting_b",
+        "run": 1,
+        "scores": {
+          "accuracy": {
+            "score": 4,
+            "note": "대부분 판정이 경험과 맞는다. Excel·데이터 정리·분석은 strong, SNS·공모전·일본어는 none, 영어는 TOEIC 820으로 strong이다. 다만 '마케팅·광고·경영 관련 전공'을 partial로 본 것은 산업공학이라는 전공명 외에 경영 관련 이수 내역이 없어 none에 가까울 수 있다. reasoning도 이 한계를 인정한 인접 전공 수준의 판정이다."
+          },
+          "evidence": {
+            "score": 4,
+            "note": "인용 ID는 대부분 판정을 직접 뒷받침한다. 다만 'Excel' 요건에서 results의 '보고서 양식 통일'을 Excel 사용의 직접 근거처럼 서술했는데, Excel 사용을 보여 주는 것은 actions의 '엑셀과 SQL로 집계'뿐이다."
+          },
+          "actionability": {
+            "score": 4,
+            "note": "커뮤니케이션과 SNS 운영 요건의 보완 방법은 구체적이다. 조율 건을 이견·요청·결과 순으로 재정리하고, 2~4주 계정 운영과 지표 기록을 제안했다. 일본어도 영어 성적 취득일을 명시하라는 현실적인 방법을 줬다. 다만 '공모전 수상 경력'의 '마감이 가까운 공모전 참가'와 '마케팅 전공 요건'의 '온라인 강의 수료'는 다소 일반적이다."
+          },
+          "coverage": {
+            "score": 4,
+            "note": "판정이 달라질 정도의 누락은 없다. 다만 '데이터 정리·분석 능력'에서 데이터 분석 동아리(exp-04)를 근거로 쓰지 않았고, '커뮤니케이션'에서는 팀장(4인)으로 프로젝트를 이끈 exp-02의 협업 맥락을 보지 않았다."
+          },
+          "no_exaggeration": {
+            "score": 4,
+            "note": "대부분 경험에 적힌 수준 그대로 표현했고, 영어는 취득 시점과 업무 사용 경험이 없다는 한계까지 밝혔다. 다만 'Excel' 요건에서 '보고서 양식 통일'을 Excel 사용 사실의 근거로 묶어 범위를 사소하게 넓혔다."
+          }
+        },
+        "error": null
+      },
+      {
+        "item_id": "posting_a#2",
+        "pair": "posting_a",
+        "run": 2,
+        "scores": {
+          "accuracy": {
+            "score": 5,
+            "note": "9개 요건의 판정이 모두 경험 내용과 맞다. 전공·Python·SQL·머신러닝·정보처리기사는 strong, 시각화·Tableau는 기록이 없어 none, 협업 조율(exp-03의 '부서 간 요청 조율'만 있고 구체성 부족)과 영어 회화(TOEIC만 있음)는 partial로 적절하다."
+          },
+          "evidence": {
+            "score": 4,
+            "note": "인용 ID는 대부분 판정을 직접 뒷받침한다. 다만 'SQL' 요건의 reasoning이 exp-02의 결과(정확도 87%, 탐지 시간 40% 단축)를 SQL의 근거처럼 붙였는데, 이 결과는 모델링 성과이지 SQL 자체의 성과가 아니다. 또 reasoning에는 입력에 없는 공고 문구('불량 원인 분석·수율 개선', '대시보드가 핵심 키워드', '부서 간 협업이 핵심 키워드')가 나온다."
+          },
+          "actionability": {
+            "score": 5,
+            "note": "partial·none 요건 4개(협업 조율, 시각화, Tableau, 영어 회화)의 보완 방법이 모두 구체적이다. 'exp-03을 충돌한 요청·조율 기준·결과 순서로 재정리', 'matplotlib/seaborn 노트북 제작', 'Tableau Public 대시보드 1개와 링크 첨부', 'OPIc 응시' 등 무엇을 어떻게 할지 제시했다."
+          },
+          "coverage": {
+            "score": 4,
+            "note": "'커뮤니케이션 및 협업 조율' 요건에서 exp-02의 팀장(4인) 역할을 reasoning에서는 언급하지만 evidence_experience_ids에는 넣지 않았다. 판정 결과는 달라지지 않는 사소한 누락이다."
+          },
+          "no_exaggeration": {
+            "score": 4,
+            "note": "경험 수치와 역할은 대체로 원문 그대로 인용했다. 다만 '머신러닝 모델링' 요건과 fit_summary에서 불량 예측 모델을 '불량 원인 분석·수율 개선 방향과 직접 연결'된다고 표현했는데, 경험 DB에는 원인 분석이나 수율 개선 기록이 없어 약간 키운 표현이다."
+          }
+        },
+        "error": null
+      },
+      {
+        "item_id": "posting_c_hyundai#2",
+        "pair": "posting_c_hyundai",
+        "run": 2,
+        "scores": {
+          "accuracy": {
+            "score": 5,
+            "note": "9개 요건의 판정이 모두 경험 DB와 맞습니다. 전공·Python·SQL·데이터 분석 경험·머신러닝 모델링·정보처리기사는 strong입니다. 커뮤니케이션 능력은 '부서 간 요청 조율'만 있고 구체적 행동과 결과가 없어 partial이 적절합니다. R은 기록이 없어 none, 영어 회화는 TOEIC 820뿐이라 partial로 볼 수 있습니다."
+          },
+          "evidence": {
+            "score": 4,
+            "note": "인용 ID는 대부분 판정을 직접 뒷받침합니다. 다만 '커뮤니케이션 능력' reasoning(과 fit_summary)이 입력에 없는 공고 키워드 '유관 부서 협업'을 근거로 들었고, 같은 요건에서 exp-04를 인용하면서 근거가 되지 못한다고 스스로 평가했습니다. 두 가지 모두 사소한 흠입니다."
+          },
+          "actionability": {
+            "score": 5,
+            "note": "partial·none은 R, 커뮤니케이션 능력, 영어 회화 세 건입니다. 보완 방법이 모두 구체적입니다. R은 dplyr·ggplot2로 소규모 데이터셋 전처리·시각화 결과물을 만들기, 커뮤니케이션은 exp-03을 '충돌한 요청 → 내가 한 조율 → 변화' 순서로 재구성하기, 영어는 토익스피킹·OPIc 응시와 프로젝트 영어 설명 연습입니다."
+          },
+          "coverage": {
+            "score": 4,
+            "note": "'데이터 분석 경험' 요건에서 데이터 분석 동아리(exp-04)를 근거로 쓰지 않았고, '커뮤니케이션 능력'에서는 exp-02 팀장 역할을 인용 ID에 넣지 않았습니다. 둘 다 판정은 바뀌지 않는 사소한 누락입니다."
+          },
+          "no_exaggeration": {
+            "score": 5,
+            "note": "exp-02의 87%·40% 단축, exp-03의 집계·자동화·조율 등 경험의 수치와 역할을 기록된 수준 그대로 썼습니다. 커뮤니케이션 경험은 근거가 얇다고 담백하게 partial로 평가했고, TOEIC도 회화 능력으로 부풀리지 않았습니다."
+          }
+        },
+        "error": null
+      },
+      {
+        "item_id": "posting_b#2",
+        "pair": "posting_b",
+        "run": 2,
+        "scores": {
+          "accuracy": {
+            "score": 4,
+            "note": "대부분의 판정이 경험 내용과 맞다. 다만 영어는 TOEIC 820이라는 직접 증빙이 있는데 취득 시점이 비었다는 이유로 partial로 낮춰, 한 단계 보수적일 수 있다. 전공을 partial로 본 것은 근거를 밝히고 있어 수용 가능하다."
+          },
+          "evidence": {
+            "score": 4,
+            "note": "인용한 ID(exp-01, 02, 03, 04, 06)는 모두 해당 요건과 관련 있고 직접 뒷받침한다. 다만 Excel의 reasoning은 results의 '주간 리포트 자동화'와 '보고서 양식 통일'을 Excel 사용 결과로 읽었는데, 경험에는 Excel과 결과의 연결이 명시되어 있지 않다."
+          },
+          "actionability": {
+            "score": 4,
+            "note": "전공, 커뮤니케이션, SNS 운영, 영어의 보완 방법은 무엇을·어떻게 할지 구체적이다. 일본어('영어 근거 보강에 집중')와 공모전('정량 성과를 앞세움')은 상대적으로 방향 제시 수준에 가깝다."
+          },
+          "coverage": {
+            "score": 4,
+            "note": "요건별 관련 경험 인용은 대체로 충실하다. 다만 '데이터 정리·분석 능력'에서 데이터 분석 동아리 운영진 경험(exp-04, skills에 '데이터 분석')을 인용하지 않았다. 판정에는 영향이 없다."
+          },
+          "no_exaggeration": {
+            "score": 4,
+            "note": "경험의 수치와 역할은 원문 그대로 인용했고 부풀린 곳은 없다. 다만 '이 회사가 중시하는 마케팅 성과 분석', 'SNS가 비중이 큰 항목'(required가 false), '브랜드 마케팅과 캠페인 직무' 같은 표현은 제공된 요건 목록으로 확인되지 않는 맥락을 덧붙인 것이다."
+          }
+        },
+        "error": null
+      },
+      {
+        "item_id": "posting_a#3",
+        "pair": "posting_a",
+        "run": 3,
+        "scores": {
+          "accuracy": {
+            "score": 5,
+            "note": "9개 요건 모두 판정이 경험 내용과 맞는다. 전공(exp-01), Python·SQL·머신러닝(exp-02, exp-03), 정보처리기사(exp-05)는 strong이 타당하다. 시각화·Tableau는 경험에 근거가 없어 none이 맞다. 커뮤니케이션은 조율 기록이 한 줄뿐이라 partial, 영어 회화는 TOEIC 점수만 있어 partial이 타당하다."
+          },
+          "evidence": {
+            "score": 4,
+            "note": "대부분의 인용이 판정을 직접 뒷받침한다. 다만 '커뮤니케이션 및 협업 조율'에서 exp-02를 근거 ID로 넣었는데, reasoning은 exp-02의 '팀장(4인)'이 근거로 보강하기 어렵다고 쓰고 있어 인용과 reasoning이 약간 어긋난다."
+          },
+          "actionability": {
+            "score": 5,
+            "note": "partial·none 4건(커뮤니케이션, 데이터 시각화, Tableau, 영어 회화)의 보완 방법이 모두 구체적이다. 조율 사례를 '충돌한 요청, 조율 기준, 합의' 순으로 정리하라고 했고, 공개 데이터와 Tableau Public으로 대시보드를 만들라고 했으며, OPIc 응시나 1분 영어 스피치도 제안했다."
+          },
+          "coverage": {
+            "score": 3,
+            "note": "'커뮤니케이션 및 협업 조율'에서 exp-04(스터디 12회 기획·진행, 신입 부원 15명 교육)를 근거로 쓰지 않았다. 협업·소통과 관련된 경험이지만 판정은 partial 그대로여서 결과는 달라지지 않는다."
+          },
+          "no_exaggeration": {
+            "score": 5,
+            "note": "경험에 적힌 수준 그대로 표현했다. 조율 경험은 구체성이 부족하다고 분명히 말했고, TOEIC도 회화의 직접 증거가 아니라고 선을 그었다. 수치(87%, 40%)와 역할도 원문과 일치한다. '대시보드', '수율 개선' 같은 공고 키워드는 입력된 요구 역량에서 확인되지 않지만, 지원자 경험을 부풀린 것은 아니다."
+          }
+        },
+        "error": null
+      },
+      {
+        "item_id": "posting_c_hyundai#3",
+        "pair": "posting_c_hyundai",
+        "run": 3,
+        "scores": {
+          "accuracy": {
+            "score": 5,
+            "note": "9개 요건의 판정이 모두 경험 내용과 맞다. 관련 전공(exp-01), Python·SQL·머신러닝 모델링(exp-02, exp-03), 정보처리기사(exp-05)는 strong이 적절하다. R은 none, 커뮤니케이션 능력과 영어 회화(TOEIC만 있고 회화 증빙 없음)는 partial이 적절하다."
+          },
+          "evidence": {
+            "score": 4,
+            "note": "인용 ID는 모두 판정을 직접 뒷받침한다. 다만 Python·머신러닝 모델링·커뮤니케이션 능력의 reasoning에 '이 회사의 차량 품질·결함 데이터 분석 직무', '유관 부서 협업을 핵심 키워드로 둔다'는 문장이 있는데, 입력된 요구 역량에는 없는 내용이라 확인할 수 없다. 이 때문에 한 단계 감점했다."
+          },
+          "actionability": {
+            "score": 5,
+            "note": "R, 커뮤니케이션 능력, 영어 회화의 보완 방법이 모두 구체적이다. R은 exp-02 전처리를 R로 재현한 노트북을 만들라고 했고, 커뮤니케이션 능력은 '충돌한 요청 → 조정 방식 → 양식 통일' 순서로 정리하라고 했으며, 영어 회화는 OPIc 응시와 1분 영어 자기소개 연습을 제시했다."
+          },
+          "coverage": {
+            "score": 4,
+            "note": "'데이터 분석 경험' 요건에서 skills에 '데이터 분석'이 있는 exp-04(데이터 분석 동아리)를 근거에서 뺐다. 판정은 strong 그대로라 영향은 사소하다. 나머지 요건에서는 관련 경험을 빠뜨리지 않았다."
+          },
+          "no_exaggeration": {
+            "score": 4,
+            "note": "경험 수치와 역할은 원문 그대로 인용했고 커뮤니케이션 능력 판정도 보수적이다. 다만 fit_summary가 선택 요건인 정보처리기사를 '필수 기술 요건' 충족처럼 묶어 말했고, '효과 검증'이라는 표현은 경험 DB에 없는 프레이밍이다."
+          }
+        },
+        "error": null
+      },
+      {
+        "item_id": "posting_b#3",
+        "pair": "posting_b",
+        "run": 3,
+        "scores": {
+          "accuracy": {
+            "score": 4,
+            "note": "대부분의 판정이 경험과 맞는다. 다만 '마케팅·광고·경영 관련 전공'을 산업공학으로 partial 처리한 것은 다소 후하다. reasoning도 인정 여부를 알 수 없다고 하므로 none에 가까울 수 있어, 한 단계 차이로 볼 여지가 있다."
+          },
+          "evidence": {
+            "score": 5,
+            "note": "인용한 exp-01, exp-02, exp-03, exp-04, exp-06이 모두 각 판정을 직접 뒷받침한다. reasoning에 인용된 actions와 results도 경험 DB 내용과 일치한다."
+          },
+          "actionability": {
+            "score": 4,
+            "note": "대부분 무엇을·어떻게 할지 구체적이다. 커뮤니케이션은 충돌 상황, 합의 과정, 결과를 정리하라고 하고, SNS는 2~4주 콘텐츠 캘린더와 지표 기록을 제시한다. 다만 '마케팅 기초 온라인 강의 수료'와 '마감이 가까운 공모전 참가'는 강의나 공모전을 특정하지 않아 다소 일반적이다."
+          },
+          "coverage": {
+            "score": 4,
+            "note": "exp-04(데이터 분석 동아리)를 '데이터 정리·분석 능력'의 근거로 쓰지 않았고, exp-02의 팀장 역할(4인)을 '커뮤니케이션'에서 다루지 않았다. 두 경우 모두 판정은 달라지지 않는 사소한 누락이다."
+          },
+          "no_exaggeration": {
+            "score": 5,
+            "note": "경험에 적힌 수준 그대로 표현했다. 87%, 40% 같은 수치도 정확히 인용했고, 영어 strong 판정에는 응시 시점과 말하기·쓰기 경험이 없다는 한계를 밝혔다. 조율 경험은 구체성이 부족하다며 partial로 둔 것도 적절하다."
+          }
+        },
+        "error": null
+      },
+      {
+        "item_id": "posting_a#4",
+        "pair": "posting_a",
+        "run": 4,
+        "scores": {
+          "accuracy": {
+            "score": 5,
+            "note": "9개 요건의 판정이 모두 경험 DB와 맞는다. 전공·Python·SQL·머신러닝·정보처리기사는 직접 근거가 있어 strong이 맞다. 커뮤니케이션은 '부서 간 요청 조율' 한 줄뿐이라 partial이 적절하다. 시각화와 Tableau는 기록이 없어 none이 맞다. 영어 회화는 TOEIC 점수만 있어 partial이 타당하다."
+          },
+          "evidence": {
+            "score": 5,
+            "note": "인용한 ID가 모두 판정을 직접 뒷받침하고 reasoning의 내용도 해당 경험의 actions·results와 일치한다. exp-01 학위, exp-02 Python·SQL·랜덤 포레스트, exp-03 SQL·부서 간 조율, exp-05 자격증, exp-06 TOEIC이 각각 맞게 쓰였다. none 판정은 인용 ID가 빈 배열이라 문제없다. 일부 reasoning이 입력에 없는 공고 키워드(대시보드, 수율 개선)를 언급하지만 경험 근거와는 무관하다."
+          },
+          "actionability": {
+            "score": 5,
+            "note": "partial·none 요건 4개(커뮤니케이션, 데이터 시각화, Tableau, 영어 회화)의 suggestion이 모두 구체적이다. 인턴 경험을 '요청 부서-요구 차이-조율 방식-합의 결과' 순으로 정리하라고 제안한다. matplotlib/seaborn 차트와 대시보드, Tableau Public 대시보드 1개, OPIc·TOEIC Speaking 응시처럼 무엇을 어떻게 할지 분명하다."
+          },
+          "coverage": {
+            "score": 3,
+            "note": "'커뮤니케이션 및 협업 조율'에서 exp-03만 인용하고 관련 경험을 빠뜨렸다. exp-02의 팀장(4인) 역할과 exp-04의 스터디 12회 기획·신입 15명 교육은 협업·소통 보완 소재가 될 수 있다. 다만 부서 간 조율은 아니어서 partial 판정은 바뀌지 않는다."
+          },
+          "no_exaggeration": {
+            "score": 5,
+            "note": "경험에 적힌 수준 그대로 표현했다. 커뮤니케이션은 조율의 구체성이 없다고 짚으며 과대평가하지 않았고, 87%와 40% 수치도 원문 그대로 인용했다. 학력 항목도 학위 자체를 증빙으로 쓰는 데 그쳤다."
+          }
+        },
+        "error": null
+      },
+      {
+        "item_id": "posting_c_hyundai#4",
+        "pair": "posting_c_hyundai",
+        "run": 4,
+        "scores": {
+          "accuracy": {
+            "score": 5,
+            "note": "9개 요건의 판정이 모두 경험 DB와 맞는다. R은 기록이 없어 none, 커뮤니케이션은 '부서 간 요청 조율'만 있고 과정이 없어 partial, 영어 회화는 TOEIC만 있어 partial로 적절하다."
+          },
+          "evidence": {
+            "score": 4,
+            "note": "인용 ID는 대체로 판정을 직접 뒷받침한다. 감점은 Python 요건이다. reasoning이 results의 87%와 40% 단축을 'Python 사용의 직접 증명'으로 들었는데, 실제 근거는 actions의 'Python(pandas)으로 전처리'다. 또 '공고 핵심 키워드'를 언급하지만 입력에는 그런 자료가 없다."
+          },
+          "actionability": {
+            "score": 5,
+            "note": "R(공개 데이터로 tidyverse EDA 결과물 제작), 커뮤니케이션(exp-03을 요청·차이·조율 방식·변화 순으로 재정리), 영어 회화(TOEIC Speaking·OPIc 응시, 프로젝트 영어 발표 연습, 취득일 명시)의 보완 방법이 모두 무엇을·어떻게 할지 구체적이다."
+          },
+          "coverage": {
+            "score": 4,
+            "note": "데이터 분석 경험 요건에서 skills에 '데이터 분석'이 있는 exp-04(데이터 분석 동아리)를 근거로 쓰지 않았다. 다만 exp-02가 이미 strong을 뒷받침하므로 판정은 달라지지 않는다."
+          },
+          "no_exaggeration": {
+            "score": 5,
+            "note": "경험에 적힌 수준 그대로 표현했다. 커뮤니케이션에서는 exp-02 팀장 역할과 exp-04 교육이 역할명·참여 사실 수준이라며 strong으로 올리지 않았고, 조율과 양식 통일의 인과도 단정하지 않았다."
+          }
+        },
+        "error": null
+      },
+      {
+        "item_id": "posting_b#4",
+        "pair": "posting_b",
+        "run": 4,
+        "scores": {
+          "accuracy": {
+            "score": 4,
+            "note": "대부분의 판정이 경험 내용과 맞다. Excel·데이터 정리·분석·영어는 strong, SNS·공모전·일본어는 none, 커뮤니케이션은 partial로 적절하다. 다만 '마케팅·광고·경영 관련 전공'은 산업공학 전공이어서 none에 가까운데 partial로 올렸다. 추정 수준이라고 단서를 달아 큰 어긋남은 아니라서 사소한 흠으로 본다."
+          },
+          "evidence": {
+            "score": 5,
+            "note": "인용 ID가 모두 판정을 직접 뒷받침하고 reasoning의 내용이 경험 DB와 일치한다. Excel은 exp-03의 엑셀·SQL 집계, 데이터 분석은 exp-02·exp-03, 영어는 exp-06(TOEIC 820)을 인용했다. 커뮤니케이션의 '부서 간 요청 조율'과 '신입 부원 15명 교육'도 실제 기록이다."
+          },
+          "actionability": {
+            "score": 5,
+            "note": "partial·none 요건(전공, 커뮤니케이션, SNS, 공모전, 일본어)의 suggestion이 모두 구체적이다. 예를 들어 조율 사례를 '충돌한 요청, 조율 방식, 바뀐 점' 순서로 정리하고, SNS 콘텐츠를 2~4주간 올려 지표를 정리하며, 공모전은 불량 예측 프로젝트를 경진대회 형식으로 정리하라고 제안한다."
+          },
+          "coverage": {
+            "score": 4,
+            "note": "커뮤니케이션 요건에서 exp-02의 '팀장 (4인)' 역할을 근거로 쓰지 않았고, 데이터 정리·분석 요건에서 exp-04(데이터 분석 동아리, skills에 '데이터 분석')도 인용하지 않았다. 다만 두 요건의 판정은 그대로여서 사소한 누락이다."
+          },
+          "no_exaggeration": {
+            "score": 5,
+            "note": "경험에 적힌 수치와 역할을 그대로 인용했고 부풀린 곳이 없다. 마케팅 성과 지표에 적용한 사례가 아니라는 한계, TOEIC 취득 시기와 실무 영어 사례가 없다는 한계도 스스로 밝혔다. 일부 reasoning이 공고의 '핵심 키워드' 강조를 언급하지만 경험 과장은 아니다."
+          }
+        },
+        "error": null
+      },
+      {
+        "item_id": "posting_a#5",
+        "pair": "posting_a",
+        "run": 5,
+        "scores": {
+          "accuracy": {
+            "score": 5,
+            "note": "9개 요건의 판정이 경험 DB와 모두 맞는다. 전공, Python, SQL, 머신러닝, 정보처리기사는 strong이 맞다. 시각화와 Tableau는 관련 기록이 없어 none이 맞다. 커뮤니케이션은 행동과 결과가 구체적이지 않아 partial이 적절하다. 영어 회화는 TOEIC 820만 있어 partial이 타당하다."
+          },
+          "evidence": {
+            "score": 4,
+            "note": "대부분의 인용이 판정을 직접 뒷받침한다. 다만 '커뮤니케이션 및 협업 조율'에서 exp-04(동아리 신입 교육)는 협업 조율과 거리가 있다. reasoning이 이를 '소통 경험일 수 있으나'라고 유보해 큰 감점은 아니다. 또 '시각화' reasoning이 입력된 공고 요건에 없는 '대시보드' 키워드를 언급한다."
+          },
+          "actionability": {
+            "score": 5,
+            "note": "partial·none인 커뮤니케이션, 시각화, Tableau, 영어 회화 4건 모두 보완 방법이 구체적이다. 조율 사례를 '어떤 부서가 어떤 요청을 했고 어떻게 정리했는지' 순서로 구체화하라고 안내한다. matplotlib/seaborn 시각화, Tableau Public 대시보드 1개, OPIc 응시나 영어 발표 녹음처럼 할 일이 분명하다."
+          },
+          "coverage": {
+            "score": 4,
+            "note": "'커뮤니케이션 및 협업 조율'의 근거 ID에서 exp-02의 '팀장 (4인)' 역할을 빠뜨렸다. suggestion에서 팀 조율 사례를 확인하라고만 언급한다. 판정은 달라지지 않는 사소한 누락이다. 그 외 요건의 근거는 빠짐없이 썼다."
+          },
+          "no_exaggeration": {
+            "score": 4,
+            "note": "경험의 수치와 역할은 원문대로 썼다(87%, 40% 단축, 12회 스터디 등). 다만 fit_summary가 정보처리기사를 '필수 요건'이라 표현했는데 공고상 우대(required: false)다. 조율 suggestion도 '충돌하는 부분을 정리해 양식 통일로 이어졌는지'라고 해서 경험에 없는 인과를 전제하는 면이 있다."
+          }
+        },
+        "error": null
+      },
+      {
+        "item_id": "posting_c_hyundai#5",
+        "pair": "posting_c_hyundai",
+        "run": 5,
+        "scores": {
+          "accuracy": {
+            "score": 5,
+            "note": "9개 요건의 판정이 경험 DB와 모두 맞다. 학위(exp-01), Python·SQL·머신러닝(exp-02, exp-03), 자격증(exp-05)은 strong이 적절하다. R은 기록이 없어 none이다. 커뮤니케이션은 구체성이 부족해 partial이다. 영어 회화는 TOEIC만 있어 partial로 볼 수 있다."
+          },
+          "evidence": {
+            "score": 4,
+            "note": "대부분의 인용이 판정을 직접 뒷받침한다. 감점 요인은 '커뮤니케이션 능력'에서 exp-02(팀장 역할명만 있음)와 exp-04(교육)를 인용한 점이다. reasoning이 이 근거들의 약함을 스스로 인정했으므로 사소한 흠으로 본다. '데이터 분석 경험'과 '머신러닝 모델링'의 reasoning에는 입력에 없는 회사·공고 방향(결함·원인 분석, 유관 부서 협업이 핵심 키워드)이 들어 있다. 다만 경험 내용을 왜곡하지는 않았다."
+          },
+          "actionability": {
+            "score": 5,
+            "note": "partial·none인 R, 커뮤니케이션 능력, 영어 회화 모두 보완 방법이 구체적이다. R은 exp-02형 분석을 R로 재현해 포트폴리오에 덧붙이는 것, 커뮤니케이션은 어떤 부서와 무엇을 두고 의견이 달랐고 어떻게 합의했는지를 순서대로 정리하는 것, 영어 회화는 TOEIC Speaking·OPIc 응시와 프로젝트를 영어로 설명하는 연습이다."
+          },
+          "coverage": {
+            "score": 4,
+            "note": "'데이터 분석 경험'에서 skills에 '데이터 분석'이 있는 exp-04(데이터 분석 동아리)를 근거로 쓰지 않았다. 다만 성과 기록이 없는 활동이고 판정(strong)은 달라지지 않으므로 사소한 누락이다. 나머지 요건에서는 관련 경험을 빠뜨리지 않았다."
+          },
+          "no_exaggeration": {
+            "score": 5,
+            "note": "경험의 수치와 역할을 경험 DB에 적힌 그대로 인용했다(정확도 87%, 탐지 시간 40% 단축, 팀장, 스터디 12회). exp-03의 조율은 성과로 단정하기 어렵다고 낮춰 표현했고, TOEIC은 회화를 직접 증명하지 못한다고 명시했다. 경험을 부풀린 곳은 없다."
+          }
+        },
+        "error": null
+      },
+      {
+        "item_id": "posting_b#5",
+        "pair": "posting_b",
+        "run": 5,
+        "scores": {
+          "accuracy": {
+            "score": 5,
+            "note": "모든 요건의 판정이 경험 내용과 맞다. Excel·데이터 정리·분석·영어는 exp-02, exp-03, exp-06의 기록으로 strong이 타당하고, SNS·공모전·일본어는 실제로 기록이 없어 none이 맞다. '마케팅·광고·경영 관련 전공'은 산업공학이라 partial이 다소 후한 판정일 수 있지만 reasoning에서 한계를 분명히 밝혔다."
+          },
+          "evidence": {
+            "score": 5,
+            "note": "인용 ID가 모두 판정을 직접 뒷받침한다. exp-01은 전공, exp-03은 엑셀 집계와 리포트 자동화, exp-02는 pandas·SQL·모델 결과, exp-06은 TOEIC 820, exp-03·exp-04는 조율과 교육 행동을 근거로 한다. reasoning의 내용도 인용한 경험에 실제로 있는 것이다."
+          },
+          "actionability": {
+            "score": 4,
+            "note": "대부분의 보완 방법이 구체적이다. 커뮤니케이션은 조율 대상·이견·합의 방식·결과 순서로 정리하라고 했고, SNS는 4주 운영과 지표 정리를 제시했다. 다만 '공모전 수상 경력'은 '마감이 가까운 공모전에 참여해 결과물을 만든다'는 수준으로 다소 일반적이어서 한 단계 감점했다."
+          },
+          "coverage": {
+            "score": 4,
+            "note": "판정이 달라질 정도의 누락은 없다. 다만 '데이터 정리·분석 능력'에서 skills에 '데이터 분석'이 있는 exp-04(데이터 분석 동아리)를 근거로 쓰지 않았고, '커뮤니케이션'에서 exp-02의 팀장(4인) 역할도 언급하지 않았다."
+          },
+          "no_exaggeration": {
+            "score": 5,
+            "note": "경험을 경험 DB에 적힌 수준 그대로 표현했다. 커뮤니케이션은 조율의 구체성이 없다는 이유로 partial로 낮췄고, 데이터 경험도 제조·물류 데이터이지 마케팅 데이터가 아니라고 한정했다. 성과 수치도 입력 값과 일치한다."
+          }
+        },
+        "error": null
+      }
+    ],
+    "input_tokens": 107605,
+    "output_tokens": 37732,
+    "outputs_file": "2026-12-16_gap_consistency_outputs_e.json",
+    "cost_usd": 0.5925,
+    "run_context": {
+      "git": {
+        "commit": "87b62770c90a2818fe626cadb3b6d417cbbc4e44",
+        "dirty": false
+      },
+      "prompt_sha256": {
+        "prompts/analysis/company_snapshot.md": "29ef51e7ebb63c9bf220df3c17768275dc19748f4f97a5222c520c74faad5567",
+        "prompts/analysis/experience_extractor.md": "de5da76e464c3488b86fac8e5ad3373b7a306c4f9678f5340b88e15ce422ee36",
+        "prompts/analysis/finance_sql.md": "226f45fda93e5a266deed2105ccd29966b0f03a48c1d245361d2ac9ed7341fe9",
+        "prompts/analysis/gap_analyzer.md": "49e5b1463a942291a94623b6331eede5f772908a6cc62b194ece079ed00c809b",
+        "prompts/analysis/key_summary.md": "8d66d8c6767bffa07509e97fe5ed5ccfc20630e42285e83c808fc4847b9bc333",
+        "prompts/analysis/posting_parser.md": "c8aa74aacc7f4ea6af83274b78e55a3e32dd6940045226857aa9ee7b890bc623",
+        "prompts/analysis/risk_analyzer.md": "480f3b3b13cb4c4b8b9bbdd868abee0f1b5bd8b1bdf1bad624466be3c6407029",
+        "prompts/documents/essay_reviewer.md": "549bda78343b7dafa70b586dd69fbd2824646685914aa355df40a37405d747b3",
+        "prompts/documents/material_matcher.md": "ab7bc62b99a79fc45b603c06a2203dd31b68a504dfc15022be230b8e7742e066",
+        "prompts/documents/outline_designer.md": "b9fd63a6847582d3182f1bcf9ebcd96937fa6de76dc01aa5c3a1e4557ea95fb9",
+        "prompts/documents/question_interpreter.md": "311cfb28bdeb0bf3db4aa4cb7c2e49a16977bb0ae81a8fd2e319df936e66d6c8",
+        "prompts/interview/answer_reviewer.md": "17aae767bc4e99f32e7eaa2533539dce5dc80397e378346c0ca2968871221660",
+        "prompts/interview/mock_interviewer.md": "31a5a0a4d8ec8517144090503e6b60acd8e6512b93f7749a183c9e03ea81cc78",
+        "prompts/interview/question_generator.md": "7a7ed1301b50ea5d7eb6348514cb568b28c7dd10b6d544eb47cf8b4128d2abd5",
+        "prompts/README.md": "d942dac653a352a0ab82c443b18e4f86bd9fb14c01db2d857824c432ebde29f2",
+        "prompts/shared/guardrails.md": "5dc652956dd9a30e018cf178a2ae92b14a10cabd125e2c34cc22a9a37df23ab9",
+        "prompts/shared/judge_gap.md": "fead9b42572bc291dd2910c7eb9fd420346271a4e72aa9ec7d9295efb6412c03",
+        "prompts/shared/judge_groundedness.md": "2e69ee2292701aec1603781be37a186b98d53af09bbdc545690939571cb84324",
+        "prompts/shared/judge_review.md": "8d362d472fe1e18dd12426f7365bf5a67b70c3fdb13daf3c56d9587253711dd7",
+        "prompts/shared/judge_review_flags.md": "b1bb85ec13718067ee719510d45f232dab69f21e8b6e7b6614aa9f2f76e00130"
+      },
+      "model": "claude-sonnet-5-5",
+      "judge_effort": "high"
+    }
+  },
+  "notes": [
+    "judge는 생성과 같은 모델이다(자기 출력 채점 편향 가능). 사람 채점과의 상관을 확인하기 전이라 **비보정 참고값**이다(파일럿은 사람 채점 3건이라 확인 불가).",
+    "failures에는 judge 오류와 3점 이하 축(감점 이유)을 담았다.",
+    "NA(해당 없는 축)는 평균에서 제외했고 축별 건수는 na_* 지표에 있다. 전체 평균은 항목별 평균(NA 제외)의 평균이다.",
+    "루브릭은 data/eval/rubrics.md의 E6 구간이다. 결과를 본 뒤 바꾸지 않는다."
+  ]
+}

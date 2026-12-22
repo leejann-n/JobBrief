@@ -1,0 +1,163 @@
+{
+  "files": [
+    {
+      "name": "2026-12-22_e4_new1_items.json",
+      "raw_sha256": "6ca72f6cd67c29d16d5d557e82d7f8cc790da07a0f20d2ed4847068da6e2b7bf",
+      "committed_sha256": "d46890607aeb745f28fa15bc4b64c581c9f7e7a2e459d369865e966139b10c23"
+    },
+    {
+      "name": "2026-12-22_e4_new1_result.json",
+      "raw_sha256": "ae8d5b1d3087b4d967ae602f8762b4bf4852a0b754ba630fc7d693c48f448c20",
+      "committed_sha256": "a97bd638bdea8bf9ec602c4073cc7bca84d917d078033616beca0948845ad17d"
+    },
+    {
+      "name": "2026-12-22_e4_new1_risks_00126380.json",
+      "raw_sha256": "8b800921fb633f5f922b648c7333cf738f58fbc1f660166be3c45f7f53eb3d1f",
+      "committed_sha256": "85fad3c0b3f1763eafac99f1ccde8ccc2480ec1230faa5bf392a49f303802d0d"
+    },
+    {
+      "name": "2026-12-22_e4_new1_risks_00164742.json",
+      "raw_sha256": "9dc9a428a1619c51cb634a47d5e3c0049f10a0876c6394e06f12ac38da1e0666",
+      "committed_sha256": "26ec632077101eeee8bd6582b6cb5782e89d08461a09fb3b339c59cfd65731ed"
+    },
+    {
+      "name": "2026-12-22_e4_new1_risks_00382199.json",
+      "raw_sha256": "429e305134a19f6751636f88594c209738659217127e5cdc065027f8e1dfa311",
+      "committed_sha256": "0542ae4383fc764e43217810ca0d4b844a4ecfbcde320982a8ade27a5fc385b3"
+    },
+    {
+      "name": "2026-12-22_e4_new1_risks_00872984.json",
+      "raw_sha256": "63b688824309525771a02b5c6ee6f2c77e5c69d867b5e8f9a3d7bc6d8246ed5b",
+      "committed_sha256": "dda48275150e530060261a7c2fa34e08d0a6c22e83c34e042f0effcdddfa099c"
+    },
+    {
+      "name": "2026-12-22_e4_new2_items.json",
+      "raw_sha256": "0cb3e560e7b5e559c668835ce13dee488fad4fdb033256db81bf7c06fb0f8fa6",
+      "committed_sha256": "0cb3e560e7b5e559c668835ce13dee488fad4fdb033256db81bf7c06fb0f8fa6"
+    },
+    {
+      "name": "2026-12-22_e4_new2_result.json",
+      "raw_sha256": "73441ced5e20170b69f9fb6bffe62acb028fe5d85a2d26b8bc8d49f9b012fd2a",
+      "committed_sha256": "421622ba84f769593b330edbed345e9ded01dbebc3825904991e6970d38915a1"
+    },
+    {
+      "name": "2026-12-22_e4_new2_risks_00126380.json",
+      "raw_sha256": "0a234998d5f04943a2ac8d4e8c4aeb6b9bfe4d1b6dd9cc16a12d0aad52c0972a",
+      "committed_sha256": "a3a0d4d9c459436e06892d6b280725f06e473145628876b77dc25d8e8964bdc5"
+    },
+    {
+      "name": "2026-12-22_e4_new2_risks_00164742.json",
+      "raw_sha256": "8447228ad46e9cf90cc0ffca892b5b4b82ea833e6cc09ef76b931559b234cffb",
+      "committed_sha256": "a90f8a51f668db19cc0c15d97c918f21c3109a07132c4f05599a4d54a911f42d"
+    },
+    {
+      "name": "2026-12-22_e4_new2_risks_00382199.json",
+      "raw_sha256": "83b4e9fc1191999ce61fe5d80d662fabc86e882e31d41186ebf2fa51500961db",
+      "committed_sha256": "f777486ab24dae75f6f4ebe27cddc1d94e45d388b79060de78f0527d8fddb5af"
+    },
+    {
+      "name": "2026-12-22_e4_new2_risks_00872984.json",
+      "raw_sha256": "a25dda3cec569c3d54ea9817b4ccdc7a52e3ec7a2306da4cda1392d7b04acd55",
+      "committed_sha256": "91b8c90498262ef24b30fa9bde0fd9af3b3c8384544a6eb9815200a9e54fe89d"
+    },
+    {
+      "name": "2026-12-22_e4_new3_items.json",
+      "raw_sha256": "3e48c818b1dd86afb2781da7773a835cd8b2b8846dc63e35350473c1b58d2cab",
+      "committed_sha256": "a7b1aa92a22809cd73b41f1095e84925d53833207de292177fd63c1d1372cc3d"
+    },
+    {
+      "name": "2026-12-22_e4_new3_result.json",
+      "raw_sha256": "656962e18ca002174552e2f5b62c7fe4e44f706da77628feb1fa96bb73a7e946",
+      "committed_sha256": "e62bbac6fb6abb65e2e6c91d5276bdb734d9c17e15d576150828c519c07af109"
+    },
+    {
+      "name": "2026-12-22_e4_new3_risks_00126380.json",
+      "raw_sha256": "b3384afbaa73ae517589c98e0c1c406f05eb23f39fad487c9b039127287bbe0e",
+      "committed_sha256": "b4de0b78e5d30879c252e3f287e741638ebed1018bf3816399ec93ba3dc72d1c"
+    },
+    {
+      "name": "2026-12-22_e4_new3_risks_00164742.json",
+      "raw_sha256": "53454d6a253e4d38d0bfceb02eeb5eca1afd837914593eccbd4fdfb07f20c28b",
+      "committed_sha256": "16b6b136192078dc8ed93f8b226f9f3fc6f8bf5875518563997a4d0fc9e83189"
+    },
+    {
+      "name": "2026-12-22_e4_new3_risks_00382199.json",
+      "raw_sha256": "70039286336c4c2d559ad7521ca923fcaad5e1d689f719d4fb28af87a78f82a7",
+      "committed_sha256": "12261103f16505f5f07657b631c3a0990e9bb1aaa4f268be6dbf51008cebb8fd"
+    },
+    {
+      "name": "2026-12-22_e4_new3_risks_00872984.json",
+      "raw_sha256": "0b1504ea98699bafa3ba770b6d5eff51251ff77641fbaf3e61a64572982e444c",
+      "committed_sha256": "d4c4cc894f956facddafdcf3f807e4bb78d6519cfa54204a35dc69b5878469f3"
+    },
+    {
+      "name": "2026-12-22_e4_new4_items.json",
+      "raw_sha256": "acdc12524ad73ffb59d7a8e48b29dfed696518357ac8b2605442396019c767bd",
+      "committed_sha256": "c359ce06e547c36d5c29fc3d9ce588b2ae4579df9bab3fe44ca89b3f42c3c4ef"
+    },
+    {
+      "name": "2026-12-22_e4_new4_result.json",
+      "raw_sha256": "560903d1f72d8315543b0092745b1596586b544ab8d9f3ae50baa67a4ae38225",
+      "committed_sha256": "c51adc5af578fc3b3a082a96139c0c0b61c76a002059232644abb2301cc31451"
+    },
+    {
+      "name": "2026-12-22_e4_new4_risks_00126380.json",
+      "raw_sha256": "fac1be7b4c5f7be62eaed5088aa21cee4f46eba871d1960a3a0d9179986896ab",
+      "committed_sha256": "333326bb1cb3a4879109a15d01ae7fde8193df363add479c9e3ec59383ed6b16"
+    },
+    {
+      "name": "2026-12-22_e4_new4_risks_00164742.json",
+      "raw_sha256": "4eb43227e979f26f410ddae2501e7eea789f4ed15c55c3c99765f9f84fb30b8f",
+      "committed_sha256": "6636efce49bc416e89d126712c31d348429f725fa561faba113906417768592b"
+    },
+    {
+      "name": "2026-12-22_e4_new4_risks_00382199.json",
+      "raw_sha256": "60dd83f5ffc1069440c299f30fddc46cfae2c069f8cb6d455e3d215519733385",
+      "committed_sha256": "0b68a05813082f22ace2814d04187dbb06b1623d0c0a8577421a4c009341497e"
+    },
+    {
+      "name": "2026-12-22_e4_new4_risks_00872984.json",
+      "raw_sha256": "5b1a47ff5aa4ca11f98c71e57638d285d75e8283342676e8ec1246283559c43f",
+      "committed_sha256": "fdc151284567d8f43aeac5867633e990b6d7b0e9bcc5b3421d0316a6f3cecdf1"
+    },
+    {
+      "name": "2026-12-22_e4_rejudge2_items.json",
+      "raw_sha256": "d7d7d97bab25a6fddee97bd30c26faff9f7f5058cb8f6a6380cce83a0d36a74b",
+      "committed_sha256": "ee904785d43c1d296e1256822fcfc1bab035181f15aae4a86487316df7a07224"
+    },
+    {
+      "name": "2026-12-22_e4_rejudge2_result.json",
+      "raw_sha256": "54202b91e0b6b9fe24cd8b0106fdcd9673cf281c79759b7dd67e20531f9b3cdb",
+      "committed_sha256": "7d010477177b962740db8b20bb36d1b45dee9b3dab62b96f93e8aa00a0bdca1a"
+    },
+    {
+      "name": "2026-12-22_e4_rejudge3_items.json",
+      "raw_sha256": "baa47e84b5c876d6c312f0398b223689954ee8c8c4bd5818acd0d5b60894744e",
+      "committed_sha256": "8a1fdb389db34dd893eca5b9a5aed4b3995bb6e76a20c4c0c6c4afaae8bfb158"
+    },
+    {
+      "name": "2026-12-22_e4_rejudge3_result.json",
+      "raw_sha256": "b09a198fd22e8410c4ce72452fd599f67ab705d5dfaee53d2fbebb4983c05627",
+      "committed_sha256": "35f3e30b1bb8ab39985b0d125785737b69d6e6e03e8551bbb08ec428e8d76a15"
+    },
+    {
+      "name": "2026-12-22_e6_judge2_result.json",
+      "raw_sha256": "14e90016faf0f76083dfeaab2203075073d21702b54dc0bc8f702e0f65f234e5",
+      "committed_sha256": "69707fca649696f0931799c34d01c9c1b69b2258d3588c89015c36da03d4a1ab"
+    },
+    {
+      "name": "2026-12-22_e6_judge3_result.json",
+      "raw_sha256": "20ce9efd0a28d4dc0f4c9c2e7630408feaf2e83d770db18f507dc35bb0d6d894",
+      "committed_sha256": "39b9e882387fe834b9abf8d43b7566ce3fcbfcc2e12a8927c476c5638772815e"
+    },
+    {
+      "name": "2026-12-22_e6_judge4_result.json",
+      "raw_sha256": "b4dfc73cc191cdbd80baa156e3d21ae79bb0dcf425498de2a9df6b5cb6d35cd2",
+      "committed_sha256": "61c93e261d587cf5f543e36e5e64fbdc79b83af076b7ad95678bde733b6e9917"
+    }
+  ],
+  "shortened_spans": 8,
+  "stripped_keys": 318,
+  "limit_chars": 70,
+  "snippet_max_chars": 200
+}

@@ -1,0 +1,224 @@
+{
+  "analysis": {
+    "risks": [
+      {
+        "title": "DRAM 시장점유율 하락",
+        "description": "보고서 기준 DRAM 금액 기준 점유율은 2023년 42.2%, 2024년 41.5%, 2025년 34.0%로 줄었습니다(DRAMeXchange 자료). 같은 보고서는 2026년에도 AI 수요 강세를 예상하지만, 점유율 흐름은 메모리 사업에서 경쟁 구도가 달라지고 있음을 보여줍니다.",
+        "relevance_to_job": null,
+        "category": "business",
+        "citations": [
+          {
+            "source_type": "business_report",
+            "title": "II. 사업의 내용 > 7. 기타 참고사항 > 다. 사업부문별 현황 > (국내외 시장여건 등)",
+            "ref": "20260310002820:6:16",
+            "date": "2026-03-10"
+          }
+        ]
+      },
+      {
+        "title": "Mature 파운드리 가격 경쟁",
+        "description": "2025년 Foundry 시장에서 AI·HPC용 선단 공정 수요는 좋았지만, Mature 공정은 중국을 중심으로 가격 경쟁이 심해져 성장이 정체되었다고 밝혔습니다. 회사는 Mature 노드의 가격 경쟁이 계속될 것으로 보고, 고수익 제품 비중을 늘려 수익성을 개선할 계획입니다.",
+        "relevance_to_job": null,
+        "category": "business",
+        "citations": [
+          {
+            "source_type": "business_report",
+            "title": "II. 사업의 내용 > 7. 기타 참고사항 > 다. 사업부문별 현황 > (국내외 시장여건 등)",
+            "ref": "20260310002820:6:16",
+            "date": "2026-03-10"
+          },
+          {
+            "source_type": "business_report",
+            "title": "IV. 이사의 경영진단 및 분석의견 > 3. 재무상태 및 영업실적 > 나. 영업실적 > (DS 부문)",
+            "ref": "20260310002820:9:10",
+            "date": "2026-03-10"
+          }
+        ]
+      },
+      {
+        "title": "완제품 가격 하락·부품가 상승",
+        "description": "2025년 TV 평균 판매가격은 전년 대비 약 5%, 스마트폰은 약 3%, 스마트폰용 OLED 패널은 약 6% 하락했습니다. 반면 모바일AP 솔루션 가격은 약 4%, 강화유리용 Cover Glass 가격은 약 12% 올랐습니다. 회사는 2026년 스마트폰 시장이 주요 부품 가격 상승 부담으로 2025년 12.5억대에서 11.9억대로 줄 것으로 전망합니다.",
+        "relevance_to_job": null,
+        "category": "business",
+        "citations": [
+          {
+            "source_type": "business_report",
+            "title": "II. 사업의 내용 > 2. 주요 제품 및 서비스 > 나. 주요 제품 등의 가격 변동 현황",
+            "ref": "20260310002820:1:1",
+            "date": "2026-03-10"
+          },
+          {
+            "source_type": "business_report",
+            "title": "II. 사업의 내용 > 3. 원재료 및 생산설비 > 가. 주요 원재료 현황",
+            "ref": "20260310002820:2:2",
+            "date": "2026-03-10"
+          },
+          {
+            "source_type": "business_report",
+            "title": "II. 사업의 내용 > 7. 기타 참고사항 > 다. 사업부문별 현황 > (국내외 시장여건 등)",
+            "ref": "20260310002820:6:8",
+            "date": "2026-03-10"
+          }
+        ]
+      },
+      {
+        "title": "소송·규제기관 제재 리스크",
+        "description": "회사는 정상적인 영업과정에서 소송, 분쟁, 규제기관 조사를 진행 중이라고 밝혔습니다. 경영진은 그 결과가 재무상태에 중요한 영향을 주지 않을 것으로 판단하지만, 자원 유출의 금액과 시기는 불확실하다고 했습니다. 2025년에는 종속회사 Harman이 미국 법무부로부터 허위청구법 관련 벌금 USD 11.8M을, 미국 해외자산통제국으로부터 대이란 제재 관련 과태료 USD 1.5M을 부과받았습니다.",
+        "relevance_to_job": null,
+        "category": "business",
+        "citations": [
+          {
+            "source_type": "business_report",
+            "title": "XI. 그 밖에 투자자 보호를 위하여 필요한 사항 > 2. 우발부채 등에 관한 사항 > 가. 중요한 소송사건등",
+            "ref": "20260310002820:14:0",
+            "date": "2026-03-10"
+          },
+          {
+            "source_type": "business_report",
+            "title": "XI. 그 밖에 투자자 보호를 위하여 필요한 사항 > 3. 제재 등과 관련된 사항 > 가. 수사ㆍ사법기관의 제재현황",
+            "ref": "20260310002820:15:0",
+            "date": "2026-03-10"
+          },
+          {
+            "source_type": "business_report",
+            "title": "XI. 그 밖에 투자자 보호를 위하여 필요한 사항 > 3. 제재 등과 관련된 사항 > 나. 행정기관의 제재현황 > (2) 기타 행정ㆍ공공기관(금융감독ㆍ과세 당국 등 포함)의 제재현황",
+            "ref": "20260310002820:15:4",
+            "date": "2026-03-10"
+          }
+        ]
+      },
+      {
+        "title": "USD·EUR 환율변동 위험",
+        "description": "회사는 글로벌 영업으로 USD, EUR 등 외화에 노출되어 있습니다. 보고기간종료일 기준 환율이 5% 변동하면 당기손익(법인세효과 반영 전)에 USD는 약 4,351억 원, EUR는 약 623억 원의 영향이 있습니다. 회사는 통화 일치와 선물환 등으로 위험을 줄이지만 완전히 제거하지는 못할 수 있다고 밝혔습니다.",
+        "relevance_to_job": null,
+        "category": "financial",
+        "citations": [
+          {
+            "source_type": "business_report",
+            "title": "II. 사업의 내용 > 5. 위험관리 및 파생거래 > 나. 주요 재무위험관리 > (1) 시장위험",
+            "ref": "20260310002820:4:1",
+            "date": "2026-03-10"
+          }
+        ]
+      },
+      {
+        "title": "대규모 투자에 따른 유동성 관리",
+        "description": "회사는 대규모 투자가 많은 사업 특성상 적정 유동성 유지가 매우 중요하다고 밝혔습니다. 주요 유동성 수요는 생산·연구개발 투자, 운전자본, 배당 등입니다. 보고기간종료일 기준 금융부채 중 3개월 이내 만기분은 약 64조 2,131억 원이며, Moody's Aa2와 S&P AA-의 투자적격등급으로 필요 시 자본시장 조달이 가능하다고 설명합니다.",
+        "relevance_to_job": null,
+        "category": "financial",
+        "citations": [
+          {
+            "source_type": "business_report",
+            "title": "II. 사업의 내용 > 5. 위험관리 및 파생거래 > 나. 주요 재무위험관리 > (3) 유동성위험",
+            "ref": "20260310002820:4:4",
+            "date": "2026-03-10"
+          }
+        ]
+      }
+    ],
+    "business_direction": [
+      {
+        "title": "AI 서버향 메모리 집중",
+        "description": "회사는 NAND에서 고용량 서버 SSD 수요 확대에 집중하고, PCIe Gen6 서버 시장 확산에 맞춰 V9 고성능 제품으로 시장을 주도할 계획입니다. 2026년에는 서버용 고성능 HBM4 시장이 본격화되고 서버향 DRAM의 고용량화가 빨라질 것으로 전망합니다.",
+        "relevance_to_job": null,
+        "category": "business",
+        "citations": [
+          {
+            "source_type": "business_report",
+            "title": "IV. 이사의 경영진단 및 분석의견 > 3. 재무상태 및 영업실적 > 나. 영업실적 > (DS 부문)",
+            "ref": "20260310002820:9:10",
+            "date": "2026-03-10"
+          },
+          {
+            "source_type": "business_report",
+            "title": "II. 사업의 내용 > 7. 기타 참고사항 > 다. 사업부문별 현황 > (국내외 시장여건 등)",
+            "ref": "20260310002820:6:16",
+            "date": "2026-03-10"
+          }
+        ]
+      },
+      {
+        "title": "파운드리 선단 공정 경쟁력",
+        "description": "2나노는 1세대 제품 양산 이후 공정 안정화에 집중하면서 2026년 하반기 후속 공정 양산을 위해 개발 중입니다. 4나노는 안정적인 수율을 바탕으로 HBM4 Base-Die 제품 양산을 시작했습니다. Mature 노드는 Specialty 공정 기술 확보와 고객 수주 다변화로 수익성을 높일 계획입니다.",
+        "relevance_to_job": null,
+        "category": "business",
+        "citations": [
+          {
+            "source_type": "business_report",
+            "title": "II. 사업의 내용 > 7. 기타 참고사항 > 다. 사업부문별 현황 > (영업의 개황 등)",
+            "ref": "20260310002820:6:18",
+            "date": "2026-03-10"
+          },
+          {
+            "source_type": "business_report",
+            "title": "IV. 이사의 경영진단 및 분석의견 > 3. 재무상태 및 영업실적 > 나. 영업실적 > (DS 부문)",
+            "ref": "20260310002820:9:10",
+            "date": "2026-03-10"
+          }
+        ]
+      },
+      {
+        "title": "반도체 중심 대규모 시설투자",
+        "description": "2025년 시설투자는 DS 부문과 SDC 등의 첨단공정 증설·전환과 인프라 투자를 중심으로 52.7조원이 집행되었습니다. 이 중 DS 부문 투자액은 약 47조 4,764억 원입니다. 회사는 메모리 차세대 기술 경쟁력 강화와 시스템 반도체 Advanced 노드 CAPA 확보를 위한 투자를 계속하면서, 투자 효율성 제고에도 집중할 계획입니다.",
+        "relevance_to_job": null,
+        "category": "business",
+        "citations": [
+          {
+            "source_type": "business_report",
+            "title": "II. 사업의 내용 > 3. 원재료 및 생산설비 > 라. 생산설비 및 투자 현황 등",
+            "ref": "20260310002820:2:11",
+            "date": "2026-03-10"
+          }
+        ]
+      },
+      {
+        "title": "연구개발 투자 지속 확대",
+        "description": "2025년 연구개발비용 총계는 37조 7,548억원으로 매출액 대비 11.3%이며, 전년의 35조 215억 원 수준(11.6%)보다 금액이 늘었습니다. 연구개발 조직은 상품화 기술(1~2년), 중장기 기술(3~5년), 미래 핵심 요소 기술(SAIT)의 3단계로 운영합니다.",
+        "relevance_to_job": null,
+        "category": "business",
+        "citations": [
+          {
+            "source_type": "business_report",
+            "title": "II. 사업의 내용 > 6. 주요계약 및 연구개발활동 > 나. 연구개발활동의 개요 및 연구개발비용",
+            "ref": "20260310002820:5:1",
+            "date": "2026-03-10"
+          },
+          {
+            "source_type": "business_report",
+            "title": "II. 사업의 내용 > 6. 주요계약 및 연구개발활동 > 다. 연구개발 조직 및 운영",
+            "ref": "20260310002820:5:2",
+            "date": "2026-03-10"
+          }
+        ]
+      },
+      {
+        "title": "AI 기능 중심 DX 제품 강화",
+        "description": "2025년 DX 부문은 Galaxy Z Fold7·Flip7, TriFold, Galaxy XR 등 신제품을 출시했습니다. TV는 NQ5 SI Gen3 Processor로 AI 기능을 강화했고, 냉장고에는 Bixby LLM과 AI Vision Inside 2.0 등을 적용했습니다. 회사의 판매전략은 프리미엄 제품 중심의 시장 우위 강화입니다.",
+        "relevance_to_job": null,
+        "category": "business",
+        "citations": [
+          {
+            "source_type": "business_report",
+            "title": "II. 사업의 내용 > 6. 주요계약 및 연구개발활동 > 라. 연구개발실적",
+            "ref": "20260310002820:5:3",
+            "date": "2026-03-10"
+          },
+          {
+            "source_type": "business_report",
+            "title": "II. 사업의 내용 > 4. 매출 및 수주상황 > 다. 판매방법 및 조건 > (2) 해외",
+            "ref": "20260310002820:3:4",
+            "date": "2026-03-10"
+          }
+        ]
+      }
+    ],
+    "available": true,
+    "report_year": 2025
+  },
+  "stats": {
+    "raw_items": 11,
+    "dropped_no_chunk_ids": 0,
+    "dropped_unknown_ids": 0,
+    "dropped_empty_text": 0
+  }
+}

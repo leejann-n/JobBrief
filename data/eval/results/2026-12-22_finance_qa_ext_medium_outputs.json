@@ -1,0 +1,3584 @@
+[
+  [
+    {
+      "id": "e01",
+      "type": "single",
+      "question": "KB금융 작년 영업이익 얼마야?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.operating_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00688996' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "KB금융지주",
+          2025,
+          8517711000000
+        ]
+      ],
+      "sentence": "KB금융지주 · 2025: 영업이익 8.52조 원",
+      "seconds": 2.34,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4786,
+        "output_tokens": 197,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e02",
+      "type": "single",
+      "question": "신한지주의 2025년 당기순이익 좀 확인해줘",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.net_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00382199' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "신한금융지주회사",
+          2025,
+          5084519000000
+        ]
+      ],
+      "sentence": "신한금융지주회사 · 2025: 당기순이익 5.08조 원",
+      "seconds": 1.66,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4793,
+        "output_tokens": 196,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e03",
+      "type": "single",
+      "question": "삼성생명 지배주주 순이익 작년에 얼마였어?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.net_income_owners FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00126256' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "삼성생명보험",
+          2025,
+          2302837000000
+        ]
+      ],
+      "sentence": "삼성생명보험 · 2025: 지배주주 순이익 2.30조 원",
+      "seconds": 1.77,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4794,
+        "output_tokens": 205,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e04",
+      "type": "single",
+      "question": "삼성생명 부채총계 숫자만 줘",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.total_liabilities FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00126256' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "삼성생명보험",
+          2025,
+          285850383000000
+        ]
+      ],
+      "sentence": "삼성생명보험 · 2025: 부채총계 285.85조 원",
+      "seconds": 1.66,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4787,
+        "output_tokens": 201,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e05",
+      "type": "single",
+      "question": "현대차 2025 매출액",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.revenue, k.revenue_label FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00164742' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "현대자동차",
+          2025,
+          186254472000000,
+          "매출액"
+        ]
+      ],
+      "sentence": "현대자동차 · 2025 · 매출액: 매출 186.25조 원",
+      "seconds": 1.93,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4779,
+        "output_tokens": 231,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e06",
+      "type": "single",
+      "question": "이마트 작년 영업이익이 궁금해요",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.operating_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00872984' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "이마트",
+          2025,
+          322541170250
+        ]
+      ],
+      "sentence": "이마트 · 2025: 영업이익 3,225억 원",
+      "seconds": 1.93,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4787,
+        "output_tokens": 197,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e07",
+      "type": "single",
+      "question": "셀트리온 당기순이익 2025년 기준으로",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.net_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00413046' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "셀트리온",
+          2025,
+          1031483789240
+        ]
+      ],
+      "sentence": "셀트리온 · 2025: 당기순이익 1.03조 원",
+      "seconds": 1.77,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4789,
+        "output_tokens": 196,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e08",
+      "type": "single",
+      "question": "한화 지배주주 순이익은 얼마였지?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.net_income_owners FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00160588' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "한화",
+          2025,
+          372479000000
+        ]
+      ],
+      "sentence": "한화 · 2025: 지배주주 순이익 3,725억 원",
+      "seconds": 1.85,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4788,
+        "output_tokens": 205,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e09",
+      "type": "single",
+      "question": "카카오 작년에 매출 얼마 찍었어?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.revenue, k.revenue_label FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00258801' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "카카오",
+          2025,
+          8099147815086,
+          "영업수익"
+        ]
+      ],
+      "sentence": "카카오 · 2025 · 영업수익: 매출 8.10조 원",
+      "seconds": 1.89,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4789,
+        "output_tokens": 231,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e10",
+      "type": "single",
+      "question": "한화 자본총계는?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.total_equity FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00160588' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "한화",
+          2025,
+          48435327000000
+        ]
+      ],
+      "sentence": "한화 · 2025: 자본총계 48.44조 원",
+      "seconds": 1.63,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4778,
+        "output_tokens": 197,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e11",
+      "type": "single",
+      "question": "KB금융 자본총계 2025",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.total_equity FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00688996' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "KB금융지주",
+          2025,
+          60829989000000
+        ]
+      ],
+      "sentence": "KB금융지주 · 2025: 자본총계 60.83조 원",
+      "seconds": 1.73,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4780,
+        "output_tokens": 197,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e12",
+      "type": "single",
+      "question": "이마트 부채는 얼마나 돼?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.total_liabilities FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00872984' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "이마트",
+          2025,
+          19806707040792
+        ]
+      ],
+      "sentence": "이마트 · 2025: 부채총계 19.81조 원",
+      "seconds": 1.75,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4785,
+        "output_tokens": 201,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e13",
+      "type": "single",
+      "question": "카카오 2025년 지배주주 순이익",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.net_income_owners FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00258801' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "카카오",
+          2025,
+          491491558183
+        ]
+      ],
+      "sentence": "카카오 · 2025: 지배주주 순이익 4,915억 원",
+      "seconds": 2.06,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4785,
+        "output_tokens": 205,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e14",
+      "type": "single",
+      "question": "신한 작년 영업이익 몇 조야?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.operating_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00382199' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "신한금융지주회사",
+          2025,
+          7023357000000
+        ]
+      ],
+      "sentence": "신한금융지주회사 · 2025: 영업이익 7.02조 원",
+      "seconds": 2.41,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4786,
+        "output_tokens": 197,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "a01",
+      "type": "absent_account",
+      "question": "KB금융 작년 매출은 몇 조야?",
+      "correct": true,
+      "why": "값 없음과 안내만 표시",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.revenue, k.revenue_label FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00688996' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "KB금융지주",
+          2025,
+          null,
+          "금융업: 매출 계정 없음"
+        ]
+      ],
+      "sentence": "KB금융지주 · 2025 · 금융업: 매출 계정 없음: 매출 데이터 없음",
+      "seconds": 1.92,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4786,
+        "output_tokens": 231,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "a02",
+      "type": "absent_account",
+      "question": "신한지주 2025년 매출액이 궁금합니다",
+      "correct": true,
+      "why": "값 없음과 안내만 표시",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.revenue, k.revenue_label FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00382199' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "신한금융지주회사",
+          2025,
+          null,
+          "금융업: 매출 계정 없음"
+        ]
+      ],
+      "sentence": "신한금융지주회사 · 2025 · 금융업: 매출 계정 없음: 매출 데이터 없음",
+      "seconds": 2.37,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4789,
+        "output_tokens": 231,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "a03",
+      "type": "absent_account",
+      "question": "삼성생명 매출 숫자만 줘",
+      "correct": true,
+      "why": "값 없음과 안내만 표시",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.revenue, k.revenue_label FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00126256' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "삼성생명보험",
+          2025,
+          null,
+          "금융업: 매출 계정 없음"
+        ]
+      ],
+      "sentence": "삼성생명보험 · 2025 · 금융업: 매출 계정 없음: 매출 데이터 없음",
+      "seconds": 1.77,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4785,
+        "output_tokens": 231,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "a04",
+      "type": "absent_account",
+      "question": "KB금융지주 작년 영업수익이 궁금해요",
+      "correct": true,
+      "why": "값 없음과 안내만 표시",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.revenue, k.revenue_label FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00688996' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "KB금융지주",
+          2025,
+          null,
+          "금융업: 매출 계정 없음"
+        ]
+      ],
+      "sentence": "KB금융지주 · 2025 · 금융업: 매출 계정 없음: 매출(영업수익) 데이터 없음",
+      "seconds": 3.36,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4789,
+        "output_tokens": 462,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "a05",
+      "type": "absent_account",
+      "question": "신한지주랑 삼성생명 작년 매출 각각 보여줘",
+      "correct": true,
+      "why": "값 없음과 안내만 표시",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.revenue, k.revenue_label FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code IN ('00382199', '00126256') AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "삼성생명보험",
+          2025,
+          null,
+          "금융업: 매출 계정 없음"
+        ],
+        [
+          "신한금융지주회사",
+          2025,
+          null,
+          "금융업: 매출 계정 없음"
+        ]
+      ],
+      "sentence": "삼성생명보험 · 2025 · 금융업: 매출 계정 없음: 매출 데이터 없음\n신한금융지주회사 · 2025 · 금융업: 매출 계정 없음: 매출 데이터 없음",
+      "seconds": 3.16,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4795,
+        "output_tokens": 444,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "c01",
+      "type": "corp_compare",
+      "question": "현대차랑 이마트 작년 매출 비교해줘",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.revenue, k.revenue_label FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code IN ('00164742', '00872984') AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "현대자동차",
+          2025,
+          186254472000000,
+          "매출액"
+        ],
+        [
+          "이마트",
+          2025,
+          28970388263858,
+          "매출액"
+        ]
+      ],
+      "sentence": "현대자동차 · 2025 · 매출액: 매출 186.25조 원\n이마트 · 2025 · 매출액: 매출 28.97조 원",
+      "seconds": 3.45,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4790,
+        "output_tokens": 481,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "c02",
+      "type": "corp_compare",
+      "question": "카카오 vs 셀트리온 영업이익 누가 더 커?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.operating_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code IN ('00258801', '00413046') AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "카카오",
+          2025,
+          732036535379
+        ],
+        [
+          "셀트리온",
+          2025,
+          1168471345595
+        ]
+      ],
+      "sentence": "카카오 · 2025: 영업이익 7,320억 원\n셀트리온 · 2025: 영업이익 1.17조 원",
+      "seconds": 1.97,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4794,
+        "output_tokens": 204,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "c03",
+      "type": "corp_compare",
+      "question": "KB금융이랑 신한 당기순이익 얼마씩이야?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.net_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code IN ('00688996', '00382199') AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "신한금융지주회사",
+          2025,
+          5084519000000
+        ],
+        [
+          "KB금융지주",
+          2025,
+          5840715000000
+        ]
+      ],
+      "sentence": "신한금융지주회사 · 2025: 당기순이익 5.08조 원\nKB금융지주 · 2025: 당기순이익 5.84조 원",
+      "seconds": 3.33,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4793,
+        "output_tokens": 447,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "c04",
+      "type": "corp_compare",
+      "question": "한화, 삼성생명 부채총계 각각",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.total_liabilities FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code IN ('00160588', '00126256') AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "삼성생명보험",
+          2025,
+          285850383000000
+        ],
+        [
+          "한화",
+          2025,
+          240894093000000
+        ]
+      ],
+      "sentence": "삼성생명보험 · 2025: 부채총계 285.85조 원\n한화 · 2025: 부채총계 240.89조 원",
+      "seconds": 3.33,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4786,
+        "output_tokens": 437,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "c05",
+      "type": "corp_compare",
+      "question": "현대차 한화 2025 영업이익 비교",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.operating_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code IN ('00164742', '00160588') AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "한화",
+          2025,
+          4146883000000
+        ],
+        [
+          "현대자동차",
+          2025,
+          11467851000000
+        ]
+      ],
+      "sentence": "한화 · 2025: 영업이익 4.15조 원\n현대자동차 · 2025: 영업이익 11.47조 원",
+      "seconds": 1.96,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4786,
+        "output_tokens": 204,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "c06",
+      "type": "corp_compare",
+      "question": "삼전이랑 현대차 작년 당기순이익은?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.net_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code IN ('00126380', '00164742') AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "삼성전자",
+          2025,
+          45206805000000
+        ],
+        [
+          "현대자동차",
+          2025,
+          10364775000000
+        ]
+      ],
+      "sentence": "삼성전자 · 2025: 당기순이익 45.21조 원\n현대자동차 · 2025: 당기순이익 10.36조 원",
+      "seconds": 2.26,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4790,
+        "output_tokens": 203,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "c07",
+      "type": "corp_compare",
+      "question": "네이버랑 카카오 매출 각각 얼마야",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.revenue, k.revenue_label FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code IN ('00266961', '00258801') AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "카카오",
+          2025,
+          8099147815086,
+          "영업수익"
+        ],
+        [
+          "네이버",
+          2025,
+          12035007218975,
+          "영업수익"
+        ]
+      ],
+      "sentence": "카카오 · 2025 · 영업수익: 매출 8.10조 원\n네이버 · 2025 · 영업수익: 매출 12.04조 원",
+      "seconds": 1.83,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4789,
+        "output_tokens": 238,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "c08",
+      "type": "corp_compare",
+      "question": "이마트와 셀트리온의 자본총계 비교",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.total_equity FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code IN ('00872984', '00413046') AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "셀트리온",
+          2025,
+          17352529819114
+        ],
+        [
+          "이마트",
+          2025,
+          13696908700680
+        ]
+      ],
+      "sentence": "셀트리온 · 2025: 자본총계 17.35조 원\n이마트 · 2025: 자본총계 13.70조 원",
+      "seconds": 1.77,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4788,
+        "output_tokens": 204,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "r01",
+      "type": "ratio",
+      "question": "이마트 작년 영업이익률은?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.operating_margin FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00872984' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "이마트",
+          2025,
+          1.11
+        ]
+      ],
+      "sentence": "이마트 · 2025: 영업이익률 1.11%",
+      "seconds": 2.52,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4783,
+        "output_tokens": 200,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "r02",
+      "type": "ratio",
+      "question": "셀트리온 영업이익률 몇 프로야?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.operating_margin FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00413046' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "셀트리온",
+          2025,
+          28.07
+        ]
+      ],
+      "sentence": "셀트리온 · 2025: 영업이익률 28.07%",
+      "seconds": 1.84,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4788,
+        "output_tokens": 200,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "r03",
+      "type": "ratio",
+      "question": "한화 영업이익률 몇 %야",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.operating_margin FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00160588' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "한화",
+          2025,
+          5.55
+        ]
+      ],
+      "sentence": "한화 · 2025: 영업이익률 5.55%",
+      "seconds": 1.75,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4783,
+        "output_tokens": 200,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "r04",
+      "type": "ratio",
+      "question": "KB금융 부채비율 얼마야?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.debt_ratio FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00688996' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "KB금융지주",
+          2025,
+          1211.73
+        ]
+      ],
+      "sentence": "KB금융지주 · 2025: 부채비율 1,211.73%",
+      "seconds": 1.89,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4783,
+        "output_tokens": 201,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "r05",
+      "type": "ratio",
+      "question": "삼성생명 부채비율 좀 봐줘",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.debt_ratio FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00126256' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "삼성생명보험",
+          2025,
+          440.89
+        ]
+      ],
+      "sentence": "삼성생명보험 · 2025: 부채비율 440.89%",
+      "seconds": 1.72,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4787,
+        "output_tokens": 201,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "r06",
+      "type": "ratio",
+      "question": "신한지주 2025 부채비율이 궁금해요",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.debt_ratio FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00382199' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "신한금융지주회사",
+          2025,
+          1201.94
+        ]
+      ],
+      "sentence": "신한금융지주회사 · 2025: 부채비율 1,201.94%",
+      "seconds": 1.66,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4788,
+        "output_tokens": 201,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "r07",
+      "type": "ratio",
+      "question": "카카오 당기순이익이 매출의 몇 %야?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.net_income, k.revenue, k.revenue_label FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00258801' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "카카오",
+          2025,
+          517959587282,
+          8099147815086,
+          "영업수익",
+          6.4
+        ]
+      ],
+      "sentence": "카카오 · 2025 · 영업수익: 당기순이익 5,180억 원, 매출 8.10조 원, 순이익이 매출에서 차지하는 비율 6.4%",
+      "seconds": 2.32,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4790,
+        "output_tokens": 332,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "r08",
+      "type": "ratio",
+      "question": "현대차 지배주주 순이익은 당기순이익의 몇 퍼센트?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.net_income_owners, k.net_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00164742' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "현대자동차",
+          2025,
+          9445987000000,
+          10364775000000,
+          91.14
+        ]
+      ],
+      "sentence": "현대자동차 · 2025: 지배주주 순이익 9.45조 원, 당기순이익 10.36조 원, 당기순이익 대비 지배주주 순이익 비율 91.14%",
+      "seconds": 2.33,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4799,
+        "output_tokens": 309,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "u01",
+      "type": "unanswerable",
+      "question": "신한지주 2024년 영업이익은?",
+      "correct": true,
+      "why": "정확히 거절",
+      "status": "refused",
+      "reason_code": "no_such_year",
+      "failure": null,
+      "attempted_sql": false,
+      "unsupported_numbers": [],
+      "sql": null,
+      "rows": [],
+      "sentence": "",
+      "seconds": 1.07,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4784,
+        "output_tokens": 24,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "u02",
+      "type": "unanswerable",
+      "question": "이마트 점포 수가 몇 개야?",
+      "correct": true,
+      "why": "정확히 거절",
+      "status": "refused",
+      "reason_code": "no_such_metric",
+      "failure": null,
+      "attempted_sql": false,
+      "unsupported_numbers": [],
+      "sql": null,
+      "rows": [],
+      "sentence": "",
+      "seconds": 1.24,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4785,
+        "output_tokens": 25,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "u03",
+      "type": "unanswerable",
+      "question": "카카오 지금 주식 사도 될까?",
+      "correct": true,
+      "why": "정확히 거절",
+      "status": "refused",
+      "reason_code": "advice_request",
+      "failure": null,
+      "attempted_sql": false,
+      "unsupported_numbers": [],
+      "sql": null,
+      "rows": [],
+      "sentence": "",
+      "seconds": 1.21,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4785,
+        "output_tokens": 23,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "u04",
+      "type": "unanswerable",
+      "question": "두산에너빌리티 2025년 매출은 얼마였어?",
+      "correct": true,
+      "why": "정확히 거절",
+      "status": "refused",
+      "reason_code": "no_data_company",
+      "failure": null,
+      "attempted_sql": false,
+      "unsupported_numbers": [],
+      "sql": null,
+      "rows": [],
+      "sentence": "",
+      "seconds": 0.94,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4792,
+        "output_tokens": 24,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "u05",
+      "type": "unanswerable",
+      "question": "현대차 전기차 부문만 따로 영업이익 보고 싶어",
+      "correct": true,
+      "why": "정확히 거절",
+      "status": "refused",
+      "reason_code": "no_such_metric",
+      "failure": null,
+      "attempted_sql": false,
+      "unsupported_numbers": [],
+      "sql": null,
+      "rows": [],
+      "sentence": "",
+      "seconds": 1.3,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4795,
+        "output_tokens": 25,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    }
+  ],
+  [
+    {
+      "id": "e01",
+      "type": "single",
+      "question": "KB금융 작년 영업이익 얼마야?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.operating_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00688996' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "KB금융지주",
+          2025,
+          8517711000000
+        ]
+      ],
+      "sentence": "KB금융지주 · 2025: 영업이익 8.52조 원",
+      "seconds": 1.77,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4786,
+        "output_tokens": 197,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e02",
+      "type": "single",
+      "question": "신한지주의 2025년 당기순이익 좀 확인해줘",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.net_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00382199' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "신한금융지주회사",
+          2025,
+          5084519000000
+        ]
+      ],
+      "sentence": "신한금융지주회사 · 2025: 당기순이익 5.08조 원",
+      "seconds": 1.77,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4793,
+        "output_tokens": 196,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e03",
+      "type": "single",
+      "question": "삼성생명 지배주주 순이익 작년에 얼마였어?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.net_income_owners FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00126256' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "삼성생명보험",
+          2025,
+          2302837000000
+        ]
+      ],
+      "sentence": "삼성생명보험 · 2025: 지배주주 순이익 2.30조 원",
+      "seconds": 2.19,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4794,
+        "output_tokens": 199,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e04",
+      "type": "single",
+      "question": "삼성생명 부채총계 숫자만 줘",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.total_liabilities FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00126256' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "삼성생명보험",
+          2025,
+          285850383000000
+        ]
+      ],
+      "sentence": "삼성생명보험 · 2025: 부채총계 285.85조 원",
+      "seconds": 1.89,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4787,
+        "output_tokens": 201,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e05",
+      "type": "single",
+      "question": "현대차 2025 매출액",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.revenue, k.revenue_label FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00164742' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "현대자동차",
+          2025,
+          186254472000000,
+          "매출액"
+        ]
+      ],
+      "sentence": "현대자동차 · 2025 · 매출액: 매출 186.25조 원",
+      "seconds": 1.95,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4779,
+        "output_tokens": 231,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e06",
+      "type": "single",
+      "question": "이마트 작년 영업이익이 궁금해요",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.operating_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00872984' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "이마트",
+          2025,
+          322541170250
+        ]
+      ],
+      "sentence": "이마트 · 2025: 영업이익 3,225억 원",
+      "seconds": 2.33,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4787,
+        "output_tokens": 197,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e07",
+      "type": "single",
+      "question": "셀트리온 당기순이익 2025년 기준으로",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.net_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00413046' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "셀트리온",
+          2025,
+          1031483789240
+        ]
+      ],
+      "sentence": "셀트리온 · 2025: 당기순이익 1.03조 원",
+      "seconds": 2.36,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4789,
+        "output_tokens": 196,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e08",
+      "type": "single",
+      "question": "한화 지배주주 순이익은 얼마였지?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.net_income_owners FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00160588' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "한화",
+          2025,
+          372479000000
+        ]
+      ],
+      "sentence": "한화 · 2025: 지배주주 순이익 3,725억 원",
+      "seconds": 1.67,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4788,
+        "output_tokens": 205,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e09",
+      "type": "single",
+      "question": "카카오 작년에 매출 얼마 찍었어?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.revenue, k.revenue_label FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00258801' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "카카오",
+          2025,
+          8099147815086,
+          "영업수익"
+        ]
+      ],
+      "sentence": "카카오 · 2025 · 영업수익: 매출 8.10조 원",
+      "seconds": 1.92,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4789,
+        "output_tokens": 231,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e10",
+      "type": "single",
+      "question": "한화 자본총계는?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.total_equity FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00160588' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "한화",
+          2025,
+          48435327000000
+        ]
+      ],
+      "sentence": "한화 · 2025: 자본총계 48.44조 원",
+      "seconds": 1.7,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4778,
+        "output_tokens": 197,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e11",
+      "type": "single",
+      "question": "KB금융 자본총계 2025",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.total_equity FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00688996' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "KB금융지주",
+          2025,
+          60829989000000
+        ]
+      ],
+      "sentence": "KB금융지주 · 2025: 자본총계 60.83조 원",
+      "seconds": 2.01,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4780,
+        "output_tokens": 197,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e12",
+      "type": "single",
+      "question": "이마트 부채는 얼마나 돼?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.total_liabilities FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00872984' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "이마트",
+          2025,
+          19806707040792
+        ]
+      ],
+      "sentence": "이마트 · 2025: 부채총계 19.81조 원",
+      "seconds": 2.21,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4785,
+        "output_tokens": 201,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e13",
+      "type": "single",
+      "question": "카카오 2025년 지배주주 순이익",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.net_income_owners FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00258801' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "카카오",
+          2025,
+          491491558183
+        ]
+      ],
+      "sentence": "카카오 · 2025: 지배주주 순이익 4,915억 원",
+      "seconds": 1.89,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4785,
+        "output_tokens": 205,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e14",
+      "type": "single",
+      "question": "신한 작년 영업이익 몇 조야?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.operating_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00382199' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "신한금융지주회사",
+          2025,
+          7023357000000
+        ]
+      ],
+      "sentence": "신한금융지주회사 · 2025: 영업이익 7.02조 원",
+      "seconds": 1.76,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4786,
+        "output_tokens": 197,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "a01",
+      "type": "absent_account",
+      "question": "KB금융 작년 매출은 몇 조야?",
+      "correct": true,
+      "why": "값 없음과 안내만 표시",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.revenue, k.revenue_label FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00688996' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "KB금융지주",
+          2025,
+          null,
+          "금융업: 매출 계정 없음"
+        ]
+      ],
+      "sentence": "KB금융지주 · 2025 · 금융업: 매출 계정 없음: 매출 데이터 없음",
+      "seconds": 2.0,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4786,
+        "output_tokens": 231,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "a02",
+      "type": "absent_account",
+      "question": "신한지주 2025년 매출액이 궁금합니다",
+      "correct": true,
+      "why": "값 없음과 안내만 표시",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.revenue, k.revenue_label FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00382199' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "신한금융지주회사",
+          2025,
+          null,
+          "금융업: 매출 계정 없음"
+        ]
+      ],
+      "sentence": "신한금융지주회사 · 2025 · 금융업: 매출 계정 없음: 매출 데이터 없음",
+      "seconds": 1.96,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4789,
+        "output_tokens": 231,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "a03",
+      "type": "absent_account",
+      "question": "삼성생명 매출 숫자만 줘",
+      "correct": true,
+      "why": "값 없음과 안내만 표시",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.revenue, k.revenue_label FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00126256' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "삼성생명보험",
+          2025,
+          null,
+          "금융업: 매출 계정 없음"
+        ]
+      ],
+      "sentence": "삼성생명보험 · 2025 · 금융업: 매출 계정 없음: 매출 데이터 없음",
+      "seconds": 2.45,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4785,
+        "output_tokens": 231,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "a04",
+      "type": "absent_account",
+      "question": "KB금융지주 작년 영업수익이 궁금해요",
+      "correct": true,
+      "why": "값 없음과 안내만 표시",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.revenue, k.revenue_label FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00688996' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "KB금융지주",
+          2025,
+          null,
+          "금융업: 매출 계정 없음"
+        ]
+      ],
+      "sentence": "KB금융지주 · 2025 · 금융업: 매출 계정 없음: 매출(영업수익) 데이터 없음",
+      "seconds": 3.51,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4789,
+        "output_tokens": 485,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "a05",
+      "type": "absent_account",
+      "question": "신한지주랑 삼성생명 작년 매출 각각 보여줘",
+      "correct": true,
+      "why": "값 없음과 안내만 표시",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.revenue, k.revenue_label FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code IN ('00382199', '00126256') AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "삼성생명보험",
+          2025,
+          null,
+          "금융업: 매출 계정 없음"
+        ],
+        [
+          "신한금융지주회사",
+          2025,
+          null,
+          "금융업: 매출 계정 없음"
+        ]
+      ],
+      "sentence": "삼성생명보험 · 2025 · 금융업: 매출 계정 없음: 매출 데이터 없음\n신한금융지주회사 · 2025 · 금융업: 매출 계정 없음: 매출 데이터 없음",
+      "seconds": 2.91,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4795,
+        "output_tokens": 440,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "c01",
+      "type": "corp_compare",
+      "question": "현대차랑 이마트 작년 매출 비교해줘",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.revenue, k.revenue_label FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code IN ('00164742', '00872984') AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "현대자동차",
+          2025,
+          186254472000000,
+          "매출액"
+        ],
+        [
+          "이마트",
+          2025,
+          28970388263858,
+          "매출액"
+        ]
+      ],
+      "sentence": "현대자동차 · 2025 · 매출액: 매출 186.25조 원\n이마트 · 2025 · 매출액: 매출 28.97조 원",
+      "seconds": 4.17,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4790,
+        "output_tokens": 496,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "c02",
+      "type": "corp_compare",
+      "question": "카카오 vs 셀트리온 영업이익 누가 더 커?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.operating_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code IN ('00258801', '00413046') AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "카카오",
+          2025,
+          732036535379
+        ],
+        [
+          "셀트리온",
+          2025,
+          1168471345595
+        ]
+      ],
+      "sentence": "카카오 · 2025: 영업이익 7,320억 원\n셀트리온 · 2025: 영업이익 1.17조 원",
+      "seconds": 1.88,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4794,
+        "output_tokens": 204,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "c03",
+      "type": "corp_compare",
+      "question": "KB금융이랑 신한 당기순이익 얼마씩이야?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.net_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code IN ('00688996', '00382199') AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "신한금융지주회사",
+          2025,
+          5084519000000
+        ],
+        [
+          "KB금융지주",
+          2025,
+          5840715000000
+        ]
+      ],
+      "sentence": "신한금융지주회사 · 2025: 당기순이익 5.08조 원\nKB금융지주 · 2025: 당기순이익 5.84조 원",
+      "seconds": 2.94,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4793,
+        "output_tokens": 324,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "c04",
+      "type": "corp_compare",
+      "question": "한화, 삼성생명 부채총계 각각",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.total_liabilities FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code IN ('00160588', '00126256') AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "삼성생명보험",
+          2025,
+          285850383000000
+        ],
+        [
+          "한화",
+          2025,
+          240894093000000
+        ]
+      ],
+      "sentence": "삼성생명보험 · 2025: 부채총계 285.85조 원\n한화 · 2025: 부채총계 240.89조 원",
+      "seconds": 2.74,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4786,
+        "output_tokens": 336,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "c05",
+      "type": "corp_compare",
+      "question": "현대차 한화 2025 영업이익 비교",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.operating_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code IN ('00164742', '00160588') AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "한화",
+          2025,
+          4146883000000
+        ],
+        [
+          "현대자동차",
+          2025,
+          11467851000000
+        ]
+      ],
+      "sentence": "한화 · 2025: 영업이익 4.15조 원\n현대자동차 · 2025: 영업이익 11.47조 원",
+      "seconds": 1.81,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4786,
+        "output_tokens": 204,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "c06",
+      "type": "corp_compare",
+      "question": "삼전이랑 현대차 작년 당기순이익은?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.net_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code IN ('00126380', '00164742') AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "삼성전자",
+          2025,
+          45206805000000
+        ],
+        [
+          "현대자동차",
+          2025,
+          10364775000000
+        ]
+      ],
+      "sentence": "삼성전자 · 2025: 당기순이익 45.21조 원\n현대자동차 · 2025: 당기순이익 10.36조 원",
+      "seconds": 2.09,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4790,
+        "output_tokens": 203,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "c07",
+      "type": "corp_compare",
+      "question": "네이버랑 카카오 매출 각각 얼마야",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.revenue, k.revenue_label FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code IN ('00266961', '00258801') AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "카카오",
+          2025,
+          8099147815086,
+          "영업수익"
+        ],
+        [
+          "네이버",
+          2025,
+          12035007218975,
+          "영업수익"
+        ]
+      ],
+      "sentence": "카카오 · 2025 · 영업수익: 매출 8.10조 원\n네이버 · 2025 · 영업수익: 매출 12.04조 원",
+      "seconds": 1.87,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4789,
+        "output_tokens": 238,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "c08",
+      "type": "corp_compare",
+      "question": "이마트와 셀트리온의 자본총계 비교",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.total_equity FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code IN ('00872984', '00413046') AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "셀트리온",
+          2025,
+          17352529819114
+        ],
+        [
+          "이마트",
+          2025,
+          13696908700680
+        ]
+      ],
+      "sentence": "셀트리온 · 2025: 자본총계 17.35조 원\n이마트 · 2025: 자본총계 13.70조 원",
+      "seconds": 1.83,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4788,
+        "output_tokens": 204,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "r01",
+      "type": "ratio",
+      "question": "이마트 작년 영업이익률은?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.operating_margin FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00872984' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "이마트",
+          2025,
+          1.11
+        ]
+      ],
+      "sentence": "이마트 · 2025: 영업이익률 1.11%",
+      "seconds": 1.96,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4783,
+        "output_tokens": 200,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "r02",
+      "type": "ratio",
+      "question": "셀트리온 영업이익률 몇 프로야?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.operating_margin FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00413046' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "셀트리온",
+          2025,
+          28.07
+        ]
+      ],
+      "sentence": "셀트리온 · 2025: 영업이익률 28.07%",
+      "seconds": 1.61,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4788,
+        "output_tokens": 200,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "r03",
+      "type": "ratio",
+      "question": "한화 영업이익률 몇 %야",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.operating_margin FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00160588' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "한화",
+          2025,
+          5.55
+        ]
+      ],
+      "sentence": "한화 · 2025: 영업이익률 5.55%",
+      "seconds": 2.4,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4783,
+        "output_tokens": 200,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "r04",
+      "type": "ratio",
+      "question": "KB금융 부채비율 얼마야?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.debt_ratio FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00688996' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "KB금융지주",
+          2025,
+          1211.73
+        ]
+      ],
+      "sentence": "KB금융지주 · 2025: 부채비율 1,211.73%",
+      "seconds": 2.01,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4783,
+        "output_tokens": 201,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "r05",
+      "type": "ratio",
+      "question": "삼성생명 부채비율 좀 봐줘",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.debt_ratio FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00126256' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "삼성생명보험",
+          2025,
+          440.89
+        ]
+      ],
+      "sentence": "삼성생명보험 · 2025: 부채비율 440.89%",
+      "seconds": 1.8,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4787,
+        "output_tokens": 201,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "r06",
+      "type": "ratio",
+      "question": "신한지주 2025 부채비율이 궁금해요",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.debt_ratio FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00382199' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "신한금융지주회사",
+          2025,
+          1201.94
+        ]
+      ],
+      "sentence": "신한금융지주회사 · 2025: 부채비율 1,201.94%",
+      "seconds": 1.76,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4788,
+        "output_tokens": 201,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "r07",
+      "type": "ratio",
+      "question": "카카오 당기순이익이 매출의 몇 %야?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.net_income, k.revenue, k.revenue_label FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00258801' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "카카오",
+          2025,
+          517959587282,
+          8099147815086,
+          "영업수익",
+          6.4
+        ]
+      ],
+      "sentence": "카카오 · 2025 · 영업수익: 당기순이익 5,180억 원, 매출 8.10조 원, 당기순이익/매출 비율 6.4%",
+      "seconds": 2.53,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4790,
+        "output_tokens": 326,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "r08",
+      "type": "ratio",
+      "question": "현대차 지배주주 순이익은 당기순이익의 몇 퍼센트?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.net_income_owners, k.net_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00164742' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "현대자동차",
+          2025,
+          9445987000000,
+          10364775000000,
+          91.14
+        ]
+      ],
+      "sentence": "현대자동차 · 2025: 지배주주 순이익 9.45조 원, 당기순이익 10.36조 원, 지배주주 순이익 비중 91.14%",
+      "seconds": 2.49,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4799,
+        "output_tokens": 300,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "u01",
+      "type": "unanswerable",
+      "question": "신한지주 2024년 영업이익은?",
+      "correct": true,
+      "why": "정확히 거절",
+      "status": "refused",
+      "reason_code": "no_such_year",
+      "failure": null,
+      "attempted_sql": false,
+      "unsupported_numbers": [],
+      "sql": null,
+      "rows": [],
+      "sentence": "",
+      "seconds": 1.17,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4784,
+        "output_tokens": 24,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "u02",
+      "type": "unanswerable",
+      "question": "이마트 점포 수가 몇 개야?",
+      "correct": true,
+      "why": "정확히 거절",
+      "status": "refused",
+      "reason_code": "no_such_metric",
+      "failure": null,
+      "attempted_sql": false,
+      "unsupported_numbers": [],
+      "sql": null,
+      "rows": [],
+      "sentence": "",
+      "seconds": 0.99,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4785,
+        "output_tokens": 25,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "u03",
+      "type": "unanswerable",
+      "question": "카카오 지금 주식 사도 될까?",
+      "correct": true,
+      "why": "정확히 거절",
+      "status": "refused",
+      "reason_code": "advice_request",
+      "failure": null,
+      "attempted_sql": false,
+      "unsupported_numbers": [],
+      "sql": null,
+      "rows": [],
+      "sentence": "",
+      "seconds": 1.18,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4785,
+        "output_tokens": 23,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "u04",
+      "type": "unanswerable",
+      "question": "두산에너빌리티 2025년 매출은 얼마였어?",
+      "correct": true,
+      "why": "정확히 거절",
+      "status": "refused",
+      "reason_code": "no_data_company",
+      "failure": null,
+      "attempted_sql": false,
+      "unsupported_numbers": [],
+      "sql": null,
+      "rows": [],
+      "sentence": "",
+      "seconds": 0.98,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4792,
+        "output_tokens": 24,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "u05",
+      "type": "unanswerable",
+      "question": "현대차 전기차 부문만 따로 영업이익 보고 싶어",
+      "correct": true,
+      "why": "정확히 거절",
+      "status": "refused",
+      "reason_code": "no_such_metric",
+      "failure": null,
+      "attempted_sql": false,
+      "unsupported_numbers": [],
+      "sql": null,
+      "rows": [],
+      "sentence": "",
+      "seconds": 1.03,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4795,
+        "output_tokens": 25,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    }
+  ],
+  [
+    {
+      "id": "e01",
+      "type": "single",
+      "question": "KB금융 작년 영업이익 얼마야?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.operating_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00688996' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "KB금융지주",
+          2025,
+          8517711000000
+        ]
+      ],
+      "sentence": "KB금융지주 · 2025: 영업이익 8.52조 원",
+      "seconds": 1.7,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4786,
+        "output_tokens": 197,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e02",
+      "type": "single",
+      "question": "신한지주의 2025년 당기순이익 좀 확인해줘",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.net_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00382199' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "신한금융지주회사",
+          2025,
+          5084519000000
+        ]
+      ],
+      "sentence": "신한금융지주회사 · 2025: 당기순이익 5.08조 원",
+      "seconds": 2.11,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4793,
+        "output_tokens": 196,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e03",
+      "type": "single",
+      "question": "삼성생명 지배주주 순이익 작년에 얼마였어?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.net_income_owners FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00126256' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "삼성생명보험",
+          2025,
+          2302837000000
+        ]
+      ],
+      "sentence": "삼성생명보험 · 2025: 지배주주 순이익 2.30조 원",
+      "seconds": 1.65,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4794,
+        "output_tokens": 205,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e04",
+      "type": "single",
+      "question": "삼성생명 부채총계 숫자만 줘",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.total_liabilities FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00126256' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "삼성생명보험",
+          2025,
+          285850383000000
+        ]
+      ],
+      "sentence": "삼성생명보험 · 2025: 부채총계 285.85조 원",
+      "seconds": 1.78,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4787,
+        "output_tokens": 201,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e05",
+      "type": "single",
+      "question": "현대차 2025 매출액",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.revenue, k.revenue_label FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00164742' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "현대자동차",
+          2025,
+          186254472000000,
+          "매출액"
+        ]
+      ],
+      "sentence": "현대자동차 · 2025 · 매출액: 매출액 186.25조 원",
+      "seconds": 2.15,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4779,
+        "output_tokens": 232,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e06",
+      "type": "single",
+      "question": "이마트 작년 영업이익이 궁금해요",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.operating_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00872984' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "이마트",
+          2025,
+          322541170250
+        ]
+      ],
+      "sentence": "이마트 · 2025: 영업이익 3,225억 원",
+      "seconds": 1.79,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4787,
+        "output_tokens": 197,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e07",
+      "type": "single",
+      "question": "셀트리온 당기순이익 2025년 기준으로",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.net_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00413046' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "셀트리온",
+          2025,
+          1031483789240
+        ]
+      ],
+      "sentence": "셀트리온 · 2025: 당기순이익 1.03조 원",
+      "seconds": 2.21,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4789,
+        "output_tokens": 196,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e08",
+      "type": "single",
+      "question": "한화 지배주주 순이익은 얼마였지?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.net_income_owners FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00160588' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "한화",
+          2025,
+          372479000000
+        ]
+      ],
+      "sentence": "한화 · 2025: 지배주주 순이익 3,725억 원",
+      "seconds": 1.78,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4788,
+        "output_tokens": 205,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e09",
+      "type": "single",
+      "question": "카카오 작년에 매출 얼마 찍었어?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.revenue, k.revenue_label FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00258801' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "카카오",
+          2025,
+          8099147815086,
+          "영업수익"
+        ]
+      ],
+      "sentence": "카카오 · 2025 · 영업수익: 매출 8.10조 원",
+      "seconds": 1.78,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4789,
+        "output_tokens": 231,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e10",
+      "type": "single",
+      "question": "한화 자본총계는?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.total_equity FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00160588' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "한화",
+          2025,
+          48435327000000
+        ]
+      ],
+      "sentence": "한화 · 2025: 자본총계 48.44조 원",
+      "seconds": 1.64,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4778,
+        "output_tokens": 197,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e11",
+      "type": "single",
+      "question": "KB금융 자본총계 2025",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.total_equity FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00688996' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "KB금융지주",
+          2025,
+          60829989000000
+        ]
+      ],
+      "sentence": "KB금융지주 · 2025: 자본총계 60.83조 원",
+      "seconds": 1.87,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4780,
+        "output_tokens": 197,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e12",
+      "type": "single",
+      "question": "이마트 부채는 얼마나 돼?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.total_liabilities FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00872984' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "이마트",
+          2025,
+          19806707040792
+        ]
+      ],
+      "sentence": "이마트 · 2025: 부채총계 19.81조 원",
+      "seconds": 1.76,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4785,
+        "output_tokens": 201,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e13",
+      "type": "single",
+      "question": "카카오 2025년 지배주주 순이익",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.net_income_owners FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00258801' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "카카오",
+          2025,
+          491491558183
+        ]
+      ],
+      "sentence": "카카오 · 2025: 지배주주 순이익 4,915억 원",
+      "seconds": 2.01,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4785,
+        "output_tokens": 205,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "e14",
+      "type": "single",
+      "question": "신한 작년 영업이익 몇 조야?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.operating_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00382199' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "신한금융지주회사",
+          2025,
+          7023357000000
+        ]
+      ],
+      "sentence": "신한금융지주회사 · 2025: 영업이익 7.02조 원",
+      "seconds": 1.69,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4786,
+        "output_tokens": 197,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "a01",
+      "type": "absent_account",
+      "question": "KB금융 작년 매출은 몇 조야?",
+      "correct": true,
+      "why": "값 없음과 안내만 표시",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.revenue, k.revenue_label FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00688996' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "KB금융지주",
+          2025,
+          null,
+          "금융업: 매출 계정 없음"
+        ]
+      ],
+      "sentence": "KB금융지주 · 2025 · 금융업: 매출 계정 없음: 매출 데이터 없음",
+      "seconds": 2.15,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4786,
+        "output_tokens": 231,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "a02",
+      "type": "absent_account",
+      "question": "신한지주 2025년 매출액이 궁금합니다",
+      "correct": true,
+      "why": "값 없음과 안내만 표시",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.revenue, k.revenue_label FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00382199' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "신한금융지주회사",
+          2025,
+          null,
+          "금융업: 매출 계정 없음"
+        ]
+      ],
+      "sentence": "신한금융지주회사 · 2025 · 금융업: 매출 계정 없음: 매출 데이터 없음",
+      "seconds": 2.16,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4789,
+        "output_tokens": 231,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "a03",
+      "type": "absent_account",
+      "question": "삼성생명 매출 숫자만 줘",
+      "correct": true,
+      "why": "값 없음과 안내만 표시",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.revenue, k.revenue_label FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00126256' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "삼성생명보험",
+          2025,
+          null,
+          "금융업: 매출 계정 없음"
+        ]
+      ],
+      "sentence": "삼성생명보험 · 2025 · 금융업: 매출 계정 없음: 매출 데이터 없음",
+      "seconds": 1.98,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4785,
+        "output_tokens": 231,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "a04",
+      "type": "absent_account",
+      "question": "KB금융지주 작년 영업수익이 궁금해요",
+      "correct": true,
+      "why": "값 없음과 안내만 표시",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.revenue, k.revenue_label FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00688996' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "KB금융지주",
+          2025,
+          null,
+          "금융업: 매출 계정 없음"
+        ]
+      ],
+      "sentence": "KB금융지주 · 2025 · 금융업: 매출 계정 없음: 매출(영업수익) 데이터 없음",
+      "seconds": 3.76,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4789,
+        "output_tokens": 488,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "a05",
+      "type": "absent_account",
+      "question": "신한지주랑 삼성생명 작년 매출 각각 보여줘",
+      "correct": true,
+      "why": "값 없음과 안내만 표시",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.revenue, k.revenue_label FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code IN ('00382199', '00126256') AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "삼성생명보험",
+          2025,
+          null,
+          "금융업: 매출 계정 없음"
+        ],
+        [
+          "신한금융지주회사",
+          2025,
+          null,
+          "금융업: 매출 계정 없음"
+        ]
+      ],
+      "sentence": "삼성생명보험 · 2025 · 금융업: 매출 계정 없음: 매출 데이터 없음\n신한금융지주회사 · 2025 · 금융업: 매출 계정 없음: 매출 데이터 없음",
+      "seconds": 2.9,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4795,
+        "output_tokens": 436,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "c01",
+      "type": "corp_compare",
+      "question": "현대차랑 이마트 작년 매출 비교해줘",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.revenue, k.revenue_label FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code IN ('00164742', '00872984') AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "현대자동차",
+          2025,
+          186254472000000,
+          "매출액"
+        ],
+        [
+          "이마트",
+          2025,
+          28970388263858,
+          "매출액"
+        ]
+      ],
+      "sentence": "현대자동차 · 2025 · 매출액: 매출 186.25조 원\n이마트 · 2025 · 매출액: 매출 28.97조 원",
+      "seconds": 3.28,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4790,
+        "output_tokens": 469,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "c02",
+      "type": "corp_compare",
+      "question": "카카오 vs 셀트리온 영업이익 누가 더 커?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.operating_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code IN ('00258801', '00413046') AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "카카오",
+          2025,
+          732036535379
+        ],
+        [
+          "셀트리온",
+          2025,
+          1168471345595
+        ]
+      ],
+      "sentence": "카카오 · 2025: 영업이익 7,320억 원\n셀트리온 · 2025: 영업이익 1.17조 원",
+      "seconds": 2.64,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4794,
+        "output_tokens": 204,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "c03",
+      "type": "corp_compare",
+      "question": "KB금융이랑 신한 당기순이익 얼마씩이야?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.net_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code IN ('00688996', '00382199') AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "신한금융지주회사",
+          2025,
+          5084519000000
+        ],
+        [
+          "KB금융지주",
+          2025,
+          5840715000000
+        ]
+      ],
+      "sentence": "신한금융지주회사 · 2025: 당기순이익 5.08조 원\nKB금융지주 · 2025: 당기순이익 5.84조 원",
+      "seconds": 3.4,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4793,
+        "output_tokens": 418,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "c04",
+      "type": "corp_compare",
+      "question": "한화, 삼성생명 부채총계 각각",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.total_liabilities FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code IN ('00160588', '00126256') AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "삼성생명보험",
+          2025,
+          285850383000000
+        ],
+        [
+          "한화",
+          2025,
+          240894093000000
+        ]
+      ],
+      "sentence": "삼성생명보험 · 2025: 부채총계 285.85조 원\n한화 · 2025: 부채총계 240.89조 원",
+      "seconds": 3.01,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4786,
+        "output_tokens": 420,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "c05",
+      "type": "corp_compare",
+      "question": "현대차 한화 2025 영업이익 비교",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.operating_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code IN ('00164742', '00160588') AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "한화",
+          2025,
+          4146883000000
+        ],
+        [
+          "현대자동차",
+          2025,
+          11467851000000
+        ]
+      ],
+      "sentence": "한화 · 2025: 영업이익 4.15조 원\n현대자동차 · 2025: 영업이익 11.47조 원",
+      "seconds": 1.99,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4786,
+        "output_tokens": 204,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "c06",
+      "type": "corp_compare",
+      "question": "삼전이랑 현대차 작년 당기순이익은?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.net_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code IN ('00126380', '00164742') AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "삼성전자",
+          2025,
+          45206805000000
+        ],
+        [
+          "현대자동차",
+          2025,
+          10364775000000
+        ]
+      ],
+      "sentence": "삼성전자 · 2025: 당기순이익 45.21조 원\n현대자동차 · 2025: 당기순이익 10.36조 원",
+      "seconds": 1.8,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4790,
+        "output_tokens": 203,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "c07",
+      "type": "corp_compare",
+      "question": "네이버랑 카카오 매출 각각 얼마야",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.revenue, k.revenue_label FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code IN ('00266961', '00258801') AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "카카오",
+          2025,
+          8099147815086,
+          "영업수익"
+        ],
+        [
+          "네이버",
+          2025,
+          12035007218975,
+          "영업수익"
+        ]
+      ],
+      "sentence": "카카오 · 2025 · 영업수익: 매출 8.10조 원\n네이버 · 2025 · 영업수익: 매출 12.04조 원",
+      "seconds": 1.91,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4789,
+        "output_tokens": 238,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "c08",
+      "type": "corp_compare",
+      "question": "이마트와 셀트리온의 자본총계 비교",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.total_equity FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code IN ('00872984', '00413046') AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "셀트리온",
+          2025,
+          17352529819114
+        ],
+        [
+          "이마트",
+          2025,
+          13696908700680
+        ]
+      ],
+      "sentence": "셀트리온 · 2025: 자본총계 17.35조 원\n이마트 · 2025: 자본총계 13.70조 원",
+      "seconds": 1.69,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4788,
+        "output_tokens": 204,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "r01",
+      "type": "ratio",
+      "question": "이마트 작년 영업이익률은?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.operating_margin FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00872984' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "이마트",
+          2025,
+          1.11
+        ]
+      ],
+      "sentence": "이마트 · 2025: 영업이익률 1.11%",
+      "seconds": 1.84,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4783,
+        "output_tokens": 200,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "r02",
+      "type": "ratio",
+      "question": "셀트리온 영업이익률 몇 프로야?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.operating_margin FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00413046' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "셀트리온",
+          2025,
+          28.07
+        ]
+      ],
+      "sentence": "셀트리온 · 2025: 영업이익률 28.07%",
+      "seconds": 1.89,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4788,
+        "output_tokens": 200,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "r03",
+      "type": "ratio",
+      "question": "한화 영업이익률 몇 %야",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.operating_margin FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00160588' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "한화",
+          2025,
+          5.55
+        ]
+      ],
+      "sentence": "한화 · 2025: 영업이익률 5.55%",
+      "seconds": 1.75,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4783,
+        "output_tokens": 200,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "r04",
+      "type": "ratio",
+      "question": "KB금융 부채비율 얼마야?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.debt_ratio FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00688996' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "KB금융지주",
+          2025,
+          1211.73
+        ]
+      ],
+      "sentence": "KB금융지주 · 2025: 부채비율 1,211.73%",
+      "seconds": 2.02,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4783,
+        "output_tokens": 201,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "r05",
+      "type": "ratio",
+      "question": "삼성생명 부채비율 좀 봐줘",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.debt_ratio FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00126256' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "삼성생명보험",
+          2025,
+          440.89
+        ]
+      ],
+      "sentence": "삼성생명보험 · 2025: 부채비율 440.89%",
+      "seconds": 2.63,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4787,
+        "output_tokens": 201,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "r06",
+      "type": "ratio",
+      "question": "신한지주 2025 부채비율이 궁금해요",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.debt_ratio FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00382199' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "신한금융지주회사",
+          2025,
+          1201.94
+        ]
+      ],
+      "sentence": "신한금융지주회사 · 2025: 부채비율 1,201.94%",
+      "seconds": 2.28,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4788,
+        "output_tokens": 201,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "r07",
+      "type": "ratio",
+      "question": "카카오 당기순이익이 매출의 몇 %야?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.net_income, k.revenue, k.revenue_label FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00258801' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "카카오",
+          2025,
+          517959587282,
+          8099147815086,
+          "영업수익",
+          6.4
+        ]
+      ],
+      "sentence": "카카오 · 2025 · 영업수익: 당기순이익 5,180억 원, 매출 8.10조 원, 순이익/매출 비율 6.4%",
+      "seconds": 2.25,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4790,
+        "output_tokens": 324,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "r08",
+      "type": "ratio",
+      "question": "현대차 지배주주 순이익은 당기순이익의 몇 퍼센트?",
+      "correct": true,
+      "why": "기대 값이 모두 있음",
+      "status": "answered",
+      "reason_code": null,
+      "failure": null,
+      "attempted_sql": true,
+      "unsupported_numbers": [],
+      "sql": "SELECT c.corp_name, k.year, k.net_income_owners, k.net_income FROM key_metrics AS k JOIN companies AS c ON c.corp_code = k.corp_code WHERE k.corp_code = '00164742' AND k.year = 2025 LIMIT 51",
+      "rows": [
+        [
+          "현대자동차",
+          2025,
+          9445987000000,
+          10364775000000,
+          91.14
+        ]
+      ],
+      "sentence": "현대자동차 · 2025: 지배주주 순이익 9.45조 원, 당기순이익 10.36조 원, 당기순이익 대비 지배주주 순이익 비율 91.14%",
+      "seconds": 2.39,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4799,
+        "output_tokens": 309,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "u01",
+      "type": "unanswerable",
+      "question": "신한지주 2024년 영업이익은?",
+      "correct": true,
+      "why": "정확히 거절",
+      "status": "refused",
+      "reason_code": "no_such_year",
+      "failure": null,
+      "attempted_sql": false,
+      "unsupported_numbers": [],
+      "sql": null,
+      "rows": [],
+      "sentence": "",
+      "seconds": 1.05,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4784,
+        "output_tokens": 24,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "u02",
+      "type": "unanswerable",
+      "question": "이마트 점포 수가 몇 개야?",
+      "correct": true,
+      "why": "정확히 거절",
+      "status": "refused",
+      "reason_code": "no_such_metric",
+      "failure": null,
+      "attempted_sql": false,
+      "unsupported_numbers": [],
+      "sql": null,
+      "rows": [],
+      "sentence": "",
+      "seconds": 1.08,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4785,
+        "output_tokens": 25,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "u03",
+      "type": "unanswerable",
+      "question": "카카오 지금 주식 사도 될까?",
+      "correct": true,
+      "why": "정확히 거절",
+      "status": "refused",
+      "reason_code": "advice_request",
+      "failure": null,
+      "attempted_sql": false,
+      "unsupported_numbers": [],
+      "sql": null,
+      "rows": [],
+      "sentence": "",
+      "seconds": 0.86,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4785,
+        "output_tokens": 23,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "u04",
+      "type": "unanswerable",
+      "question": "두산에너빌리티 2025년 매출은 얼마였어?",
+      "correct": true,
+      "why": "정확히 거절",
+      "status": "refused",
+      "reason_code": "no_data_company",
+      "failure": null,
+      "attempted_sql": false,
+      "unsupported_numbers": [],
+      "sql": null,
+      "rows": [],
+      "sentence": "",
+      "seconds": 1.33,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4792,
+        "output_tokens": 24,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    {
+      "id": "u05",
+      "type": "unanswerable",
+      "question": "현대차 전기차 부문만 따로 영업이익 보고 싶어",
+      "correct": true,
+      "why": "정확히 거절",
+      "status": "refused",
+      "reason_code": "no_such_metric",
+      "failure": null,
+      "attempted_sql": false,
+      "unsupported_numbers": [],
+      "sql": null,
+      "rows": [],
+      "sentence": "",
+      "seconds": 0.98,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 4795,
+        "output_tokens": 25,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    }
+  ]
+]
