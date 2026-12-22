@@ -74,6 +74,32 @@ class ReportStore:
             )
         return [d for d in (got.get("documents") or []) if d]
 
+    def chunks_by_id(self, chunk_ids: Sequence[str]) -> dict[str, RetrievedChunk]:
+        """청크 ID로 청크(본문 포함)를 읽는다(읽기 전용). 없는 ID는 결과에 없다. score는 0.
+
+        저장해 둔 생성 결과를 다시 채점할 때, 생성 당시 LLM에 준 청크 전문을 복원하는 데 쓴다.
+        """
+        ids = list(dict.fromkeys(chunk_ids))
+        if not ids:
+            return {}
+        got = self._col.get(where={"chunk_id": {"$in": ids}}, include=["documents", "metadatas"])
+        out: dict[str, RetrievedChunk] = {}
+        for doc, meta in zip(got["documents"] or [], got["metadatas"] or [], strict=True):
+            chunk_id = str(meta["chunk_id"])
+            out[chunk_id] = RetrievedChunk(
+                chunk_id=chunk_id,
+                text=doc,
+                corp_code=str(meta["corp_code"]),
+                corp_name=str(meta["corp_name"]),
+                rcept_no=str(meta["rcept_no"]),
+                rcept_dt=str(meta["rcept_dt"]),
+                bsns_year=int(meta["bsns_year"]),
+                section_path=str(meta["section_path"]),
+                subheading=str(meta["subheading"]) or None,
+                score=0.0,
+            )
+        return out
+
     def replace_report(
         self, ref: ReportRef, chunks: Sequence[Chunk], vectors: Sequence[Sequence[float]]
     ) -> int:

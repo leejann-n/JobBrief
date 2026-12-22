@@ -9,7 +9,7 @@ import sys
 from collections.abc import Callable
 from pathlib import Path
 
-from jobbrief.config import get_settings
+from jobbrief.config import Settings, get_settings
 from jobbrief.eval.common import SuiteResult, render_table, save_result
 from jobbrief.llm.client import EFFORT_LEVELS
 from jobbrief.logging_setup import setup_logging
@@ -37,6 +37,21 @@ def _questions_path(args: argparse.Namespace) -> Path:
         Path(args.questions)
         if args.questions
         else get_settings().data_dir / "eval/rag_questions.jsonl"
+    )
+
+
+def _run_context(
+    settings: Settings, corp_codes: list[str], *, with_index: bool = True, **efforts: str | None
+) -> dict:
+    """실행 조건 기록(커밋 sha·프롬프트 해시·모델·effort·색인 상태). Phase 14 사전 등록 A."""
+    from jobbrief.eval_analysis.run_context import build_run_context
+
+    return build_run_context(
+        Path(__file__).resolve().parents[1],
+        model=settings.llm_model,
+        chroma_dir=settings.chroma_dir if with_index else None,
+        corp_codes=corp_codes,
+        **efforts,
     )
 
 
@@ -85,6 +100,7 @@ def run_groundedness(args: argparse.Namespace) -> SuiteResult:
     """E4: 4개사 `analyze_risks` 결과를 항목별 LLM-judge로 채점하고 사람 점검 시트를 만든다."""
     import json
 
+    from jobbrief.eval.budget import CostCapExceeded, guarded, total_cost
     from jobbrief.eval.common import today_str
     from jobbrief.eval.groundedness import DEFAULT_CORPS, run_groundedness_suite
     from jobbrief.eval.groundedness_review import (
@@ -101,26 +117,48 @@ def run_groundedness(args: argparse.Namespace) -> SuiteResult:
     if not corps:
         raise SystemExit(f"--corps에 맞는 회사가 없습니다(가능: {[c[0] for c in DEFAULT_CORPS]})")
     # effort는 생성(리스크 분석)에만 적용하고 judge는 항상 기본값(high)이다.
-    result, records, texts = run_groundedness_suite(
-        make_brief_client(settings, effort=args.effort),
-        judge_llm=AnthropicClient(settings),
-        corps=corps,
+    generator = make_brief_client(settings, effort=args.effort)
+    judge = AnthropicClient(settings)
+    (generator_run, judge_run), _ = guarded([generator, judge], args.max_cost)
+    raw_dir = Path(args.raw_dir) if args.raw_dir else None
+    try:
+        result, records, texts = run_groundedness_suite(
+            generator_run, judge_llm=judge_run, corps=corps, children_dir=raw_dir
+        )
+    except CostCapExceeded as exc:
+        where = raw_dir or settings.processed_dir / "eval_children"
+        raise SystemExit(
+            f"{exc}. 끝난 회사의 중간 결과는 {where}에 남았습니다(판정에 쓰지 않음)"
+        ) from exc
+    result.config["cost_usd"] = round(total_cost([generator, judge]), 4)
+    result.config["run_context"] = _run_context(
+        settings,
+        [code for _, code in corps],
+        generator_effort=getattr(generator, "effort", None),
+        judge_effort=getattr(judge, "effort", None),
     )
     date = today_str()
-    items_path = (
-        settings.eval_dir / "results" / f"{date}_groundedness_items{_tag_suffix(args)}.json"
-    )
+    if raw_dir is not None:
+        # Phase 14: 원본(변환 전)은 비공개 폴더에만 쓴다. 사람 점검 시트는 만들지 않는다.
+        items_path = Path(args.items_out) if args.items_out else raw_dir / "groundedness_items.json"
+    else:
+        items_path = (
+            settings.eval_dir / "results" / f"{date}_groundedness_items{_tag_suffix(args)}.json"
+        )
     items_path.parent.mkdir(parents=True, exist_ok=True)
     items_path.write_text(
         json.dumps([r.model_dump() for r in records], ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
+    result.notes.append(f"항목별 판정: {items_path.name}")
+    if raw_dir is not None:
+        result.notes.append("--raw-dir 사용: 사람 점검 시트는 만들지 않았다(변환 전 원본 보관용)")
+        return result
     sheet = settings.eval_dir / f"groundedness_review_{date}{_tag_suffix(args)}.csv"
     sample = sample_for_review(records)
     written = write_review_sheet(sheet, sample, texts)
     blind = blind_path_for(sheet)
     blind_written = write_blind_sheet(blind, sample, texts)
-    result.notes.append(f"항목별 판정: {items_path.name}")
     result.notes.append(
         f"점검 시트(원본) {'생성' if written else '이미 있어 덮어쓰지 않음'}: {sheet.name}"
     )
@@ -128,6 +166,46 @@ def run_groundedness(args: argparse.Namespace) -> SuiteResult:
         f"사람 점검용 blind 시트 {'생성' if blind_written else '이미 있어 덮어쓰지 않음'}: "
         f"{blind.name}"
     )
+    return result
+
+
+def run_groundedness_rejudge(args: argparse.Namespace) -> SuiteResult:
+    """E4: 저장된 생성 결과(--raw-dir)를 judge만 다시 돌려 채점한다(유료 LLM 호출, 생성 없음)."""
+    import json
+
+    from jobbrief.eval.budget import CostCapExceeded, guarded, total_cost
+    from jobbrief.eval.groundedness import DEFAULT_CORPS
+    from jobbrief.eval.groundedness_rejudge import rejudge_suite
+    from jobbrief.llm.client import AnthropicClient
+    from jobbrief.rag.store import ReportStore
+
+    if not args.raw_dir or not args.items_out:
+        raise SystemExit(
+            "--raw-dir(저장된 생성 결과 폴더)와 --items-out(항목 기록 저장 경로)이 필요합니다"
+        )
+    settings = get_settings()
+    wanted = set(args.corps.split(",")) if args.corps else None
+    corps = tuple(c for c in DEFAULT_CORPS if wanted is None or c[0] in wanted)
+    judge = AnthropicClient(settings)
+    (judge_run,), _ = guarded([judge], args.max_cost)
+    store = ReportStore(settings.chroma_dir, settings.embedding_model)
+    try:
+        result, records, _ = rejudge_suite(
+            judge_run, store, Path(args.raw_dir), corps=corps, settings=settings
+        )
+    except CostCapExceeded as exc:
+        raise SystemExit(f"{exc}. 부분 결과는 저장하지 않았고 판정에 쓰지 않습니다") from exc
+    result.config["cost_usd"] = round(total_cost([judge]), 4)
+    result.config["run_context"] = _run_context(
+        settings, [code for _, code in corps], judge_effort=getattr(judge, "effort", None)
+    )
+    items_path = Path(args.items_out)
+    items_path.parent.mkdir(parents=True, exist_ok=True)
+    items_path.write_text(
+        json.dumps([r.model_dump() for r in records], ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    result.notes.append(f"항목별 판정: {items_path.name}")
     return result
 
 
@@ -201,6 +279,7 @@ def run_gap_judge(args: argparse.Namespace) -> SuiteResult:
     """E6: 실행별 갭 분석 출력을 루브릭 5축으로 LLM-judge 채점한다(유료 LLM 호출)."""
     import json
 
+    from jobbrief.eval.budget import CostCapExceeded, guarded, total_cost
     from jobbrief.eval.gap_consistency import RunOutcome, load_experiences, load_pairs
     from jobbrief.eval.gap_rubric import load_rubric, run_gap_judge_suite
     from jobbrief.llm.client import AnthropicClient
@@ -211,15 +290,26 @@ def run_gap_judge(args: argparse.Namespace) -> SuiteResult:
         raise SystemExit("--outputs가 필요합니다(먼저 --suite gap_consistency를 실행하세요)")
     outcomes = [RunOutcome.model_validate(d) for d in json.loads(path.read_text("utf-8"))]
     inputs = settings.data_dir / "eval" / "gap_pilot"
-    result = run_gap_judge_suite(
-        AnthropicClient(settings),
-        outcomes,
-        load_pairs(inputs),
-        load_experiences(inputs),
-        load_rubric(settings.data_dir / "eval" / "rubrics.md"),
-        out_dir=settings.processed_dir / "eval_children",
-    )
+    judge = AnthropicClient(settings)
+    (judge_run,), _ = guarded([judge], args.max_cost)
+    try:
+        result = run_gap_judge_suite(
+            judge_run,
+            outcomes,
+            load_pairs(inputs),
+            load_experiences(inputs),
+            load_rubric(settings.data_dir / "eval" / "rubrics.md"),
+            out_dir=Path(args.raw_dir)
+            if args.raw_dir
+            else settings.processed_dir / "eval_children",
+        )
+    except CostCapExceeded as exc:
+        raise SystemExit(f"{exc}. 부분 결과는 판정에 쓰지 않습니다") from exc
     result.config["outputs_file"] = path.name
+    result.config["cost_usd"] = round(total_cost([judge]), 4)
+    result.config["run_context"] = _run_context(
+        settings, [], judge_effort=getattr(judge, "effort", None), with_index=False
+    )
     return result
 
 
@@ -617,6 +707,9 @@ def run_finance_qa(args: argparse.Namespace) -> SuiteResult:
     out_dir.mkdir(parents=True, exist_ok=True)
     outputs_path.write_text(json.dumps(runs, ensure_ascii=False, indent=2) + "\n", "utf-8")
     result.notes.append(f"질문별 기록: {outputs_path.name}")
+    result.config["run_context"] = _run_context(
+        settings, [], with_index=False, generator_effort=effort
+    )
     return result
 
 
@@ -628,6 +721,7 @@ SUITES: dict[str, Callable[[argparse.Namespace], SuiteResult]] = {
     "rag": run_rag,
     "rag_embedding": run_rag_embedding,
     "groundedness": run_groundedness,
+    "groundedness_rejudge": run_groundedness_rejudge,
     "groundedness_review": run_groundedness_review,
     "performance": run_performance,
     "gap_consistency": run_gap_consistency,
@@ -646,6 +740,7 @@ SUITES: dict[str, Callable[[argparse.Namespace], SuiteResult]] = {
 LLM_SUITES: set[str] = {
     "finance_qa",
     "groundedness",
+    "groundedness_rejudge",
     "performance",
     "gap_consistency",
     "gap_judge",
@@ -735,7 +830,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--max-cost",
         type=float,
-        help="finance_qa: 이 실행의 LLM 비용 상한(USD, 기본 0.6). 닿으면 멈추고 부분 기록만 남긴다",
+        help="이 실행의 LLM 비용 상한(USD). finance_qa는 기본 0.6, groundedness·"
+        "groundedness_rejudge·gap_judge는 주지 않으면 상한 없음. "
+        "닿으면 멈추고 부분 기록은 판정에 쓰지 않는다",
+    )
+    parser.add_argument(
+        "--raw-dir",
+        help="groundedness: 변환 전 원본 산출물(생성 결과·항목 기록)을 이 폴더에만 쓰고 "
+        "data/eval에는 쓰지 않는다(사람 점검 시트도 안 만든다). groundedness_rejudge: 저장된 "
+        "생성 결과가 있는 폴더. gap_judge: 중간 결과 폴더(Phase 14)",
+    )
+    parser.add_argument(
+        "--items-out",
+        help="groundedness(--raw-dir 사용 시)·groundedness_rejudge: 항목별 판정 기록 JSON 경로",
     )
     parser.add_argument("--emit-json", help="결과를 이 경로에 JSON으로 쓰고 저장·출력은 생략")
     args = parser.parse_args(argv)

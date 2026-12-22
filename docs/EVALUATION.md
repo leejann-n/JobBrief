@@ -344,6 +344,17 @@ b(출력 축소)·d(덧붙임 금지)는 E4가 3회 연속 미달해 중단하�
 - **기존 공개 파일에 적용한 결과**: 평가 결과·사람 점검 시트·정답표·초안 56개는 70자 규칙 위반 0건. `data/eval/gap_pilot/`·`data/eval/review_pilot/inputs/`는 평가 **고정 입력**이라 발췌 조각당 200자 이하가 규칙(70자는 "평가 결과 파일의 AI 인용" 규칙)이고, 6개 파일이 200자 규칙을 지킨다(`--fixed-input`으로 검사). 고정 입력을 70자 규칙으로 검사하면 위반으로 나오지만 규칙 대상이 아니다.
 - 변환은 .json만 지원한다(시트·.jsonl은 검사만). 사람 판정 시트(D)는 3단계 이후 4단계에서 만들 때 ID만 남긴 버전을 따로 쓰는 코드를 함께 만든다(청크 전문은 판정할 때만 별도 비공개 파일에).
 
+#### 구현 메모 (2026-12-22, 4-0 무료 준비 — 위 규칙을 바꾼 것이 아니라 실행 도구를 만든 기록)
+
+유료 실행 전에 규칙 G·A·C·D를 코드로 지키게 하는 도구를 만들었다(LLM 호출 없음, 테스트는 가짜 LLM).
+
+- **비용 상한(G)**: `eval/budget.py`의 `CostGuard`·`GuardedLLM`. 생성·judge 클라이언트의 토큰 사용량을 합쳐 비용을 계산하고, 호출 **직전**에 누적 비용이 상한 이상이면 `CostCapExceeded`로 거부한다. 한 호출의 비용은 미리 알 수 없어 상한을 넘는 폭은 최대 호출 1건이다. `run_eval.py --max-cost`가 `groundedness`·`groundedness_rejudge`·`gap_judge`에서 이 가드를 쓴다(주지 않으면 상한 없음, 기존 동작). 상한에 닿아 멈춘 실행의 부분 결과는 판정에 쓰지 않는다.
+- **실행 조건 기록(A)**: `eval_analysis/run_context.py`가 커밋 sha·미커밋 변경 여부, `prompts/` 전체 파일 SHA-256(LF 정규화), 모델, generator·judge effort, 색인 상태(회사별 접수번호·청크 수·임베딩 모델)를 `result.config.run_context`에 넣는다. 결과마다 `cost_usd`도 기록한다.
+- **E4 새 실행의 원본 분리(A 발췌 규칙)**: `groundedness --raw-dir <폴더>`는 회사별 생성 결과(`groundedness_risks_*.json`)와 항목 기록을 그 폴더에만 쓰고 `data/eval`에는 아무것도 쓰지 않는다(사람 점검 시트도 만들지 않는다). 폴더는 `data/processed/phase14_raw/` 아래 실행마다 따로 쓴다(`eval_children`은 매 실행 덮어써진다).
+- **E4 judge만(C)**: `--suite groundedness_rejudge --raw-dir <생성 폴더> --items-out <기록 JSON>`. 생성은 하지 않고 저장된 생성 결과를 읽어, 인용 청크 전문은 색인에서 청크 ID로 복원한다(`ReportStore.chunks_by_id`, 읽기 전용). 채점·판정 계산은 원래 실행과 같은 함수(`_judge_company`·`compute_result`)이고 항목 ID도 같아 pass 사이를 항목 단위로 비교할 수 있다. 인용 청크가 색인에 없으면 즉시 예외(생성 때와 같은 색인으로만 재채점 가능). 실제 색인으로 기존 생성 결과의 인용 청크를 전부 복원할 수 있음을 무료로 확인했다.
+- **뒤집힌 항목 시트(D)**: `scripts/phase14_flip_sheet.py --passes <3개 항목 기록> --raw-dir <비공개 폴더> --ids-out <커밋용 CSV>`. 뒤집힘의 정의는 항목 단위 strict 라벨(supported 대 그 외)이 pass마다 같지 않은 것이다(부분 지지↔미지지만 바뀐 것은 뒤집힘이 아니다). judge 오류가 있는 항목은 제외하고 기록한다. 30개를 넘으면 시드 20261222로 뽑고, 순서는 같은 시드로 섞는다. 판정용 시트는 제목·설명·청크 전문과 빈 판정 칸만 있고 judge 정보가 없으며 비공개 폴더에만 둔다. 커밋용 시트는 항목·청크 ID뿐이다.
+- 테스트 23개 추가(`tests/test_phase14_collection.py`, `tests/test_eval_phase14_cli.py`).
+
 #### H. 무료 재분석 (탐색적, 임계 없음)
 
 E2 구간, effort 비용·속도·품질 3축, 속도 부트스트랩, 프롬프트별 부분 지지, judge 점수 분포, E7 구간. 통계 방법은 A와 같다.
