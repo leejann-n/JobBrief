@@ -5,6 +5,7 @@
 - a       (유료) E9-a: 면접관 첫 반응 48건(3회 × 질문 8 × 답변 2종)
 - c       (유료) E9-c: 종단 세션 2판(좋은 답변 지원자·약한 답변 지원자)
 - b       (유료) E9-b: 답변 피드백 48건. 누적 비용이 중간 점검 $2.5를 넘으면 거부
+- a2      (유료) E9 v2: E9-a만 재실행(프롬프트 한 줄 추가본, 상한 $1, 한 번만). analyze2는 C1~C3
 - sheet   (무료) 1회차 16건 사람 판정 시트
 - analyze (무료) 코드 검사·Q3·Q5(와 `--human`이 있으면 Q1·Q2·Q4)
 
@@ -41,15 +42,30 @@ FROZEN = {  # docs/EVALUATION.md "동결 기록"
 }
 
 
-def _verify_frozen() -> None:
-    """입력·프롬프트가 동결 기록과 같고 추적 파일에 미커밋 변경이 없어야 실행한다."""
+V2_CAP = 1.0  # E9 v2 사전 등록: 상한 $1
+V2_RAW = ROOT / "data/processed/e9_v2_raw"
+
+
+def _verify_frozen(*, v2: bool = False) -> None:
+    """입력·프롬프트가 동결 기록과 같고 추적 파일에 미커밋 변경이 없어야 실행한다.
+
+    v2는 입력만 같은 해시여야 하고, 면접관 프롬프트는 'v1 + 등록된 한 줄'이어야 한다.
+    """
+    from jobbrief.eval.mock_e9 import v2_prompt_is_v1_plus_registered_line
     from jobbrief.eval_analysis.redact import normalized_bytes
     from jobbrief.eval_analysis.run_context import git_state
 
+    inputs = "data/eval/mock_interview/e9_inputs.json"
     for rel, expected in FROZEN.items():
+        if v2 and rel != inputs:
+            continue
         actual = hashlib.sha256(normalized_bytes(ROOT / rel)).hexdigest()
         if actual != expected:
             raise SystemExit(f"동결 기록과 다릅니다(그 실행은 무효): {rel}")
+    if v2:
+        prompt = normalized_bytes(ROOT / "prompts/interview/mock_interviewer.md").decode("utf-8")
+        if not v2_prompt_is_v1_plus_registered_line(prompt):
+            raise SystemExit("면접관 프롬프트가 'v1 + 등록된 한 줄'이 아닙니다(그 실행은 무효)")
     if git_state(ROOT)["dirty"]:
         raise SystemExit("추적 파일에 커밋되지 않은 변경이 있습니다. 커밋한 뒤 실행하세요")
 
@@ -83,23 +99,24 @@ def _context(raw: Path, stage: str, client_effort: str) -> None:
     )
 
 
-def _paid(args: argparse.Namespace, stage: str, work):  # type: ignore[no-untyped-def]
+def _paid(args: argparse.Namespace, stage: str, work, *, v2: bool = False):  # type: ignore[no-untyped-def]
     """공통: 동결 검사 → 비용 가드(총 상한 − 누적) → `work(fx, llm)` → 원장 기록."""
     from jobbrief.eval.budget import CostCapExceeded, guarded, total_cost
     from jobbrief.eval.mock_e9 import load_fixtures
     from jobbrief.llm.client import AnthropicClient
 
-    _verify_frozen()
-    raw = Path(args.raw_dir)
+    _verify_frozen(v2=v2)
+    raw = V2_RAW if v2 else Path(args.raw_dir)
+    cap = V2_CAP if v2 else TOTAL_CAP
     raw.mkdir(parents=True, exist_ok=True)
     spent = _spent(raw)
     if stage == "b" and spent > CHECKPOINT:
         raise SystemExit(
             f"중간 점검: 누적 ${spent:.3f}가 ${CHECKPOINT}를 넘었습니다. 멈추고 보고하세요."
         )
-    remaining = TOTAL_CAP - spent
+    remaining = cap - spent
     if remaining <= 0:
-        raise SystemExit(f"총 상한 ${TOTAL_CAP}에 닿았습니다(누적 ${spent:.3f})")
+        raise SystemExit(f"총 상한 ${cap}에 닿았습니다(누적 ${spent:.3f})")
     client = AnthropicClient()
     (llm,), _ = guarded([client], remaining)
     _context(raw, stage, client.effort)
@@ -140,6 +157,28 @@ def cmd_a(args: argparse.Namespace) -> int:
 
     rows = _paid(args, "a", lambda fx, llm, raw: run_a(fx, llm, raw / "a.json"))
     print(f"E9-a {len(rows)}건 저장")  # noqa: T201
+    return 0
+
+
+def cmd_a2(args: argparse.Namespace) -> int:
+    """E9 v2: E9-a만 다시(사전 등록: 프롬프트 한 줄 추가, 상한 $1, 한 번만)."""
+    from jobbrief.eval.mock_e9 import run_a
+
+    if (V2_RAW / "a.json").exists():
+        raise SystemExit("E9 v2는 한 번만 실행합니다(사전 등록). 이미 a.json이 있습니다")
+    rows = _paid(args, "a2", lambda fx, llm, raw: run_a(fx, llm, raw / "a.json"), v2=True)
+    print(f"E9 v2 E9-a {len(rows)}건 저장")  # noqa: T201
+    return 0
+
+
+def cmd_analyze2(args: argparse.Namespace) -> int:
+    """E9 v2 분석(C1~C3)."""
+    from jobbrief.eval_analysis.e9 import v2_result
+
+    out = v2_result(_read(V2_RAW, "a.json")) | {"cost_usd": _spent(V2_RAW)}
+    text = json.dumps(out, ensure_ascii=False, indent=2, default=str)
+    (V2_RAW / "analysis.json").write_text(text + "\n", "utf-8")
+    print(text)  # noqa: T201
     return 0
 
 
@@ -224,6 +263,8 @@ def main() -> int:
     sub = parser.add_subparsers(dest="cmd", required=True)
     for name, fn in (("probe", cmd_probe), ("a", cmd_a), ("c", cmd_c), ("b", cmd_b)):
         sub.add_parser(name).set_defaults(fn=fn)
+    sub.add_parser("a2").set_defaults(fn=cmd_a2)
+    sub.add_parser("analyze2").set_defaults(fn=cmd_analyze2)
     sub.add_parser("sheet").set_defaults(fn=cmd_sheet)
     an = sub.add_parser("analyze")
     an.add_argument("--human", help="사람이 채운 시트 CSV")

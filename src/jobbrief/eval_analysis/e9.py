@@ -92,6 +92,25 @@ def code_checks(
     return {k: {"violations": v, "count": len(v), "met": not v} for k, v in out.items()}
 
 
+def v2_result(a_rows: Sequence[dict[str, Any]]) -> dict[str, Any]:
+    """E9 v2(사전 등록): E9-a 재실행의 C1~C3만. 모두 위반 0이면 "C3 충족(v2, E9-a 한정)"."""
+    checks = code_checks(a_rows, [], [])
+    c13 = {k: checks[k] for k in ("C1", "C2", "C3")}
+    follow = [r for r in a_rows if r["outcome"] == "follow_up"]
+    ok = all(v["met"] for v in c13.values()) and len(a_rows) == 48
+    return {
+        "n_reactions": len(a_rows),
+        "n_follow_ups": len(follow),
+        "checks": c13,
+        "verdict": "C3 충족(v2, E9-a 한정)" if ok else "C3 미충족(v2)",
+        "reactions": reaction_summary(a_rows),
+        "seconds_p50_p95": [
+            statistics.median(r["seconds"] for r in a_rows) if a_rows else None,
+            percentile_nearest_rank([r["seconds"] for r in a_rows], 0.95),
+        ],
+    }
+
+
 def reaction_summary(a_rows: Sequence[dict[str, Any]]) -> dict[str, Any]:
     """회차·종류별 첫 반응 분포와 면접관의 원래 action(보조 정보, 임계 없음)."""
     out: dict[str, Any] = {}

@@ -10,12 +10,14 @@ import pytest
 
 from jobbrief.eval.mock_e9 import (
     AXES,
+    V2_LINE,
     first_reaction,
     load_fixtures,
     project_cost,
     run_a,
     run_b,
     run_session,
+    v2_prompt_is_v1_plus_registered_line,
 )
 from jobbrief.eval_analysis.e9 import (
     build_sheet,
@@ -26,6 +28,7 @@ from jobbrief.eval_analysis.e9 import (
     q5,
     reaction_summary,
     sheet_report,
+    v2_result,
 )
 from jobbrief.interview.mock_select import select_questions
 from test_interview import _llm, _move, _review_payload
@@ -234,6 +237,25 @@ def test_sheet_hides_labels_and_defects_for_good_rows_and_prefills_no_follow_up(
             assert row["(a)"] == "아니오" and "규칙으로 채움" in row["메모"]  # 꼬리 질문 없음
         else:
             assert row["(a)"] == "" and row["(b)"] == ""  # 사람이 채운다
+
+
+def test_v2_prompt_is_exactly_v1_plus_the_registered_line() -> None:
+    text = (ROOT / "prompts/interview/mock_interviewer.md").read_bytes().decode("utf-8")
+    assert v2_prompt_is_v1_plus_registered_line(text)
+    assert not v2_prompt_is_v1_plus_registered_line(text.replace(V2_LINE + "\n", ""))  # 줄 없음
+    assert not v2_prompt_is_v1_plus_registered_line(text.replace("면접관입니다", "면접관 입니다"))
+    assert not v2_prompt_is_v1_plus_registered_line(text + V2_LINE + "\n")  # 두 번 들어감
+
+
+def test_v2_result_needs_all_48_reactions_and_zero_violations(fx) -> None:  # type: ignore[no-untyped-def]
+    rows = _a_rows(fx)
+    ok = v2_result(rows)
+    assert ok["verdict"] == "C3 충족(v2, E9-a 한정)" and ok["n_follow_ups"] == 24
+    rows[0] = {**rows[0], "c3_violations": ["물음표 2개 > 1개"]}
+    assert v2_result(rows)["verdict"] == "C3 미충족(v2)"
+    assert (
+        v2_result(rows[:47])["verdict"] == "C3 미충족(v2)"
+    )  # 건수가 모자라면 충족으로 세지 않는다
 
 
 def test_sheet_report_keeps_human_claude_and_rule_apart(fx, tmp_path: Path) -> None:  # type: ignore[no-untyped-def]

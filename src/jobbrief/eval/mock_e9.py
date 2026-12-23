@@ -33,6 +33,24 @@ from jobbrief.schemas.interview import InterviewQuestion, InterviewResult, MockR
 
 INPUTS_PATH = Path("data/eval/mock_interview/e9_inputs.json")
 KINDS = ("weak", "good")
+V1_PROMPT_SHA = "cf042a254f7e2b445c1c5c9e95174c72eb6414f807162f466541f8257a8dd8a3"
+# E9 v2 사전 등록(docs/EVALUATION.md): 면접관 프롬프트에 이 한 줄만 추가한다.
+V2_LINE = "- 질문은 하나만, 물음표는 1개만 씁니다. 두 가지를 한 번에 묻지 않습니다."
+V2_ANCHOR = "- 한 번에 질문 하나만 합니다."  # V2_LINE은 이 규칙 바로 아래 줄
+
+
+def v2_prompt_is_v1_plus_registered_line(text: str) -> bool:
+    """프롬프트가 'v1 + 등록된 한 줄(첫 규칙 바로 아래)'인지 확인한다(해시는 LF 정규화 기준)."""
+    import hashlib
+
+    lines = text.replace("\r\n", "\n").split("\n")
+    hits = [i for i, line in enumerate(lines) if line == V2_LINE]
+    if len(hits) != 1 or not lines[hits[0] - 1].startswith(V2_ANCHOR):
+        return False
+    rest = "\n".join(lines[: hits[0]] + lines[hits[0] + 1 :])
+    return hashlib.sha256(rest.encode("utf-8")).hexdigest() == V1_PROMPT_SHA
+
+
 AXES = ("answers_question", "specificity", "company_link", "delivery")
 ROUNDS = 3
 PROBE = (("iq-02", "weak"), ("iq-07", "good"), ("iq-13", "weak"))  # 단가 실측: 면접관 3회
