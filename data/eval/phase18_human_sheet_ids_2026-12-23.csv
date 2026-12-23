@@ -1,0 +1,31 @@
+﻿sheet_id,run,item_id,human_verdict,human_note,judged_by
+s01,0,00164742:risk:5,2,Claude 판정(사람 아님). 통화선물·옵션은 제시된 청크에 없음(Matching만 확인). 수치는 모두 일치,claude
+s02,3,00126380:business_direction:3,1,Claude 판정(사람 아님).,claude
+s03,3,00126380:risk:3,1,Claude 판정(사람 아님).,claude
+s04,1,00164742:business_direction:2,1,Claude 판정(사람 아님).,claude
+s05,0,00872984:business_direction:2,1,Claude 판정(사람 아님).,claude
+s06,3,00164742:risk:4,1,Claude 판정(사람 아님).,claude
+s07,2,00382199:risk:4,1,Claude 판정(사람 아님).,claude
+s08,3,00164742:business_direction:2,1,Claude 판정(사람 아님).,claude
+s09,2,00382199:business_direction:5,1,Claude 판정(사람 아님).,claude
+s10,0,00164742:risk:3,1,Claude 판정(사람 아님).,claude
+s11,1,00126380:risk:5,1,Claude 판정(사람 아님).,claude
+s12,1,00872984:risk:2,1,Claude 판정(사람 아님).,claude
+s13,2,00126380:risk:3,1,Claude 판정(사람 아님).,claude
+s14,1,00126380:risk:3,1,Claude 판정(사람 아님).,claude
+s15,3,00382199:risk:3,1,Claude 판정(사람 아님).,claude
+s16,1,00382199:business_direction:3,1,Claude 판정(사람 아님).,claude
+s17,2,00872984:risk:2,1,Claude 판정(사람 아님).,claude
+s18,0,00164742:business_direction:4,1,Claude 판정(사람 아님).,claude
+s19,0,00382199:risk:5,1,Claude 판정(사람 아님).,claude
+s20,0,00382199:business_direction:1,1,Claude 판정(사람 아님).,claude
+s21,1,00126380:business_direction:1,1,Claude 판정(사람 아님).,claude
+s22,0,00164742:business_direction:5,1,Claude 판정(사람 아님).,claude
+s23,3,00126380:risk:2,1,Claude 판정(사람 아님).,claude
+s24,3,00872984:risk:4,1,Claude 판정(사람 아님).,claude
+s25,1,00872984:risk:4,1,Claude 판정(사람 아님).,claude
+s26,0,00126380:risk:2,1,Claude 판정(사람 아님).,claude
+s27,2,00126380:business_direction:1,1,Claude 판정(사람 아님).,claude
+s28,2,00164742:risk:3,1,Claude 판정(사람 아님).,claude
+s29,0,00872984:business_direction:4,1,Claude 판정(사람 아님).,claude
+s30,0,00164742:risk:2,1,Claude 판정(사람 아님). 문장이 중간에 잘렸지만 적힌 내용은 청크와 일치,claude
