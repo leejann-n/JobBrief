@@ -43,6 +43,7 @@ _GAP_OUT = (
     "business_direction",
     "risk_available",
     "report_year",
+    "risk_verification",
     "experiences",
     "gaps",
     "fit_summary",
@@ -108,13 +109,17 @@ def _news_branch(nodes: dict[str, Any]) -> Any:
 
 
 def _gap_branch(nodes: dict[str, Any]) -> Any:
-    """갭 가지: [스냅샷 ∥ 리스크 ∥ 경험 불러오기] 모두 끝나면 갭. 공시 목록은 기다리지 않는다."""
-    prerequisites = ("company_snapshot", "risk_analysis", "load_experiences")
+    """갭 가지: [스냅샷 ∥ 리스크→근거 검증 ∥ 경험 불러오기] 모두 끝나면 갭(공시 목록은 안 기다림).
+
+    근거 검증(`verify_risks`)은 꺼져 있으면 아무것도 하지 않고 통과한다(기본 꺼짐).
+    """
+    prerequisites = ("company_snapshot", "verify_risks", "load_experiences")
     branch = StateGraph(BriefState)
-    for name in (*prerequisites, "gap_analysis"):
+    for name in ("risk_analysis", *prerequisites, "gap_analysis"):
         branch.add_node(name, nodes[name])
-    for name in prerequisites:
+    for name in ("company_snapshot", "risk_analysis", "load_experiences"):
         branch.add_edge(START, name)
+    branch.add_edge("risk_analysis", "verify_risks")
     branch.add_edge(list(prerequisites), "gap_analysis")
     branch.add_edge("gap_analysis", END)
     return branch.compile(checkpointer=False)

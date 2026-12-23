@@ -29,6 +29,14 @@ EFFORT_LEVELS = ("low", "medium", "high", "xhigh", "max")
 DEFAULT_EFFORT = "high"
 
 
+# 평가의 비용 계산용: sonnet-5-5 단가($2/$10 per MTok, 캐시 포함)에 대한 배수. 목록에 없는 모델을
+# 따로 지정(`model=`)하면 단가를 모르므로 만들 수 없다.
+MODEL_PRICE_MULTIPLIER: dict[str, float] = {
+    "claude-sonnet-5-5": 1.0,
+    "claude-opus-5-5": 2.0,  # $4/$20
+}
+
+
 def _check_effort(effort: str) -> str:
     """effort 값을 검증한다."""
     if effort not in EFFORT_LEVELS:
@@ -183,14 +191,18 @@ class AnthropicClient:
         settings: Settings | None = None,
         client: Any | None = None,
         effort: str = DEFAULT_EFFORT,
+        model: str | None = None,
     ) -> None:
         """`effort`는 이 클라이언트의 기본 추론 강도다. 호출마다 `effort=` kw로 바꿀 수 있다.
 
         설정 파일 값은 읽지 않는다. 브리프 그래프용은 `make_brief_client`가 설정에서 읽어 넘기고,
-        judge 같은 나머지 클라이언트는 항상 기본값(high)이다.
+        judge 같은 나머지 클라이언트는 항상 기본값(high)이다. `model`을 주면 이 클라이언트만
+        그 모델을 쓴다(평가의 다른 모델 judge 전용, 없으면 `LLM_MODEL`).
         """
         self.settings = settings or get_settings()
         self.effort = _check_effort(effort)
+        self.model = model or self.settings.llm_model
+        self.price_multiplier = MODEL_PRICE_MULTIPLIER.get(self.model, 1.0)
         self.call_log: list[dict[str, Any]] = []  # 호출마다 라벨·토큰(추론 포함)·시간(실험용)
         if client is None:
             import anthropic
@@ -207,7 +219,7 @@ class AnthropicClient:
     def _call(self, system: str, user: str, **kw: Any) -> str:
         effort = kw.get("effort", self.effort)  # 값 검증은 complete·complete_json에서(재시도 전)
         request: dict[str, Any] = {
-            "model": self.settings.llm_model,
+            "model": self.model,
             "max_tokens": kw.get("max_tokens", self.settings.llm_max_tokens),
             "system": f"{self._guardrails}\n\n{system}",
             "messages": [{"role": "user", "content": user}],

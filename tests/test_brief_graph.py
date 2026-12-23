@@ -141,6 +141,9 @@ class FakeRetriever:
             score=0.9,
         )
 
+    def chunks_by_id(self, chunk_ids):
+        return {cid: self._chunk() for cid in chunk_ids}
+
     def retrieve_risks(self, corp_code: str):
         if self.fail:
             raise RuntimeError("chroma down")
@@ -275,6 +278,66 @@ def test_full_flow_success(
     assert "뉴스" not in md
     assert "[^1]" in md
     assert "dart.fss.or.kr/dsaf001/main.do?rcpNo=2026" in md  # 사업보고서 청크 → 접수번호 링크
+
+
+def test_risk_verification_node_runs_between_risks_and_gap_when_enabled(
+    tmp_path: Path, listed_db: Path
+) -> None:
+    verifier_key = "교정하는 편집자"
+    responses = {
+        **RESPONSES,
+        RISK_KEY: json.dumps(
+            {
+                "risks": [
+                    {
+                        "title": "환율",
+                        "description": (
+                            "환율 변동이 매출에 영향을 줄 수 있다고 밝혔다. 또한 수요가 줄 것이다."
+                        ),
+                        "relevance_to_job": "연결",
+                        "chunk_ids": ["2026:1:0"],
+                    }
+                ],
+                "business_direction": [],
+            }
+        ),
+        verifier_key: json.dumps(
+            {
+                "items": [
+                    {
+                        "ref": "r1",
+                        "verdict": "trim",
+                        "delete_spans": [
+                            {
+                                "field": "description",
+                                "text": " 또한 수요가 줄 것이다.",
+                                "problem": "addition",
+                            }
+                        ],
+                        "reason": "청크에 없음",
+                    }
+                ]
+            }
+        ),
+    }
+    llm = FakeLLMClient({POSTING_KEY: _posting_json(), **responses})
+    deps = _deps(tmp_path, llm, verify_risks=True)
+    brief = run_brief(make_brief_graph(deps), posting_text=POSTING_TEXT)
+    assert brief.errors == {}
+    assert brief.risks[0].description == "환율 변동이 매출에 영향을 줄 수 있다고 밝혔다."
+    assert brief.risk_verification.ran
+    assert brief.risk_verification.items[0].action == "trimmed"
+    assert "verify_risks" in brief.timings
+    assert len(llm.calls) == 6  # 기본 5회 + 검증 1회
+    # 갭 분석 입력에는 검증된 설명이 들어간다
+    gap_user = next(u for s, u in llm.calls if GAP_KEY in s)
+    assert "또한 수요가 줄 것이다" not in gap_user
+
+
+def test_risk_verification_is_off_by_default(tmp_path: Path, listed_db: Path) -> None:
+    llm = _llm()
+    brief = run_brief(make_brief_graph(_deps(tmp_path, llm)), posting_text=POSTING_TEXT)
+    assert not brief.risk_verification.ran and len(llm.calls) == 5
 
 
 class SlowDart(FakeDart):

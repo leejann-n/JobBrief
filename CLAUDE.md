@@ -28,7 +28,7 @@
 |---|---|
 | 언어 | Python 3.11+ |
 | 패키지 관리 | uv (`pyproject.toml`) |
-| LLM | Anthropic Claude API (`anthropic` SDK). 모델명은 `.env`의 `LLM_MODEL`로만 지정 |
+| LLM | Anthropic Claude API (`anthropic` SDK). 모델명은 `.env`의 `LLM_MODEL`로만 지정. **예외(Phase 18, 2026-12-23 승인)**: 평가 코드(`src/jobbrief/eval*`, `scripts/run_eval.py`)에서만 `JUDGE_LLM_MODEL`로 judge 모델을 따로 지정할 수 있다. 제품 경로(`graph`, `analysis`, `documents`, `interview`, `ui`)는 이 설정을 읽지 않으며 테스트가 이를 확인한다 |
 | 오케스트레이션 | LangGraph |
 | 스키마/검증 | Pydantic v2 |
 | 정형 데이터 (재무) | SQLite (`data/processed/jobbrief.db`), 접근은 SQLAlchemy Core 또는 sqlite3 |
@@ -107,6 +107,9 @@ uv run python scripts/run_eval.py --suite groundedness --raw-dir data/processed/
 uv run python scripts/phase14_flip_sheet.py --passes <기록1.json> <기록2.json> <기록3.json> --raw-dir data/processed/phase14_raw/flip --ids-out <커밋용.csv>   # E4 judge가 뒤집힌 항목의 사람 판정 시트(판정용 전문 시트는 비공개 폴더, 커밋용은 ID만, LLM 호출 없음)
 uv run python scripts/phase14_redact.py check <파일·폴더...>   # 공개 전 발췌 검사: 사업보고서 원문과 70자 넘는 연속 일치, snippet 200자(평가 고정 입력은 --fixed-input). 새 평가 결과·시트는 커밋 전에 convert로 변환(--raw, --out-dir, --record-name, --strip-keys)
 uv run python scripts/run_eval.py --suite review_run        # E7 (유료, --all 제외). 초안 10개 첨삭 + 규칙 검사 + 사람 채점 시트(data/eval/review_sheet_<날짜>.csv). 이어서 --suite review_recount(LLM 없음, 저장된 출력 재집계). 사람 채점 후 `--suite review_judge`(유료, --all 제외), 이어서 `--suite review_review --review-sheet data/eval/review_sheet_<날짜>.csv`(LLM 없음). 사후 오탐 분석: `--suite review_fp --review-sheet data/eval/review_pilot/fp_cases_<날짜>.csv`(LLM 없음). E7 v2: `--suite review_run_v2`(유료, --all 제외, 같은 날 outputs 파일이 있으면 거부) → `--suite review_judge_v2`(유료 20회, --all 제외) → `--suite review_compare`(LLM 없음, v1 대 v2 표)
+uv run python scripts/phase18.py run --raw-dir data/processed/phase18_raw/run1 [--corp 이름:회사코드 ...]   # Phase 18 한 회차(유료): 생성(A)→근거 검증(B)→judge. 기본 E4 4개사. 비용 상한 --max-cost(기본 $2.2)·--verify-cap(기본 $0.6). 원본은 git 제외 폴더에만
+uv run python scripts/phase18.py dev --raw-dir data/processed/phase18_raw/dev --corp SK하이닉스:<코드> ...   # 검증기 개발(유료, judge 없음, E4 4개사 거부, 상한 $1.5, `--reuse-generation`으로 저장된 생성 재사용)
+uv run python scripts/phase18.py judge2 --raw-dir <회차 폴더>   # 다른 모델 judge(JUDGE_LLM_MODEL, 유료, 평가 전용). 무료: `sheet --runs <회차 폴더...> --out-dir <비공개> --ids-out <커밋용 CSV>`(사람 판정 시트 30개), `analyze --runs <회차 폴더...> --human <ID 시트>`(사전 등록 규칙 계산)
 ```
 
 (스크립트는 해당 단계에서 만든다. 아직 없으면 만들고 이 목록을 최신으로 유지할 것.)

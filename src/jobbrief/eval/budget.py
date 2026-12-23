@@ -29,17 +29,20 @@ class CostGuard:
         if cap_usd <= 0:
             raise ValueError("비용 상한은 0보다 커야 합니다")
         self.cap = cap_usd
-        self._counters: dict[int, UsageCounter] = {}
+        self._counters: dict[int, tuple[UsageCounter, float]] = {}
 
     def watch(self, client: Any) -> None:
-        """클라이언트의 `usage` 카운터를 합산 대상에 넣는다(같은 카운터는 한 번만)."""
+        """클라이언트의 `usage` 카운터를 합산 대상에 넣는다(같은 카운터는 한 번만).
+
+        `price_multiplier`(sonnet-5-5 단가 대비 배수, 다른 모델 judge용)가 있으면 비용에 곱한다.
+        """
         usage = getattr(client, "usage", None)
         if usage is not None:
-            self._counters[id(usage)] = usage
+            self._counters[id(usage)] = (usage, float(getattr(client, "price_multiplier", 1.0)))
 
     def spent(self) -> float:
         """지금까지 쓴 비용($)."""
-        return sum(cost_usd(c.snapshot()) for c in self._counters.values())
+        return sum(cost_usd(c.snapshot()) * mult for c, mult in self._counters.values())
 
     def check(self) -> None:
         """상한에 닿았으면 `CostCapExceeded`."""

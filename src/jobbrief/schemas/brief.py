@@ -35,6 +35,32 @@ class RiskAnalysis(BaseModel):
     report_year: int | None = None
 
 
+class RemovedSpan(BaseModel):
+    """검증 노드가 항목에서 지운 구간(원문 그대로의 부분 문자열)."""
+
+    text: str
+    problem: Literal["addition", "widening", "subject_swap", "other"]
+
+
+class ItemVerification(BaseModel):
+    """항목 하나의 검증 기록. `ref`는 `r<순번>`(리스크)·`d<순번>`(사업 방향), 1부터."""
+
+    ref: str
+    action: Literal["keep", "trimmed", "dropped"]
+    title_before: str
+    description_before: str
+    removed: list[RemovedSpan] = Field(default_factory=list)
+    invalid_spans: int = 0  # 원문에 없어 무시한 삭제 요청 수
+    reason: str | None = None
+
+
+class RiskVerification(BaseModel):
+    """근거 검증 노드의 결과 기록. `ran=False`면 검증하지 않았다(꺼짐·보고서 없음·호출 실패)."""
+
+    ran: bool = False
+    items: list[ItemVerification] = Field(default_factory=list)
+
+
 class GapItem(BaseModel):
     """요구 역량 한 개에 대한 갭 판정."""
 
@@ -78,6 +104,7 @@ class JobBrief(BaseModel):
     risks: list[RiskItem] = Field(default_factory=list)
     business_direction: list[RiskItem] = Field(default_factory=list)
     report_year: int | None = None  # 리스크·사업 방향의 근거가 된 사업보고서 연도
+    risk_verification: RiskVerification = Field(default_factory=RiskVerification)
     gaps: list[GapItem] = Field(default_factory=list)
     fit_summary: str = ""
     key_points: KeyPoints | None = None  # 핵심 요약(모든 노드 완료 후 생성)

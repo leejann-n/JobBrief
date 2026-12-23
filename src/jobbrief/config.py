@@ -24,6 +24,12 @@ class Settings(BaseSettings):
     # 브리프 그래프 LLM 호출의 추론 강도(low|medium|high|xhigh|max). high는 파라미터를 보내지 않는
     # 기본 동작이다. 서류·면접·judge 클라이언트는 이 값을 읽지 않는다.
     llm_effort_brief: str = "high"
+    # 평가 전용(CLAUDE.md 예외, Phase 18): judge 모델을 따로 지정할 때만 쓴다. 비우면 llm_model.
+    # 제품 경로(graph·analysis·documents·interview·ui)는 이 값을 읽지 않는다(테스트로 확인).
+    judge_llm_model: str | None = None
+    # 근거 검증 노드(Phase 18): 리스크 분석 뒤에 인용 청크와 대조해 근거 없는 구간을 지운다.
+    # Phase 18 판정 전에는 제품 동작을 바꾸지 않도록 기본 꺼짐.
+    verify_risks: bool = False
 
     embedding_provider: str = "local"
     embedding_model: str = "BAAI/bge-m3"

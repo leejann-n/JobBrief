@@ -28,8 +28,10 @@ def old_structure_seconds(nodes: Mapping[str, float]) -> float:
 
 def new_structure_seconds(nodes: Mapping[str, float]) -> float:
     """새 구조의 예상 소요: 갭 가지와 뉴스 가지 중 늦게 끝나는 쪽 뒤에 핵심 요약이 온다."""
+    # 리스크 가지는 분석 뒤에 근거 검증(Phase 18, 꺼져 있으면 시간 없음)이 이어진다.
+    risk_branch = nodes.get("risk_analysis", 0.0) + nodes.get("verify_risks", 0.0)
     gap_branch = max(
-        nodes.get(n, 0.0) for n in ("company_snapshot", "risk_analysis", "load_experiences")
+        nodes.get("company_snapshot", 0.0), risk_branch, nodes.get("load_experiences", 0.0)
     ) + nodes.get("gap_analysis", 0.0)
     return (
         _head(nodes)

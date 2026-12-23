@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from collections.abc import Sequence
 from functools import lru_cache
 
 from jobbrief.rag.dedup import DEFAULT_THRESHOLD as DEFAULT_DEDUP_THRESHOLD
@@ -87,6 +88,10 @@ class ReportRetriever:
             if len(hits) >= k or fetch >= total:
                 return hits[:k]
             fetch = min(fetch * 3, total)
+
+    def chunks_by_id(self, chunk_ids: Sequence[str]) -> dict[str, RetrievedChunk]:
+        """청크 ID로 청크 전문을 읽는다(근거 검증 노드용, `ReportStore.chunks_by_id`와 같다)."""
+        return self.store.chunks_by_id(chunk_ids)
 
     def retrieve_risks(
         self, corp_code: str, k_per_query: int = 3, *, rcept_no: str | None = None

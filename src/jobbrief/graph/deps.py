@@ -45,6 +45,8 @@ class BriefDeps:
     on_event: EventCallback | None = None
     news_days: int | None = None
     now: Callable[[], datetime] = field(default=datetime.now)
+    # 근거 검증 노드(Phase 18). 꺼짐이면 노드가 LLM 없이 항목을 그대로 통과시킨다.
+    verify_risks: bool = False
 
 
 def default_deps(
@@ -95,4 +97,5 @@ def default_deps(
         ensure_financials=ensure_financials if ingest else None,
         ensure_index=ensure_index if ingest else None,
         on_event=on_event,
+        verify_risks=settings.verify_risks,
     )
