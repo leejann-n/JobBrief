@@ -14,6 +14,7 @@ from jobbrief.ui.runner import BriefRun, BriefView
 from jobbrief.ui.state import brief_title, current_brief
 
 STATUS_WORD = {"start": "진행 중", "done": "완료", "error": "실패"}
+SKIPPED = "재무·리스크 분석을 건너뜁니다."
 FLOW_NODES = (
     "parse_posting",
     "resolve_company",
@@ -51,10 +52,34 @@ def company_missing_reason(view: BriefView) -> str | None:
     if view.corp_code is not None:
         return None
     if view.company_resolution == "user_none":
-        return "회사 선택 화면에서 '해당 없음'을 선택했습니다."
+        return f"회사 선택 화면에서 '해당 없음'을 선택했습니다. {SKIPPED}"
     if view.company_resolution == "not_found":
-        return "DART에서 회사를 찾지 못했습니다(비상장 등)."
+        return f"DART에서 회사를 찾지 못했습니다(미등록이거나 이름이 다름). {SKIPPED}"
     return "회사를 특정하지 못했습니다."
+
+
+def company_skip_reason(view: BriefView) -> str | None:
+    """재무·리스크가 없는 이유. 회사 매칭 실패와 공시 없음을 구분한다.
+
+    자료가 있거나 가져오다 실패한 경우는 None(호출부가 실패 내용을 그대로 보인다).
+    """
+    if reason := company_missing_reason(view):
+        return reason
+    company = view.company
+    if company is None or company.available or view.risk_available:
+        return None
+    if {"prepare_company_data.financials", "company_snapshot"} & view.errors.keys():
+        return None
+    # 공시가 있거나 조회에 실패했으면 "공시가 없는 회사"라고 말할 수 없다
+    if (view.news and view.news.disclosures) or "news_digest" in view.errors:
+        return f"DART에 사업보고서 재무제표가 없는 회사라 {SKIPPED}"
+    return f"DART 공시가 없는 회사라 {SKIPPED}"
+
+
+def has_financial_data(brief: JobBrief) -> bool:
+    """이 브리프의 회사에 재무 자료가 있는지. 표시가 없는 옛 브리프는 있다고 본다."""
+    dart = brief.data_availability.get("dart")
+    return dart is not False and not (dart and not brief.company.available)
 
 
 def citation_markdown(c: Citation) -> str:

@@ -13,7 +13,7 @@ from jobbrief.logging_setup import setup_logging
 from jobbrief.ui.demo import is_demo
 from jobbrief.ui.experience_editor import render_experience_editor
 from jobbrief.ui.masthead import render_ai_notice, render_masthead
-from jobbrief.ui.sidebar import render_sidebar
+from jobbrief.ui.sidebar import render_key_warning, render_sidebar
 from jobbrief.ui.state import ensure_demo_brief
 from jobbrief.ui.tab_analysis import render_analysis_tab
 from jobbrief.ui.tab_documents import render_documents_tab
@@ -46,6 +46,7 @@ def main() -> None:
     ensure_demo_brief()  # 데모 모드에서만: 첫 예시를 바로 보여 준다
     render_sidebar()
     render_masthead()
+    render_key_warning()
     labels = ["1면 · 분석", "2면 · 서류 준비", "3면 · 면접 준비", "4면 · 내 경험"]
     demo = is_demo()
     tabs = st.tabs(labels if demo else [*labels, "뉴스 검색"])

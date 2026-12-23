@@ -82,8 +82,9 @@ def api_status() -> dict[str, bool]:
     """API 키 설정 여부(값은 노출하지 않는다)."""
     s = get_settings()
     return {
-        "Anthropic": s.anthropic_api_key is not None,
-        "DART": s.dart_api_key is not None,
+        # 빈 값(`KEY=`)은 없는 것으로 본다
+        "Anthropic": bool(s.anthropic_api_key),
+        "DART": bool(s.dart_api_key),
         "네이버 검색(뉴스 탭)": bool(s.naver_client_id and s.naver_client_secret),
     }
 

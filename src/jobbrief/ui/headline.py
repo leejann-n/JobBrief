@@ -7,7 +7,7 @@ from html import escape
 import streamlit as st
 
 from jobbrief.schemas.brief import KeyPoint
-from jobbrief.ui.components import no_data
+from jobbrief.ui.components import company_skip_reason, no_data
 from jobbrief.ui.notice import notice
 from jobbrief.ui.page_notes import SLOTS, page_notes, sources_html, sup_html
 from jobbrief.ui.runner import BriefView
@@ -44,11 +44,20 @@ def render_key_points(view: BriefView) -> None:
         if view.summary_predates:
             notice("info", "이전 버전 브리프라 핵심 요약이 없습니다. 다시 만들면 생깁니다.")
         else:
-            no_data(view.errors.get("key_summary") or "요약할 브리프 내용이 부족합니다.")
+            no_data(
+                view.errors.get("key_summary")
+                or company_skip_reason(view)
+                or "요약할 브리프 내용이 부족합니다."
+            )
         return
     numbers = page_notes(view).headline
+    # 1·2칸은 회사 자료가 근거라, 자료가 없으면 그 이유를 적는다
+    skipped = company_skip_reason(view)
+    reasons = {"company": skipped, "recent_issue": skipped}
     columns = "".join(
-        _column_html(i, tag, getattr(view.key_points, field), numbers[i - 1], why)
+        _column_html(
+            i, tag, getattr(view.key_points, field), numbers[i - 1], reasons.get(field) or why
+        )
         for i, (field, tag, why) in enumerate(SLOTS, start=1)
     )
     st.markdown(

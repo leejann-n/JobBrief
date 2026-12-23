@@ -9,7 +9,7 @@ import streamlit as st
 from jobbrief.analysis.company import format_amount, growth_percent
 from jobbrief.schemas.company import CompanySnapshot, FinancialYear
 from jobbrief.schemas.news import DisclosureItem
-from jobbrief.ui.components import citation_list, company_missing_reason, md_safe, no_data
+from jobbrief.ui.components import citation_list, company_skip_reason, md_safe, no_data
 from jobbrief.ui.runner import BriefView
 
 FS_BASIS = {"CFS": "연결", "OFS": "별도"}
@@ -112,10 +112,12 @@ def render_company(view: BriefView) -> None:
         return pending(view)
     c = view.company
     if not view.data_availability["dart"] or c is None:
-        return no_data(company_missing_reason(view) or "회사 정보가 없습니다.")
+        return no_data(company_skip_reason(view) or "회사 정보가 없습니다.")
     if not c.available:
         return no_data(
-            view.errors.get("company_snapshot") or "재무 데이터가 적재되어 있지 않습니다."
+            company_skip_reason(view)
+            or view.errors.get("company_snapshot")
+            or "재무 데이터가 적재되어 있지 않습니다."
         )
     basis = FS_BASIS.get(c.fs_basis or "", "")
     st.markdown(

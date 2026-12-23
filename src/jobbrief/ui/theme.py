@@ -135,6 +135,10 @@ CSS = f"""
 }}
 {_small_masthead(2)}
 {_small_masthead(3)}
+.jb-conn{{font-size:12px;color:{MUTED}}}
+.jb-dot{{margin-left:4px;cursor:default}}
+.jb-dot-on{{color:#2E7D32}}
+.jb-dot-off{{color:#C62828}}
 .jb-profile{{font-size:14px;line-height:1.7;color:{SUB}}}
 .jb-footnote{{line-height:1.7;color:{MUTED}}}
 [data-testid="stMarkdownContainer"] .jb-footnote{{font-size:12px}}
