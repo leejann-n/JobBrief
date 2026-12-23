@@ -136,9 +136,9 @@ def _review_folds(review: AnswerReview) -> None:
                 st.markdown(f"- {md_safe(f)}")
 
 
-def render_opinion(review: AnswerReview) -> None:
-    """편집자 의견: 점수 4칸과 고칠 점. 나머지는 접기."""
-    with st.container(key="jb-opinion"):
+def render_opinion(review: AnswerReview, *, key: str = "jb-opinion") -> None:
+    """편집자 의견: 점수 4칸과 고칠 점. 나머지는 접기. 여럿이면 `jb-opinion-…` 키를 준다."""
+    with st.container(key=key):
         _html('<p class="jb-kicker">편집자 의견</p>')
         cols = st.columns(len(SCORE_LABELS))
         for col, (key, label) in zip(cols, SCORE_LABELS.items(), strict=True):

@@ -20,12 +20,18 @@ from jobbrief.config import get_settings
 from jobbrief.documents.render import render_documents, render_review
 from jobbrief.graph.deps import BriefDeps, default_deps
 from jobbrief.graph.experience_names import experience_titles
+from jobbrief.interview.mock_store import latest_record, save_record
 from jobbrief.interview.render import render_answer_review, render_questions
 from jobbrief.llm.client import AnthropicClient, LLMClient, make_brief_client
 from jobbrief.schemas.brief import JobBrief
 from jobbrief.schemas.documents import DocumentsResult, EssayReview
 from jobbrief.schemas.experience import Experience
-from jobbrief.schemas.interview import AnswerReview, InterviewQuestion, InterviewResult
+from jobbrief.schemas.interview import (
+    AnswerReview,
+    InterviewQuestion,
+    InterviewResult,
+    MockRecord,
+)
 from jobbrief.schemas.posting import EssayQuestion
 from jobbrief.ui.demo import is_demo
 
@@ -263,6 +269,16 @@ def save_interview(result: InterviewResult, experiences: list[Experience]) -> No
     (out / f"{result.brief_id}.questions.md").write_text(
         render_questions(result, experiences), "utf-8"
     )
+
+
+def load_mock_record(brief_id: str) -> MockRecord | None:
+    """저장된 가장 최근 모의 면접 기록(없으면 None). 데모에서는 저장된 예시 기록이다."""
+    return latest_record(_interview_dir(), brief_id)
+
+
+def save_mock_record(record: MockRecord) -> None:
+    """모의 면접 기록을 저장한다(데모에서는 막는다)."""
+    save_record(_interview_dir(create=True), record)
 
 
 def _answer_path(brief_id: str, question_id: str, set_id: str) -> Path:

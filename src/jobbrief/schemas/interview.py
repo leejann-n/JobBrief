@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Literal, get_args
 
 from pydantic import BaseModel, Field
@@ -131,3 +132,18 @@ class MockSummary(BaseModel):
     weakest_axis: str | None = None
     common_improvements: list[str] = Field(default_factory=list)
     errors: dict[str, str] = Field(default_factory=dict)
+
+
+class MockRecord(BaseModel):
+    """저장되는 모의 면접 한 판: 선택한 질문, 대화 기록, 종료 여부, 종료 후 요약.
+
+    진행 중에도 턴마다 저장해 두면 `MockSession.resume`으로 이어서 할 수 있다.
+    """
+
+    brief_id: str
+    set_id: str = ""
+    question_ids: list[str] = Field(default_factory=list)  # 이 판에서 던질 준비 질문(순서대로)
+    turns: list[MockTurn] = Field(default_factory=list)
+    finished: bool = False
+    summary: MockSummary | None = None
+    created_at: datetime = Field(default_factory=datetime.now)

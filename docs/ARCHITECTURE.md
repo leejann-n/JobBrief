@@ -84,10 +84,10 @@ generate_questions → (사용자 답변) → review_answer → (P2) follow_up_q
 ```
 
 - 질문 번호(`iq-01`…)는 생성할 때마다 다시 시작하므로 `run_interview`가 세트 ID(`set_id`)를 붙인다. 화면의 답변 피드백은 `{brief_id}.answer-{question_id}.{set_id}.json`에 같은 ID와 함께 저장하고, 현재 세트 것만 읽는다(`ui/state.py`의 `load_answer_review`). 세트 ID 없이 저장된 옛 피드백은 지우지 않고 무시한다.
-- 그래프는 `generate_questions` 노드 하나(핵심 노드, 실패 시 중단)만 담는다(`run_interview`). `review_answer`는 답변이 생긴 뒤 `scripts/interview.py --answer`(또는 함수 직접 호출)로 따로 부르고, 모의 면접은 `interview/mock.py`의 `MockSession`이 맡는다(CLI 루프는 미구현).
+- 그래프는 `generate_questions` 노드 하나(핵심 노드, 실패 시 중단)만 담는다(`run_interview`). `review_answer`는 답변이 생긴 뒤 `scripts/interview.py --answer`(또는 함수 직접 호출)로 따로 부르고, 모의 면접은 `interview/mock.py`의 `MockSession`이 맡는다(CLI는 `scripts/mock_interview.py`, 화면은 3면의 "모의 면접" 방식 `ui/tab_mock.py`).
 - 코드가 보장하는 것: 질문의 `related`는 브리프에 있는 출처(ref → Citation)·경험 ID·자소서 문항 ID만 허용, 회사 이슈 질문은 인용이 없으면 제거, gap_probe는 갭 분석의 partial/none 역량만 대상(역량당 최대 2개, 없으면 0개), 카테고리별 개수(부족분 1회 재요청·초과분 절단·그래도 모자라면 `notes`), 문자 2-gram 자카드 0.5 이상인 유사 질문 제거.
 - 답변 피드백: 분량(글자 수, 분당 300~350자 기준 낭독 시간, 적정 60~90초)은 코드가 계산해 프롬프트(`answer_stats`)에 준다. 꼬리 질문은 정확히 2개, 개선 포인트는 4개까지, 구조 제안이 문장형 답안이면 `notes`에 경고한다. 모범 답안은 만들지 않는다.
-- 모의 면접: 다음 준비 질문은 LLM이 바꾸지 않고 그대로 사용, 꼬리 질문 상한(2회)은 LLM 판단과 무관하게 코드가 적용, 종료 후 답변별 피드백을 모아 점수 평균·최약 항목·반복 지적을 집계한다.
+- 모의 면접(Phase 13, 2026-12-23): 질문 5개는 저장된 예상 질문 세트에서 `mock_select.select_questions`가 분류별로 돌려 가며 뽑는다(LLM 호출 없음). 다음 준비 질문은 LLM이 바꾸지 않고 그대로 사용, 꼬리 질문 상한(2회)은 LLM 판단과 무관하게 코드가 적용(면접관 호출 수도 질문 수 × 3 이하), 면접 중에는 피드백하지 않고 종료 후 답변별 피드백(`review_answer`)을 모아 점수 평균·최약 항목·반복 지적을 집계한다. 면접관은 `effort=medium`으로 부르고 프롬프트 v2는 꼬리 질문의 근거를 지원자의 직전 답변으로만 제한한다(회사 사실은 이미 근거 검증된 준비 질문에만 있다). 면접관 호출이 실패하면 방금 낸 답변은 대화에서 빼서 다시 보낼 수 있게 하고, 답변은 2,000자까지 받는다. 한 판은 `{브리프 ID}.mock-{시작 시각}.json`(`MockRecord`)로 턴마다 같은 파일에 저장되어 `MockSession.resume`으로 이어서 할 수 있다(`data/user/`, git 제외). 평가용 코드 검사 C1~C4는 `mock_checks.py`(`EVALUATION.md` E9). 화면은 3면 위쪽의 연습 방식 버튼("질문별 연습" / "모의 면접")으로 고르고, 데모 모드에서는 저장된 한 판을 "다음 발화 보기"로 한 발화씩 다시 보여 준다(LLM·저장 없음, 입력창 비활성).
 
 ### 상태(State)
 
@@ -276,7 +276,7 @@ src/jobbrief/
 ├── rag/        report_parser.py, chunker.py, embedder.py, store.py, retriever.py, dedup.py, indexer.py
 ├── analysis/   posting.py, experience.py, company.py, news_policy.py, disclosures.py, risk.py, gap.py, finance_qa.py(재무 질의 파이프라인), finance_render.py(표기·한 줄 답·거절 문구)
 ├── documents/  interpret.py, materials.py, outline.py, review.py, context.py(프롬프트용 브리프 요약), notes.py(2면 각주 번호, 화면·마크다운 공용), render.py(마크다운)
-├── interview/  questions.py, review.py, mock.py
+├── interview/  questions.py, review.py, mock.py, mock_select.py(질문 선택), mock_checks.py(E9 코드 검사), mock_store.py(기록 저장)
 ├── eval_analysis/  stats.py(Wilson·Fisher·κ·부트스트랩, scipy 없이), analyses.py(저장된 결과 파일 → 재분석 표), redact.py·files.py(공개 전 발췌 변환·70자 연속 일치 검사, Phase 14)
 ├── graph/      brief_graph.py, deps.py, render.py, footnotes.py(근거 ID·출처 제목 → 각주, 화면·마크다운 공용), experience_names.py(경험 ID → 제목, 표시 때만), state.py, documents_graph.py, interview_graph.py
 └── ui/         app.py(진입점), tab_analysis/tab_documents/tab_interview/tab_news.py, experience_editor.py("내 경험" 탭),

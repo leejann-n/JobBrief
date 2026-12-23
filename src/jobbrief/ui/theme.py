@@ -96,12 +96,12 @@ CSS = f"""
 .jb-two.jb-qa{{border-top:1px solid #DDD5C4;border-bottom:0;margin-bottom:8px}}
 .jb-qa b{{font-size:12px;color:{SUB}}}
 .jb-qa>div>div{{font-size:14px;line-height:1.75}}
-.st-key-jb-opinion{{border:1px solid {INK};background:{BOX};padding:16px 18px}}
-.st-key-jb-opinion [data-testid="stMetric"]{{border:1px solid {RULE};padding:8px 4px;
+[class*="st-key-jb-opinion"]{{border:1px solid {INK};background:{BOX};padding:16px 18px}}
+[class*="st-key-jb-opinion"] [data-testid="stMetric"]{{border:1px solid {RULE};padding:8px 4px;
   text-align:center}}
-.st-key-jb-opinion [data-testid="stMetricLabel"]{{grid-template-columns:1fr}}
-.st-key-jb-opinion [data-testid="stMetricLabel"]>div{{justify-content:center}}
-.st-key-jb-opinion [data-testid="stMetricValue"]{{font-family:{SERIF};font-size:20px}}
+[class*="st-key-jb-opinion"] [data-testid="stMetricLabel"]{{grid-template-columns:1fr}}
+[class*="st-key-jb-opinion"] [data-testid="stMetricLabel"]>div{{justify-content:center}}
+[class*="st-key-jb-opinion"] [data-testid="stMetricValue"]{{font-family:{SERIF};font-size:20px}}
 .jb-bar{{display:flex;gap:3px;margin:8px 0 20px}}
 .jb-bar span{{flex:1;height:8px;box-sizing:border-box;border:1px solid #8A8274}}
 .jb-bar span.on{{background:{INK};border-color:{INK}}}

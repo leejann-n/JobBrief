@@ -39,9 +39,11 @@ from jobbrief.ui.state import (
     save_answer_review,
     save_interview,
 )
+from jobbrief.ui.tab_mock import render_mock_tab
 
 logger = logging.getLogger(__name__)
 ALL = "all"  # 분류 버튼의 "전체"
+MODES = ["질문별 연습", "모의 면접"]  # 3면 연습 방식 버튼
 
 
 def _answer_key(brief_id: str, set_id: str, question_id: str) -> str:
@@ -151,12 +153,29 @@ def _render_desk(brief: JobBrief, result: InterviewResult, experiences: list[Exp
 
 
 def render_interview_tab() -> None:
-    """면접 준비 탭 전체."""
+    """면접 준비 탭 전체: 질문별 연습과 모의 면접."""
     brief = require_brief()
     if brief is None:
         return
     experiences = experience_store().load()
     result = load_interview(brief.id)
+    mode = st.segmented_control(
+        "연습 방식",
+        MODES,
+        default=MODES[0],
+        key=f"iv_mode_{brief.id}",
+        label_visibility="collapsed",
+    )
+    if mode == MODES[1]:
+        render_mock_tab(brief, experiences, result)
+    else:  # 선택을 풀어 None이 되어도 질문별 연습을 보여 준다
+        _render_practice(brief, experiences, result)
+
+
+def _render_practice(
+    brief: JobBrief, experiences: list[Experience], result: InterviewResult | None
+) -> None:
+    """질문별 연습: 예상 질문 만들기, 질문 지면, 답변 입력과 편집자 의견."""
     label = "예상 질문 다시 만들기" if result else "예상 질문 만들기"
     if is_demo():
         demo_notice()
