@@ -20,6 +20,7 @@
 | `documents/…삼성전자….review-q2.json` | 첨삭 1건(문항 q2, 초안 `inputs/draft_q2.txt`) |
 | `interview/…삼성전자….interview.json` | 예상 면접 질문 15개(세트 `f466e26fe0bb`) |
 | `interview/…삼성전자….answer-iq-01.f466e26fe0bb.json` | 답변 피드백 1건(질문 iq-01, 답변 `inputs/answer_iq-01.txt`) |
+| `interview/…삼성전자….mock-20261223-145716.json` | 모의 면접 한 판(질문 5개, 꼬리 질문 8회, 종합 의견 포함). 3면 "모의 면접"에서 "다음 발화 보기"로 한 발화씩 다시 봅니다. 지원자 답변은 E9 평가에서 쓴 가상 답변(홍가상, `data/eval/mock_interview/e9_inputs.json`의 "좋은 답변"), 면접관 발화와 피드백은 LLM(`claude-sonnet-5-5`)이 2026-12-23에 만든 것입니다. 사람 면접이 아닙니다 |
 | `experiences.json` | 가상 경험 DB |
 | `finance_qa.json` | "숫자로 물어보기" 저장된 예시 6개(단일 값 1, 연도 비교 2, 회사 비교 1, 비율 1, 거절 1) |
 

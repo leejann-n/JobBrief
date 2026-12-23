@@ -19,7 +19,7 @@ from jobbrief.db.safe_sql import SafeSqlError, validate_sql
 from jobbrief.schemas.brief import JobBrief
 from jobbrief.schemas.documents import DocumentsResult, EssayReview
 from jobbrief.schemas.finance_qa import FinanceQaDemo
-from jobbrief.schemas.interview import AnswerReview, InterviewResult
+from jobbrief.schemas.interview import AnswerReview, InterviewResult, MockRecord
 from jobbrief.schemas.report import SNIPPET_MAX
 
 # 데모 데이터에 있으면 안 되는 흔적. 실명·홈 폴더 이름은 코드에 적지 않고 `extra_names`로 받는다
@@ -131,7 +131,11 @@ def validate_demo_dir(root: Path, extra_names: Iterable[str] = ()) -> list[str]:
     families: dict[str, list[tuple[str, type[BaseModel]]]] = {
         "briefs": [("", JobBrief)],
         "documents": [(".documents.json", DocumentsResult), (".review-", EssayReview)],
-        "interview": [(".interview.json", InterviewResult), (".answer-", AnswerReview)],
+        "interview": [
+            (".interview.json", InterviewResult),
+            (".answer-", AnswerReview),
+            (".mock-", MockRecord),
+        ],
     }
     parsed: dict[Path, Any] = {}
     for folder, kinds in families.items():
@@ -156,6 +160,7 @@ def validate_demo_dir(root: Path, extra_names: Iterable[str] = ()) -> list[str]:
         except (OSError, ValueError, ValidationError):
             problems.append("experiences.json: 스키마 오류")
     _check_answer_sets(root, parsed, problems)
+    _check_mock_records(root, parsed, problems)
     _check_finance_qa(root, problems)
     for path in sorted(root.glob("*")):
         if path.is_file() and path.name not in TOP_LEVEL_FILES:
@@ -210,6 +215,23 @@ def _check_finance_qa(root: Path, problems: list[str]) -> None:
             problems.append(f"{label}: 문장에 표에 없는 숫자가 있습니다")
         if answer.status == "refused" and (answer.rows or re.search(r"\d", answer.message)):
             problems.append(f"{label}: 거절 예시에 숫자가 있습니다")
+
+
+def _check_mock_records(root: Path, parsed: dict[Path, Any], problems: list[str]) -> None:
+    """모의 면접 기록: 저장된 질문 세트와 같은 세트, 질문이 그 세트에 있음, 끝난 판이어야 한다."""
+    for path, data in parsed.items():
+        if ".mock-" not in path.name:
+            continue
+        rel = path.relative_to(root).as_posix()
+        interview = path.with_name(path.name.split(".", 1)[0] + ".interview.json")
+        saved = parsed.get(interview) or {}
+        known = {q.get("id") for q in saved.get("questions", [])}
+        if not saved.get("set_id") or data.get("set_id") != saved["set_id"]:
+            problems.append(f"{rel}: 질문 세트와 맞지 않습니다")
+        elif not set(data.get("question_ids", [])) <= known:
+            problems.append(f"{rel}: 질문 세트에 없는 질문이 있습니다")
+        if not data.get("finished") or not data.get("summary"):
+            problems.append(f"{rel}: 끝나지 않았거나 종합 의견이 없는 기록은 예시로 쓰지 않습니다")
 
 
 def _check_answer_sets(root: Path, parsed: dict[Path, Any], problems: list[str]) -> None:

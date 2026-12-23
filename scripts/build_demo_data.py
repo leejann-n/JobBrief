@@ -61,6 +61,14 @@ def _source_files(src: Path, brief_id: str) -> list[tuple[str, Path]]:
         set_id = json.loads(interview.read_text(encoding="utf-8")).get("set_id", "")
         # 현재 질문 세트의 답변 피드백만(옛 세트는 화면에 안 보인다)
         files += [("interview", p) for p in sorted(iv.glob(f"{brief_id}.answer-*.{set_id}.json"))]
+        # 모의 면접은 현재 질문 세트에서 끝난 가장 최근 한 판만(저장 이름의 시각 순서)
+        mocks = [
+            p
+            for p in sorted(iv.glob(f"{brief_id}.mock-*.json"))
+            if (rec := json.loads(p.read_text(encoding="utf-8"))).get("set_id") == set_id
+            and rec.get("finished")
+        ]
+        files += [("interview", p) for p in mocks[-1:]]
     return files
 
 

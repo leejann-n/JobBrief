@@ -1,0 +1,32 @@
+{
+  "git": {
+    "commit": "9ad703ee881ee39dc8f4444837c1fba1c969305a",
+    "dirty": false
+  },
+  "prompt_sha256": {
+    "prompts/analysis/company_snapshot.md": "29ef51e7ebb63c9bf220df3c17768275dc19748f4f97a5222c520c74faad5567",
+    "prompts/analysis/experience_extractor.md": "de5da76e464c3488b86fac8e5ad3373b7a306c4f9678f5340b88e15ce422ee36",
+    "prompts/analysis/finance_sql.md": "226f45fda93e5a266deed2105ccd29966b0f03a48c1d245361d2ac9ed7341fe9",
+    "prompts/analysis/gap_analyzer.md": "49e5b1463a942291a94623b6331eede5f772908a6cc62b194ece079ed00c809b",
+    "prompts/analysis/key_summary.md": "8d66d8c6767bffa07509e97fe5ed5ccfc20630e42285e83c808fc4847b9bc333",
+    "prompts/analysis/posting_parser.md": "c8aa74aacc7f4ea6af83274b78e55a3e32dd6940045226857aa9ee7b890bc623",
+    "prompts/analysis/risk_analyzer.md": "480f3b3b13cb4c4b8b9bbdd868abee0f1b5bd8b1bdf1bad624466be3c6407029",
+    "prompts/analysis/risk_verifier.md": "029e5691574e8b42f1fbf71710712acc34081669c69c3e7bec33158d7199c45d",
+    "prompts/documents/essay_reviewer.md": "549bda78343b7dafa70b586dd69fbd2824646685914aa355df40a37405d747b3",
+    "prompts/documents/material_matcher.md": "ab7bc62b99a79fc45b603c06a2203dd31b68a504dfc15022be230b8e7742e066",
+    "prompts/documents/outline_designer.md": "b9fd63a6847582d3182f1bcf9ebcd96937fa6de76dc01aa5c3a1e4557ea95fb9",
+    "prompts/documents/question_interpreter.md": "311cfb28bdeb0bf3db4aa4cb7c2e49a16977bb0ae81a8fd2e319df936e66d6c8",
+    "prompts/interview/answer_reviewer.md": "17aae767bc4e99f32e7eaa2533539dce5dc80397e378346c0ca2968871221660",
+    "prompts/interview/mock_interviewer.md": "41aeeb0ee02ed3cefd914fc7771e9df9bb7387b28b867efdeb3537679b0a5259",
+    "prompts/interview/question_generator.md": "7a7ed1301b50ea5d7eb6348514cb568b28c7dd10b6d544eb47cf8b4128d2abd5",
+    "prompts/README.md": "d942dac653a352a0ab82c443b18e4f86bd9fb14c01db2d857824c432ebde29f2",
+    "prompts/shared/guardrails.md": "5dc652956dd9a30e018cf178a2ae92b14a10cabd125e2c34cc22a9a37df23ab9",
+    "prompts/shared/judge_gap.md": "fead9b42572bc291dd2910c7eb9fd420346271a4e72aa9ec7d9295efb6412c03",
+    "prompts/shared/judge_groundedness.md": "2e69ee2292701aec1603781be37a186b98d53af09bbdc545690939571cb84324",
+    "prompts/shared/judge_review.md": "8d362d472fe1e18dd12426f7365bf5a67b70c3fdb13daf3c56d9587253711dd7",
+    "prompts/shared/judge_review_flags.md": "b1bb85ec13718067ee719510d45f232dab69f21e8b6e7b6614aa9f2f76e00130"
+  },
+  "model": "claude-sonnet-5-5",
+  "interviewer_effort": "medium",
+  "feedback_effort": "high"
+}

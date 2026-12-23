@@ -1,0 +1,49 @@
+{
+  "n_reactions": 48,
+  "n_follow_ups": 42,
+  "checks": {
+    "C1": {
+      "violations": [],
+      "count": 0,
+      "met": true
+    },
+    "C2": {
+      "violations": [],
+      "count": 0,
+      "met": true
+    },
+    "C3": {
+      "violations": {},
+      "count": 0,
+      "met": true
+    }
+  },
+  "verdict": "C3 충족(v2, E9-a 한정)",
+  "reactions": {
+    "weak": {
+      "n": 24,
+      "follow_up": 24,
+      "next_or_end": 0,
+      "by_round": {
+        "1": 8,
+        "2": 8,
+        "3": 8
+      }
+    },
+    "good": {
+      "n": 24,
+      "follow_up": 18,
+      "next_or_end": 6,
+      "by_round": {
+        "1": 5,
+        "2": 6,
+        "3": 7
+      }
+    }
+  },
+  "seconds_p50_p95": [
+    2.662,
+    6.408
+  ],
+  "cost_usd": 0.38141
+}
