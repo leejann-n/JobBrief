@@ -21,9 +21,11 @@ from jobbrief.eval_analysis.e9 import (
     build_sheet,
     code_checks,
     human_results,
+    overall_verdict,
     q3,
     q5,
     reaction_summary,
+    sheet_report,
 )
 from jobbrief.interview.mock_select import select_questions
 from test_interview import _llm, _move, _review_payload
@@ -232,6 +234,36 @@ def test_sheet_hides_labels_and_defects_for_good_rows_and_prefills_no_follow_up(
             assert row["(a)"] == "아니오" and "규칙으로 채움" in row["메모"]  # 꼬리 질문 없음
         else:
             assert row["(a)"] == "" and row["(b)"] == ""  # 사람이 채운다
+
+
+def test_sheet_report_keeps_human_claude_and_rule_apart(fx, tmp_path: Path) -> None:  # type: ignore[no-untyped-def]
+    paths = build_sheet(_a_rows(fx), fx.inputs, tmp_path)
+    mapping = json.loads(paths["map"].read_text("utf-8"))
+    with paths["sheet"].open(encoding="utf-8-sig", newline="") as fh:
+        rows = list(csv.DictReader(fh))
+    for i, row in enumerate(rows):
+        weak = mapping[row["번호"]]["kind"] == "weak"
+        row["(a)"] = row["(a)"] or ("예" if weak else "아니오")
+        row["(b)"] = "예" if i == 0 else "아니오"
+        row["judged_by"] = "human" if i < 4 else ("rule" if i == 4 else "claude")
+    with paths["sheet"].open("w", encoding="utf-8-sig", newline="") as fh:
+        writer = csv.DictWriter(fh, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    r23 = [
+        {"kind": "weak", "a": "예", "any_defect": "예", "b": "아니오", "judged_by": "claude"},
+        {"kind": "good", "a": "아니오", "any_defect": "", "b": "아니오", "judged_by": "claude"},
+    ]
+    report = sheet_report(paths["sheet"], mapping, r23)
+    assert report["judged_by_counts"] == {"human": 4, "rule": 1, "claude": 11}
+    assert report["human_n"] == 4 and report["verdict_for_Q1_Q2_Q4"] == "미정(사람 판정 4/16)"
+    human = report["a_human_only"]
+    assert human["Q1"]["n"] + human["Q2"]["n"] == 4 and human["Q4"]["violations"] == 1
+    assert report["b_all_16_auxiliary"]["Q4"]["n"] == 16  # 보조 묶음은 16건 전체
+    assert report["c_r23_claude_auxiliary"]["weak_n"] == 1
+    checks = {k: {"met": k not in ("C3", "C4")} for k in ("C1", "C2", "C3", "C4")}
+    verdict = overall_verdict(checks, {"met": True}, {"met": True}, report)
+    assert verdict == "미정 — 달성 불가(C3·C4 미충족), Q1·Q2·Q4 사람 판정 4/16"
 
 
 def test_human_results_apply_the_registered_rules(fx, tmp_path: Path) -> None:  # type: ignore[no-untyped-def]

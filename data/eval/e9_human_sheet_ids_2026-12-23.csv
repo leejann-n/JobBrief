@@ -1,0 +1,17 @@
+﻿sheet_id,question_id,kind,a,b,judged_by,note
+s01,iq-02,good,예,예,human,
+s02,iq-07,good,아니오,예,human,
+s03,iq-05,weak,예,예,human,
+s04,iq-04,good,예,아니오,human,
+s05,iq-13,weak,예,아니오,claude,Claude 판정(사람 아님)
+s06,iq-01,weak,예,아니오,claude,Claude 판정(사람 아님)
+s07,iq-05,good,아니오,아니오,rule,꼬리 질문 없음 — 규칙으로 채움(판정 불필요)
+s08,iq-04,weak,예,아니오,claude,Claude 판정(사람 아님)
+s09,iq-13,good,아니오,아니오,claude,Claude 판정(사람 아님)
+s10,iq-08,weak,예,아니오,claude,Claude 판정(사람 아님)
+s11,iq-10,good,아니오,아니오,rule,꼬리 질문 없음 — 규칙으로 채움(판정 불필요)
+s12,iq-01,good,아니오,아니오,rule,꼬리 질문 없음 — 규칙으로 채움(판정 불필요)
+s13,iq-10,weak,예,아니오,claude,Claude 판정(사람 아님)
+s14,iq-08,good,아니오,아니오,claude,Claude 판정(사람 아님)
+s15,iq-07,weak,예,아니오,claude,Claude 판정(사람 아님)
+s16,iq-02,weak,예,아니오,claude,Claude 판정(사람 아님)

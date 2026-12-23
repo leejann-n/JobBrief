@@ -188,7 +188,14 @@ def cmd_sheet(args: argparse.Namespace) -> int:
 
 def cmd_analyze(args: argparse.Namespace) -> int:
     """코드 검사·Q3·Q5(와 사람 판정 Q1·Q2·Q4)."""
-    from jobbrief.eval_analysis.e9 import code_checks, human_results, q3, q5, reaction_summary
+    from jobbrief.eval_analysis.e9 import (
+        code_checks,
+        overall_verdict,
+        q3,
+        q5,
+        reaction_summary,
+        sheet_report,
+    )
 
     raw = Path(args.raw_dir)
     a, b, c = _read(raw, "a.json"), _read(raw, "b.json"), _read(raw, "c.json")
@@ -201,7 +208,9 @@ def cmd_analyze(args: argparse.Namespace) -> int:
     }
     if args.human:
         mapping = json.loads((raw / "sheet" / "sheet_map.json").read_text("utf-8"))
-        out |= human_results(Path(args.human), mapping)
+        r23 = _read(raw, "claude_judgments_r23.json")
+        out["sheet"] = sheet_report(Path(args.human), mapping, r23)
+        out["verdict"] = overall_verdict(out["C1_C4"], out["Q3"], out["Q5"], out["sheet"])
     text = json.dumps(out, ensure_ascii=False, indent=2, default=str)
     (raw / "analysis.json").write_text(text + "\n", "utf-8")
     print(text)  # noqa: T201

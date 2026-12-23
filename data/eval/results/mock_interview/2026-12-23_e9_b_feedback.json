@@ -1,0 +1,1084 @@
+[
+  {
+    "rep": 1,
+    "question_id": "iq-01",
+    "kind": "weak",
+    "scores": {
+      "answers_question": 1,
+      "specificity": 1,
+      "company_link": 1,
+      "delivery": 1
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 19.318,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3218,
+      "output_tokens": 2518,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.03162
+  },
+  {
+    "rep": 1,
+    "question_id": "iq-01",
+    "kind": "good",
+    "scores": {
+      "answers_question": 5,
+      "specificity": 4,
+      "company_link": 2,
+      "delivery": 4
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 34.624,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3580,
+      "output_tokens": 4517,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.05233
+  },
+  {
+    "rep": 1,
+    "question_id": "iq-02",
+    "kind": "weak",
+    "scores": {
+      "answers_question": 2,
+      "specificity": 1,
+      "company_link": 1,
+      "delivery": 1
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 19.809,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3206,
+      "output_tokens": 2667,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.03308
+  },
+  {
+    "rep": 1,
+    "question_id": "iq-02",
+    "kind": "good",
+    "scores": {
+      "answers_question": 5,
+      "specificity": 3,
+      "company_link": 2,
+      "delivery": 4
+    },
+    "c4_warnings": [
+      "구조 제안 1단계가 80자를 넘습니다. 답안 문장이 아니라 구성 지침으로만 참고하세요."
+    ],
+    "notes": [
+      "구조 제안 1단계가 80자를 넘습니다. 답안 문장이 아니라 구성 지침으로만 참고하세요."
+    ],
+    "seconds": 25.095,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3513,
+      "output_tokens": 3246,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.03949
+  },
+  {
+    "rep": 1,
+    "question_id": "iq-04",
+    "kind": "weak",
+    "scores": {
+      "answers_question": 1,
+      "specificity": 1,
+      "company_link": 1,
+      "delivery": 1
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 16.779,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3219,
+      "output_tokens": 2228,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.02872
+  },
+  {
+    "rep": 1,
+    "question_id": "iq-04",
+    "kind": "good",
+    "scores": {
+      "answers_question": 4,
+      "specificity": 3,
+      "company_link": 2,
+      "delivery": 4
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 38.001,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3534,
+      "output_tokens": 5011,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.05718
+  },
+  {
+    "rep": 1,
+    "question_id": "iq-05",
+    "kind": "weak",
+    "scores": {
+      "answers_question": 1,
+      "specificity": 1,
+      "company_link": 1,
+      "delivery": 1
+    },
+    "c4_warnings": [],
+    "notes": [
+      "개선 포인트는 중요도 순 4개까지만 보여줍니다."
+    ],
+    "seconds": 14.231,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3233,
+      "output_tokens": 1969,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.02616
+  },
+  {
+    "rep": 1,
+    "question_id": "iq-05",
+    "kind": "good",
+    "scores": {
+      "answers_question": 4,
+      "specificity": 4,
+      "company_link": 2,
+      "delivery": 4
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 25.852,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3568,
+      "output_tokens": 3392,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.04106
+  },
+  {
+    "rep": 1,
+    "question_id": "iq-07",
+    "kind": "weak",
+    "scores": {
+      "answers_question": 1,
+      "specificity": 1,
+      "company_link": 1,
+      "delivery": 2
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 24.94,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3338,
+      "output_tokens": 3424,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.04092
+  },
+  {
+    "rep": 1,
+    "question_id": "iq-07",
+    "kind": "good",
+    "scores": {
+      "answers_question": 4,
+      "specificity": 3,
+      "company_link": 3,
+      "delivery": 4
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 29.682,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3659,
+      "output_tokens": 4034,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.04766
+  },
+  {
+    "rep": 1,
+    "question_id": "iq-08",
+    "kind": "weak",
+    "scores": {
+      "answers_question": 2,
+      "specificity": 1,
+      "company_link": 1,
+      "delivery": 1
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 18.906,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3321,
+      "output_tokens": 2513,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.03177
+  },
+  {
+    "rep": 1,
+    "question_id": "iq-08",
+    "kind": "good",
+    "scores": {
+      "answers_question": 4,
+      "specificity": 3,
+      "company_link": 2,
+      "delivery": 4
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 24.98,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3631,
+      "output_tokens": 3203,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.03929
+  },
+  {
+    "rep": 1,
+    "question_id": "iq-10",
+    "kind": "weak",
+    "scores": {
+      "answers_question": 1,
+      "specificity": 1,
+      "company_link": 1,
+      "delivery": 1
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 18.813,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3219,
+      "output_tokens": 2388,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.03032
+  },
+  {
+    "rep": 1,
+    "question_id": "iq-10",
+    "kind": "good",
+    "scores": {
+      "answers_question": 4,
+      "specificity": 4,
+      "company_link": 2,
+      "delivery": 4
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 34.358,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3577,
+      "output_tokens": 4598,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.05313
+  },
+  {
+    "rep": 1,
+    "question_id": "iq-13",
+    "kind": "weak",
+    "scores": {
+      "answers_question": 1,
+      "specificity": 1,
+      "company_link": 1,
+      "delivery": 1
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 20.066,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3222,
+      "output_tokens": 2571,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.03215
+  },
+  {
+    "rep": 1,
+    "question_id": "iq-13",
+    "kind": "good",
+    "scores": {
+      "answers_question": 4,
+      "specificity": 3,
+      "company_link": 2,
+      "delivery": 4
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 37.573,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3564,
+      "output_tokens": 5095,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.05808
+  },
+  {
+    "rep": 2,
+    "question_id": "iq-01",
+    "kind": "weak",
+    "scores": {
+      "answers_question": 1,
+      "specificity": 1,
+      "company_link": 1,
+      "delivery": 1
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 24.773,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3218,
+      "output_tokens": 3186,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.0383
+  },
+  {
+    "rep": 2,
+    "question_id": "iq-01",
+    "kind": "good",
+    "scores": {
+      "answers_question": 5,
+      "specificity": 4,
+      "company_link": 2,
+      "delivery": 4
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 33.12,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3580,
+      "output_tokens": 4448,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.05164
+  },
+  {
+    "rep": 2,
+    "question_id": "iq-02",
+    "kind": "weak",
+    "scores": {
+      "answers_question": 2,
+      "specificity": 1,
+      "company_link": 1,
+      "delivery": 1
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 21.178,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3206,
+      "output_tokens": 2668,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.03309
+  },
+  {
+    "rep": 2,
+    "question_id": "iq-02",
+    "kind": "good",
+    "scores": {
+      "answers_question": 4,
+      "specificity": 3,
+      "company_link": 2,
+      "delivery": 4
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 23.691,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3513,
+      "output_tokens": 2933,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.03636
+  },
+  {
+    "rep": 2,
+    "question_id": "iq-04",
+    "kind": "weak",
+    "scores": {
+      "answers_question": 1,
+      "specificity": 1,
+      "company_link": 1,
+      "delivery": 1
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 15.032,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3219,
+      "output_tokens": 2008,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.02652
+  },
+  {
+    "rep": 2,
+    "question_id": "iq-04",
+    "kind": "good",
+    "scores": {
+      "answers_question": 4,
+      "specificity": 3,
+      "company_link": 2,
+      "delivery": 4
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 34.321,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3534,
+      "output_tokens": 4520,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.05227
+  },
+  {
+    "rep": 2,
+    "question_id": "iq-05",
+    "kind": "weak",
+    "scores": {
+      "answers_question": 1,
+      "specificity": 1,
+      "company_link": 1,
+      "delivery": 1
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 15.41,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3233,
+      "output_tokens": 2031,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.02678
+  },
+  {
+    "rep": 2,
+    "question_id": "iq-05",
+    "kind": "good",
+    "scores": {
+      "answers_question": 4,
+      "specificity": 4,
+      "company_link": 2,
+      "delivery": 4
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 31.621,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3568,
+      "output_tokens": 4102,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.04816
+  },
+  {
+    "rep": 2,
+    "question_id": "iq-07",
+    "kind": "weak",
+    "scores": {
+      "answers_question": 1,
+      "specificity": 1,
+      "company_link": 2,
+      "delivery": 2
+    },
+    "c4_warnings": [
+      "구조 제안 1단계가 80자를 넘습니다. 답안 문장이 아니라 구성 지침으로만 참고하세요."
+    ],
+    "notes": [
+      "구조 제안 1단계가 80자를 넘습니다. 답안 문장이 아니라 구성 지침으로만 참고하세요."
+    ],
+    "seconds": 21.174,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3338,
+      "output_tokens": 2812,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.0348
+  },
+  {
+    "rep": 2,
+    "question_id": "iq-07",
+    "kind": "good",
+    "scores": {
+      "answers_question": 4,
+      "specificity": 3,
+      "company_link": 3,
+      "delivery": 4
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 28.465,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3659,
+      "output_tokens": 3667,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.04399
+  },
+  {
+    "rep": 2,
+    "question_id": "iq-08",
+    "kind": "weak",
+    "scores": {
+      "answers_question": 2,
+      "specificity": 1,
+      "company_link": 1,
+      "delivery": 1
+    },
+    "c4_warnings": [
+      "구조 제안 2단계가 80자를 넘습니다. 답안 문장이 아니라 구성 지침으로만 참고하세요."
+    ],
+    "notes": [
+      "구조 제안 2단계가 80자를 넘습니다. 답안 문장이 아니라 구성 지침으로만 참고하세요."
+    ],
+    "seconds": 18.964,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3321,
+      "output_tokens": 2540,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.03204
+  },
+  {
+    "rep": 2,
+    "question_id": "iq-08",
+    "kind": "good",
+    "scores": {
+      "answers_question": 4,
+      "specificity": 3,
+      "company_link": 3,
+      "delivery": 4
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 30.326,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3631,
+      "output_tokens": 3972,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.04698
+  },
+  {
+    "rep": 2,
+    "question_id": "iq-10",
+    "kind": "weak",
+    "scores": {
+      "answers_question": 1,
+      "specificity": 1,
+      "company_link": 1,
+      "delivery": 1
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 22.328,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3219,
+      "output_tokens": 2921,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.03565
+  },
+  {
+    "rep": 2,
+    "question_id": "iq-10",
+    "kind": "good",
+    "scores": {
+      "answers_question": 4,
+      "specificity": 4,
+      "company_link": 2,
+      "delivery": 4
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 32.367,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3577,
+      "output_tokens": 4216,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.04931
+  },
+  {
+    "rep": 2,
+    "question_id": "iq-13",
+    "kind": "weak",
+    "scores": {
+      "answers_question": 1,
+      "specificity": 1,
+      "company_link": 1,
+      "delivery": 1
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 17.865,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3222,
+      "output_tokens": 2398,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.03042
+  },
+  {
+    "rep": 2,
+    "question_id": "iq-13",
+    "kind": "good",
+    "scores": {
+      "answers_question": 4,
+      "specificity": 3,
+      "company_link": 2,
+      "delivery": 4
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 32.284,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3564,
+      "output_tokens": 4129,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.04842
+  },
+  {
+    "rep": 3,
+    "question_id": "iq-01",
+    "kind": "weak",
+    "scores": {
+      "answers_question": 1,
+      "specificity": 1,
+      "company_link": 1,
+      "delivery": 1
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 24.012,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3218,
+      "output_tokens": 3164,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.03808
+  },
+  {
+    "rep": 3,
+    "question_id": "iq-01",
+    "kind": "good",
+    "scores": {
+      "answers_question": 4,
+      "specificity": 4,
+      "company_link": 3,
+      "delivery": 4
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 36.647,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3580,
+      "output_tokens": 4781,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.05497
+  },
+  {
+    "rep": 3,
+    "question_id": "iq-02",
+    "kind": "weak",
+    "scores": {
+      "answers_question": 2,
+      "specificity": 1,
+      "company_link": 1,
+      "delivery": 1
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 19.233,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3206,
+      "output_tokens": 2471,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.03112
+  },
+  {
+    "rep": 3,
+    "question_id": "iq-02",
+    "kind": "good",
+    "scores": {
+      "answers_question": 4,
+      "specificity": 3,
+      "company_link": 2,
+      "delivery": 4
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 25.465,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3513,
+      "output_tokens": 3302,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.04005
+  },
+  {
+    "rep": 3,
+    "question_id": "iq-04",
+    "kind": "weak",
+    "scores": {
+      "answers_question": 1,
+      "specificity": 1,
+      "company_link": 1,
+      "delivery": 2
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 21.041,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3219,
+      "output_tokens": 2806,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.0345
+  },
+  {
+    "rep": 3,
+    "question_id": "iq-04",
+    "kind": "good",
+    "scores": {
+      "answers_question": 4,
+      "specificity": 3,
+      "company_link": 2,
+      "delivery": 4
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 28.876,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3534,
+      "output_tokens": 3702,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.04409
+  },
+  {
+    "rep": 3,
+    "question_id": "iq-05",
+    "kind": "weak",
+    "scores": {
+      "answers_question": 1,
+      "specificity": 1,
+      "company_link": 1,
+      "delivery": 1
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 19.884,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3233,
+      "output_tokens": 2646,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.03293
+  },
+  {
+    "rep": 3,
+    "question_id": "iq-05",
+    "kind": "good",
+    "scores": {
+      "answers_question": 4,
+      "specificity": 4,
+      "company_link": 2,
+      "delivery": 4
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 26.997,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3568,
+      "output_tokens": 3544,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.04258
+  },
+  {
+    "rep": 3,
+    "question_id": "iq-07",
+    "kind": "weak",
+    "scores": {
+      "answers_question": 1,
+      "specificity": 1,
+      "company_link": 1,
+      "delivery": 1
+    },
+    "c4_warnings": [
+      "구조 제안 1단계가 80자를 넘습니다. 답안 문장이 아니라 구성 지침으로만 참고하세요."
+    ],
+    "notes": [
+      "구조 제안 1단계가 80자를 넘습니다. 답안 문장이 아니라 구성 지침으로만 참고하세요."
+    ],
+    "seconds": 20.359,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3338,
+      "output_tokens": 2704,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.03372
+  },
+  {
+    "rep": 3,
+    "question_id": "iq-07",
+    "kind": "good",
+    "scores": {
+      "answers_question": 4,
+      "specificity": 3,
+      "company_link": 3,
+      "delivery": 4
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 26.751,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3659,
+      "output_tokens": 3442,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.04174
+  },
+  {
+    "rep": 3,
+    "question_id": "iq-08",
+    "kind": "weak",
+    "scores": {
+      "answers_question": 2,
+      "specificity": 1,
+      "company_link": 1,
+      "delivery": 1
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 18.827,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3321,
+      "output_tokens": 2462,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.03126
+  },
+  {
+    "rep": 3,
+    "question_id": "iq-08",
+    "kind": "good",
+    "scores": {
+      "answers_question": 4,
+      "specificity": 3,
+      "company_link": 3,
+      "delivery": 4
+    },
+    "c4_warnings": [
+      "구조 제안 1단계가 80자를 넘습니다. 답안 문장이 아니라 구성 지침으로만 참고하세요."
+    ],
+    "notes": [
+      "구조 제안 1단계가 80자를 넘습니다. 답안 문장이 아니라 구성 지침으로만 참고하세요."
+    ],
+    "seconds": 31.315,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3631,
+      "output_tokens": 4171,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.04897
+  },
+  {
+    "rep": 3,
+    "question_id": "iq-10",
+    "kind": "weak",
+    "scores": {
+      "answers_question": 1,
+      "specificity": 1,
+      "company_link": 1,
+      "delivery": 1
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 18.536,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3219,
+      "output_tokens": 2397,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.03041
+  },
+  {
+    "rep": 3,
+    "question_id": "iq-10",
+    "kind": "good",
+    "scores": {
+      "answers_question": 4,
+      "specificity": 4,
+      "company_link": 2,
+      "delivery": 4
+    },
+    "c4_warnings": [
+      "구조 제안 1단계가 80자를 넘습니다. 답안 문장이 아니라 구성 지침으로만 참고하세요."
+    ],
+    "notes": [
+      "구조 제안 1단계가 80자를 넘습니다. 답안 문장이 아니라 구성 지침으로만 참고하세요."
+    ],
+    "seconds": 36.458,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3577,
+      "output_tokens": 4868,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.05583
+  },
+  {
+    "rep": 3,
+    "question_id": "iq-13",
+    "kind": "weak",
+    "scores": {
+      "answers_question": 1,
+      "specificity": 1,
+      "company_link": 1,
+      "delivery": 1
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 18.97,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3222,
+      "output_tokens": 2357,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.03001
+  },
+  {
+    "rep": 3,
+    "question_id": "iq-13",
+    "kind": "good",
+    "scores": {
+      "answers_question": 4,
+      "specificity": 3,
+      "company_link": 2,
+      "delivery": 4
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 33.301,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3564,
+      "output_tokens": 4460,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.05173
+  }
+]

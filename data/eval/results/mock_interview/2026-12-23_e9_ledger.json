@@ -1,0 +1,22 @@
+[
+  {
+    "stage": "probe",
+    "cost": 0.08753,
+    "calls": 4
+  },
+  {
+    "stage": "a",
+    "cost": 0.35447,
+    "calls": 48
+  },
+  {
+    "stage": "c",
+    "cost": 0.75759,
+    "calls": 37
+  },
+  {
+    "stage": "b",
+    "cost": 1.91963,
+    "calls": 48
+  }
+]

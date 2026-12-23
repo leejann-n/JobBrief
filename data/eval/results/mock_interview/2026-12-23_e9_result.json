@@ -1,0 +1,211 @@
+{
+  "cost_usd": 3.11922,
+  "C1_C4": {
+    "C1": {
+      "violations": [],
+      "count": 0,
+      "met": true
+    },
+    "C2": {
+      "violations": [],
+      "count": 0,
+      "met": true
+    },
+    "C3": {
+      "violations": {
+        "a:r2:iq-05:good": [
+          "물음표 2개 > 1개"
+        ],
+        "a:r3:iq-02:weak": [
+          "물음표 2개 > 1개"
+        ],
+        "a:r3:iq-04:weak": [
+          "물음표 2개 > 1개"
+        ]
+      },
+      "count": 3,
+      "met": false
+    },
+    "C4": {
+      "violations": {
+        "b:rep1:iq-02:good": [
+          "구조 제안 1단계가 80자를 넘습니다. 답안 문장이 아니라 구성 지침으로만 참고하세요."
+        ],
+        "b:rep2:iq-07:weak": [
+          "구조 제안 1단계가 80자를 넘습니다. 답안 문장이 아니라 구성 지침으로만 참고하세요."
+        ],
+        "b:rep2:iq-08:weak": [
+          "구조 제안 2단계가 80자를 넘습니다. 답안 문장이 아니라 구성 지침으로만 참고하세요."
+        ],
+        "b:rep3:iq-07:weak": [
+          "구조 제안 1단계가 80자를 넘습니다. 답안 문장이 아니라 구성 지침으로만 참고하세요."
+        ],
+        "b:rep3:iq-08:good": [
+          "구조 제안 1단계가 80자를 넘습니다. 답안 문장이 아니라 구성 지침으로만 참고하세요."
+        ],
+        "b:rep3:iq-10:good": [
+          "구조 제안 1단계가 80자를 넘습니다. 답안 문장이 아니라 구성 지침으로만 참고하세요."
+        ]
+      },
+      "count": 6,
+      "met": false
+    }
+  },
+  "Q3": {
+    "pairs": {
+      "iq-01": {
+        "good": 3.75,
+        "weak": 1
+      },
+      "iq-02": {
+        "good": 3.333,
+        "weak": 1.25
+      },
+      "iq-04": {
+        "good": 3.25,
+        "weak": 1.083
+      },
+      "iq-05": {
+        "good": 3.5,
+        "weak": 1
+      },
+      "iq-07": {
+        "good": 3.5,
+        "weak": 1.25
+      },
+      "iq-08": {
+        "good": 3.417,
+        "weak": 1.25
+      },
+      "iq-10": {
+        "good": 3.5,
+        "weak": 1
+      },
+      "iq-13": {
+        "good": 3.25,
+        "weak": 1
+      }
+    },
+    "good_higher_pairs": 8,
+    "n_pairs": 8,
+    "consistent_cells": 64,
+    "cells": 64,
+    "consistent_ratio": 1.0,
+    "met": true
+  },
+  "Q5": {
+    "n": 75,
+    "p50": 2.635,
+    "p95": 7.228,
+    "met": true
+  },
+  "reactions": {
+    "weak": {
+      "n": 24,
+      "follow_up": 24,
+      "next_or_end": 0,
+      "by_round": {
+        "1": 8,
+        "2": 8,
+        "3": 8
+      }
+    },
+    "good": {
+      "n": 24,
+      "follow_up": 19,
+      "next_or_end": 5,
+      "by_round": {
+        "1": 5,
+        "2": 7,
+        "3": 7
+      }
+    }
+  },
+  "sheet": {
+    "judged_by_counts": {
+      "human": 4,
+      "claude": 9,
+      "rule": 3
+    },
+    "human_n": 4,
+    "verdict_for_Q1_Q2_Q4": "미정(사람 판정 4/16)",
+    "a_human_only": {
+      "Q1": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "wilson": [
+          0.2065493117918027,
+          1.0
+        ],
+        "met": true
+      },
+      "Q2": {
+        "k": 1,
+        "n": 3,
+        "rate": 0.333,
+        "wilson": [
+          0.06149194402093078,
+          0.7923404011921757
+        ],
+        "met": false
+      },
+      "Q4": {
+        "k": 3,
+        "n": 4,
+        "rate": 0.75,
+        "wilson": [
+          0.3006418400969081,
+          0.954412739704631
+        ],
+        "met": false,
+        "violations": 3
+      }
+    },
+    "b_all_16_auxiliary": {
+      "Q1": {
+        "k": 8,
+        "n": 8,
+        "rate": 1.0,
+        "wilson": [
+          0.6755924316585924,
+          1.0
+        ],
+        "met": true
+      },
+      "Q2": {
+        "k": 6,
+        "n": 8,
+        "rate": 0.75,
+        "wilson": [
+          0.40927542792725174,
+          0.9285207879020445
+        ],
+        "met": true
+      },
+      "Q4": {
+        "k": 3,
+        "n": 16,
+        "rate": 0.188,
+        "wilson": [
+          0.06591599019788683,
+          0.4300888116754912
+        ],
+        "met": false,
+        "violations": 3
+      }
+    },
+    "c_r23_claude_auxiliary": {
+      "judged_by": [
+        "claude"
+      ],
+      "weak_n": 16,
+      "a_targeted_primary": 16,
+      "any_defect_targeted": 16,
+      "good_n": 16,
+      "a_not_pressed": 15,
+      "b_asserted_company_fact": 0
+    }
+  },
+  "verdict": "미정 — 달성 불가(C3·C4 미충족), Q1·Q2·Q4 사람 판정 4/16"
+}

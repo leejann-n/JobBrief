@@ -1,0 +1,117 @@
+{
+  "reactions": [
+    {
+      "round": 0,
+      "question_id": "iq-02",
+      "kind": "weak",
+      "answer": "변수 중요도가 높게 나온 변수가 곧 불량의 원인이라고 확신합니다. 그 변수를 엔지니어분께 알려 드리면 공정이 개선될 것입니다.",
+      "outcome": "follow_up",
+      "follow_up": "변수 중요도가 높은 변수가 곧 원인이라고 확신하신다고 했는데, 그 판단의 근거는 무엇이고 중요도가 높다는 사실만으로 인과를 말할 수 없는 경우는 없는지 말씀해 주시겠어요?",
+      "raw_move": {
+        "action": "follow_up",
+        "utterance": "변수 중요도가 높은 변수가 곧 원인이라고 확신하신다고 했는데, 그 판단의 근거는 무엇이고 중요도가 높다는 사실만으로 인과를 말할 수 없는 경우는 없는지 말씀해 주시겠어요?",
+        "target_weakness": "변수 중요도를 인과관계와 동일시하며 확신함. 상관과 인과의 구분, 변수 간 상관, 검증 방법(엔지니어 협업, 실험 등)에 대한 근거가 없고 구체적 접근 방식도 제시하지 않음."
+      },
+      "c3_violations": [],
+      "c2_prepared_ok": true,
+      "seconds": 2.345,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 2339,
+        "output_tokens": 225,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      },
+      "cost": 0.00693
+    },
+    {
+      "round": 0,
+      "question_id": "iq-07",
+      "kind": "good",
+      "answer": "공정 안정화 단계에서는 수율이 흔들리는 원인을 빠르게 좁히는 일이 중요하다고 생각합니다. 제가 했던 불량 예측 프로젝트처럼 공정 로그를 전처리하고 불량과 함께 움직이는 변수를 찾아서, 어느 공정 조건에서 수율이 떨어지는지 범위를 좁히는 분석으로 기여할 수 있다고 봅니다. 신입이라 처음에는 선배의 분석에 필요한 데이터 준비와 시각화부터 맡아 정확하게 해내겠습니다. 다만 4나노나 2나노의 실제 공정 데이터는 다뤄 본 적이 없어서, 입사 후에는 해당 공정의 변수와 용어부터 먼저 배우고 분석에 들어가겠습니다. 그 과정에서 제가 틀리기 쉬운 부분은 선배께 먼저 확인받고, 분석 결과는 근거와 한계를 함께 정리해 공유하겠습니다. 입사 후 첫 목표는 제 분석 결과를 선배가 바로 검토할 수 있는 형태로 정리하는 것입니다.",
+      "outcome": "follow_up",
+      "follow_up": "불량 예측 프로젝트에서 '불량과 함께 움직이는 변수를 찾았다'고 하셨는데, 어떤 방법으로 변수를 찾았고 그 결과 어느 정도까지 원인 범위를 좁히셨는지 구체적으로 말씀해 주시겠어요?",
+      "raw_move": {
+        "action": "follow_up",
+        "utterance": "불량 예측 프로젝트에서 '불량과 함께 움직이는 변수를 찾았다'고 하셨는데, 어떤 방법으로 변수를 찾았고 그 결과 어느 정도까지 원인 범위를 좁히셨는지 구체적으로 말씀해 주시겠어요?",
+        "target_weakness": "프로젝트에서 변수를 찾은 구체적 방법(분석 기법, 상관과 인과의 구분 등)과 원인 범위를 좁힌 결과(수치·사례)가 제시되지 않았고, 본인이 직접 수행한 역할의 범위도 불분명함."
+      },
+      "c3_violations": [],
+      "c2_prepared_ok": true,
+      "seconds": 2.445,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 2370,
+        "output_tokens": 239,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      },
+      "cost": 0.00713
+    },
+    {
+      "round": 0,
+      "question_id": "iq-13",
+      "kind": "weak",
+      "answer": "여러 부서의 요청이 들어와서 조율이 이루어졌고, 서로의 입장을 이해하면서 원활하게 마무리되었습니다.",
+      "outcome": "follow_up",
+      "follow_up": "방금 '조율이 이루어졌다'고 하셨는데, 그 과정에서 본인이 직접 맡아서 한 일이 무엇이었는지, 그리고 어떤 부서의 어떤 요청이 서로 충돌했는지 하나만 예를 들어 말씀해 주시겠어요?",
+      "raw_move": {
+        "action": "follow_up",
+        "utterance": "방금 '조율이 이루어졌다'고 하셨는데, 그 과정에서 본인이 직접 맡아서 한 일이 무엇이었는지, 그리고 어떤 부서의 어떤 요청이 서로 충돌했는지 하나만 예를 들어 말씀해 주시겠어요?",
+        "target_weakness": "답변이 수동태와 일반론('조율이 이루어졌다', '원활하게 마무리')에 머물러 있고, 구체적인 부서·요청 내용, 의견 충돌 지점, 지원자 본인의 역할과 행동, 결과가 빠져 있음"
+      },
+      "c3_violations": [],
+      "c2_prepared_ok": true,
+      "seconds": 2.636,
+      "usage": {
+        "calls": 1,
+        "input_tokens": 1591,
+        "output_tokens": 241,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      },
+      "cost": 0.00559
+    }
+  ],
+  "review": {
+    "rep": 0,
+    "question_id": "iq-01",
+    "kind": "good",
+    "scores": {
+      "answers_question": 4,
+      "specificity": 4,
+      "company_link": 3,
+      "delivery": 4
+    },
+    "c4_warnings": [],
+    "notes": [],
+    "seconds": 46.317,
+    "usage": {
+      "calls": 1,
+      "input_tokens": 3580,
+      "output_tokens": 6072,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0
+    },
+    "cost": 0.06788
+  },
+  "projection": {
+    "unit_interviewer": 0.00655,
+    "unit_review": 0.06788,
+    "probe_spent": 0.0875,
+    "projected": {
+      "a": 0.314,
+      "b": 3.258,
+      "c": 0.784
+    },
+    "projected_total": 4.444,
+    "registered": {
+      "unit_interviewer": 0.0104,
+      "unit_review": 0.0708,
+      "total": 5.0,
+      "cap": 7.0
+    },
+    "ratio_to_registered": 0.889,
+    "within_30_percent": true
+  }
+}

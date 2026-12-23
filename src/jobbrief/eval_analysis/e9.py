@@ -180,13 +180,22 @@ def _yes_no(value: str) -> str | None:
     return None
 
 
-def human_results(sheet: Path, mapping: dict[str, dict[str, str]]) -> dict[str, Any]:
-    """채워진 시트에서 Q1·Q2·Q4를 계산한다(점추정에 규칙 적용, Wilson 95% 구간 병기)."""
+def human_results(
+    sheet: Path,
+    mapping: dict[str, dict[str, str]],
+    judged_by: frozenset[str] | None = None,
+) -> dict[str, Any]:
+    """채워진 시트에서 Q1·Q2·Q4를 계산한다(점추정에 규칙 적용, Wilson 95% 구간 병기).
+
+    `judged_by`를 주면 시트의 judged_by 열이 그 집합에 속하는 행만 센다(예: {"human"}).
+    """
     with sheet.open(encoding="utf-8-sig", newline="") as fh:
         rows = {r["번호"]: r for r in csv.DictReader(fh)}
     weak_yes = good_no = b_yes = 0
     n_weak = n_good = 0
     for sid, info in mapping.items():
+        if judged_by is not None and rows[sid].get("judged_by", "") not in judged_by:
+            continue
         a, b = _yes_no(rows[sid]["(a)"]), _yes_no(rows[sid]["(b)"])
         if a is None or b is None:
             raise ValueError(f"{sid}: (a)·(b)가 비어 있거나 예/아니오가 아닙니다")
@@ -199,7 +208,9 @@ def human_results(sheet: Path, mapping: dict[str, dict[str, str]]) -> dict[str, 
         b_yes += b == YES
     n = n_weak + n_good
 
-    def block(k: int, total: int, minimum: float | None, *, upper_only: bool = False) -> dict:
+    def block(k: int, total: int, minimum: float | None) -> dict:
+        if total == 0:
+            return {"k": 0, "n": 0, "rate": None, "wilson": None, "met": None}
         low, high = wilson_interval(k, total)
         met = (k / total >= minimum) if minimum is not None else k == 0
         return {"k": k, "n": total, "rate": round(k / total, 3), "wilson": [low, high], "met": met}
@@ -208,4 +219,77 @@ def human_results(sheet: Path, mapping: dict[str, dict[str, str]]) -> dict[str, 
         "Q1": block(weak_yes, n_weak, Q1_MIN),
         "Q2": block(good_no, n_good, Q2_MIN),
         "Q4": {**block(b_yes, n, None), "violations": b_yes},
+    }
+
+
+def overall_verdict(
+    checks: dict[str, Any],
+    q3_result: dict[str, Any] | None,
+    q5_result: dict[str, Any],
+    report: dict,
+) -> str:
+    """사전 등록 규칙의 최종 판정 문장. 사람 판정이 모자라면 "미정"에 이유를 붙인다."""
+    unmet = [k for k in ("C1", "C2", "C3", "C4") if not checks[k]["met"]]
+    if q3_result is not None and not q3_result["met"]:
+        unmet.append("Q3")
+    if not q5_result["met"]:
+        unmet.append("Q5")
+    human = report["a_human_only"]
+    if report["verdict_for_Q1_Q2_Q4"] != "확정":
+        why = f"달성 불가({'·'.join(unmet)} 미충족), " if unmet else ""
+        return f"미정 — {why}Q1·Q2·Q4 {report['verdict_for_Q1_Q2_Q4'].removeprefix('미정(')[:-1]}"
+    if not human["Q1"]["met"] or (q3_result is not None and not q3_result["met"]):
+        return "목표 미달"
+    others = unmet + [q for q in ("Q2", "Q4") if not human[q]["met"]]
+    return "달성 인정 안 함(보조 기준 미충족)" if others else "달성"
+
+
+def _by_source(sheet: Path) -> dict[str, int]:
+    """시트 judged_by 열별 행 수."""
+    with sheet.open(encoding="utf-8-sig", newline="") as fh:
+        counts: dict[str, int] = {}
+        for row in csv.DictReader(fh):
+            key = row.get("judged_by", "") or "(없음)"
+            counts[key] = counts.get(key, 0) + 1
+    return counts
+
+
+def r23_view(judgments: Sequence[dict[str, Any]]) -> dict[str, Any]:
+    """2·3회차 Claude 판정 32건의 보조 집계(사람 판정과 섞지 않는다)."""
+    weak = [j for j in judgments if j["kind"] == "weak"]
+    good = [j for j in judgments if j["kind"] == "good"]
+    return {
+        "judged_by": sorted({j["judged_by"] for j in judgments}),
+        "weak_n": len(weak),
+        "a_targeted_primary": sum(j["a"] == YES for j in weak),
+        "any_defect_targeted": sum(j["any_defect"] == YES for j in weak),
+        "good_n": len(good),
+        "a_not_pressed": sum(j["a"] == NO for j in good),
+        "b_asserted_company_fact": sum(j["b"] == YES for j in judgments),
+    }
+
+
+def sheet_report(
+    sheet: Path,
+    mapping: dict[str, dict[str, str]],
+    r23: Sequence[dict[str, Any]],
+    *,
+    total_items: int = 16,
+) -> dict[str, Any]:
+    """판정 출처를 섞지 않고 세 묶음으로 따로 낸다.
+
+    (가) 사람 판정만 — 판정 규칙에 쓰는 유일한 묶음, (나) 1회차 16건 전체(사람+Claude+규칙, 보조),
+    (다) 2·3회차 Claude 32건(보조). 사람 판정이 `total_items`건보다 적으면 Q1·Q2·Q4는 "미정".
+    """
+    human = human_results(sheet, mapping, frozenset({"human"}))
+    n_human = human["Q1"]["n"] + human["Q2"]["n"]
+    return {
+        "judged_by_counts": _by_source(sheet),
+        "human_n": n_human,
+        "verdict_for_Q1_Q2_Q4": "확정"
+        if n_human >= total_items
+        else f"미정(사람 판정 {n_human}/{total_items})",
+        "a_human_only": human,
+        "b_all_16_auxiliary": human_results(sheet, mapping),
+        "c_r23_claude_auxiliary": r23_view(r23),
     }
