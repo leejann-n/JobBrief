@@ -8,13 +8,14 @@ from __future__ import annotations
 
 import logging
 
+import anthropic
 from pydantic import BaseModel, Field
 
 from jobbrief.analysis.gap import build_company_context
 from jobbrief.analysis.news_policy import without_news
 from jobbrief.documents.context import experiences_json
 from jobbrief.documents.outline import is_sentence_like
-from jobbrief.llm.client import LLMClient
+from jobbrief.llm.client import LLMClient, LLMOutputError
 from jobbrief.llm.prompt_loader import load_prompt
 from jobbrief.schemas.brief import JobBrief, RiskAnalysis
 from jobbrief.schemas.documents import Improvement
@@ -36,6 +37,11 @@ TARGET_SECONDS = (60, 90)  # 적정 답변 분량
 MAX_IMPROVEMENTS = 4
 MAX_STRUCTURE_STEP_CHARS = 80  # 구조 제안은 단계별 한 줄. 이보다 길면 답안 문장으로 본다
 SENTENCE_RATIO_LIMIT = 0.5
+STRUCTURE_RETRY_NOTE = (
+    "\n\n[추가 지시] 직전 응답의 structure_suggestion이 답안 문장처럼 쓰였습니다. "
+    "같은 JSON 형식으로 다시 답하되, structure_suggestion의 각 단계는 "
+    f"{MAX_STRUCTURE_STEP_CHARS}자 이하의 명사구로 쓰세요."
+)
 
 
 class _Response(BaseModel):
@@ -88,6 +94,25 @@ def check_structure(steps: list[str]) -> list[str]:
     return notes
 
 
+def _clean_steps(steps: list[str]) -> list[str]:
+    return [s.strip() for s in steps if s.strip()]
+
+
+def _retry_structure(llm: LLMClient, system: str, user: str, first: list[str]) -> list[str]:
+    """구조 제안이 걸리면 1회만 다시 요청한다. 구조 제안만 바꾸고, 나아지지 않으면 첫 것을 쓴다."""
+    try:
+        second = llm.complete_json(
+            system, user + STRUCTURE_RETRY_NOTE, _Response, max_tokens=REVIEW_MAX_TOKENS
+        )
+    except (LLMOutputError, anthropic.APIError):
+        logger.warning("구조 제안 재요청에 실패해 첫 응답을 씁니다", exc_info=True)
+        return first
+    steps = _clean_steps(second.structure_suggestion)
+    if steps and len(check_structure(steps)) < len(check_structure(first)):
+        return steps
+    return first
+
+
 def review_answer(
     question: InterviewQuestion,
     answer: str,
@@ -127,7 +152,9 @@ def review_answer(
     if len(improvements) > MAX_IMPROVEMENTS:
         notes.append(f"개선 포인트는 중요도 순 {MAX_IMPROVEMENTS}개까지만 보여줍니다.")
         improvements = improvements[:MAX_IMPROVEMENTS]
-    steps = [s.strip() for s in response.structure_suggestion if s.strip()]
+    steps = _clean_steps(response.structure_suggestion)
+    if check_structure(steps):
+        steps = _retry_structure(llm, prompt.system, prompt.user, steps)
     notes += check_structure(steps)
     for note in notes:
         logger.warning("답변 피드백(%s): %s", question.id, note)

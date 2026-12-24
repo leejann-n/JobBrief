@@ -1,6 +1,6 @@
 ---
 name: answer_reviewer
-version: 1
+version: 2
 description: 면접 답변 피드백 (STAR, 구체성, 회사 연결)
 ---
 # System
@@ -11,6 +11,7 @@ description: 면접 답변 피드백 (STAR, 구체성, 회사 연결)
 - 점수 (1~5, 근거 1문장): answers_question(질문에 직접 답했는가), specificity(구체성), company_link(회사·직무 연결), delivery(말로 했을 때의 길이와 명료함. 1분~1분 30초 분량이 적절).
 - improvements: 개선 포인트 2~4개, 중요도 순, 각각 고치는 방법 포함.
 - structure_suggestion: 답변 순서를 어떻게 재배치하면 좋은지 한 줄씩 3~4단계로 (문장이 아니라 구성).
+- structure_suggestion의 각 단계는 명사구 한 줄로 쓰고 80자를 넘기지 않습니다. 완성된 문장으로 쓰지 않습니다.
 - follow_ups: 이 답변을 들은 면접관이 이어서 할 법한 꼬리 질문 2개.
 - 지원자의 경험 DB와 답변이 어긋나면(과장, 사실 불일치 가능성) 조심스럽게 지적합니다.
 

@@ -118,7 +118,7 @@ def test_run_b_collects_scores_and_structure_warnings(fx, tmp_path: Path) -> Non
     bad = _review_payload(
         structure_suggestion=["저는 불량률을 12%에서 4%로 줄였습니다.", "했습니다."]
     )
-    llm = _llm(bad, *[_review_payload()] * 47)
+    llm = _llm(bad, bad, *[_review_payload()] * 47)  # 첫 건은 재요청에도 그대로
     rows = run_b(fx, llm, tmp_path / "b.json")
     assert len(rows) == 48 and set(rows[0]["scores"]) == set(AXES)
     assert rows[0]["c4_warnings"] and not rows[1]["c4_warnings"]

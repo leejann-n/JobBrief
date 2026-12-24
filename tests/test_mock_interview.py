@@ -117,11 +117,10 @@ def test_real_session_never_breaks_c1_and_c2() -> None:
 
 # ── C4: 구조 제안 경고 ──
 def test_structure_warnings_flag_sentence_like_steps() -> None:
-    llm = _llm(
-        _review_payload(
-            structure_suggestion=["저는 불량률을 12%에서 4%로 줄였습니다.", "했습니다."]
-        )
+    bad = _review_payload(
+        structure_suggestion=["저는 불량률을 12%에서 4%로 줄였습니다.", "했습니다."]
     )
+    llm = _llm(bad, bad)  # 재요청에도 그대로면 경고가 남는다
     review = review_answer(QUESTION, "답변", _brief(), EXPS, llm=llm)
     assert structure_warnings(review)
     ok = review_answer(QUESTION, "답변", _brief(), EXPS, llm=_llm(_review_payload()))

@@ -6,7 +6,7 @@ import logging
 import re
 
 from jobbrief.analysis.amounts import find_raw_amounts
-from jobbrief.analysis.company import format_financials_table
+from jobbrief.analysis.company import debt_ratio_note, format_financials_table
 from jobbrief.analysis.risk import order_risks
 from jobbrief.graph.experience_names import (
     experience_titles,
@@ -60,10 +60,17 @@ def _risk_lines(items: list[RiskItem], notes: Footnotes) -> list[str]:
 
 
 def _key_point_lines(
-    brief: JobBrief, title: str, point: KeyPoint | None, why_empty: str, notes: Footnotes
+    brief: JobBrief,
+    title: str,
+    point: KeyPoint | None,
+    why_empty: str,
+    notes: Footnotes,
+    *,
+    prefix: bool = True,
 ) -> list[str]:
     if point is None:
-        return [f"- **{title}**: {NO_DATA}: {why_empty}"]
+        reason = f"{NO_DATA}: {why_empty}" if prefix else why_empty
+        return [f"- **{title}**: {reason}"]
     sources = [note for b in point.basis for note in basis_sources(brief, b)]
     refs = marks(notes.add(sources))
     return [f"- **{title}**: {point.text}" + (f" {refs}" if refs else "")]
@@ -75,7 +82,9 @@ def _section_key_points(brief: JobBrief, notes: Footnotes) -> list[str]:
     if kp is None:
         reason = brief.errors.get("key_summary") or "요약할 브리프 내용이 부족합니다."
         return out + [f"{NO_DATA}: {reason}", ""]
-    out += _key_point_lines(brief, "회사 상황", kp.company, "회사 정보가 없습니다.", notes)
+    out += _key_point_lines(
+        brief, "회사 상황", kp.company, "회사 정보가 없습니다.", notes, prefix=False
+    )
     out += _key_point_lines(brief, "내 강점·약점", kp.fit, "갭 분석 결과가 없습니다.", notes)
     out += _key_point_lines(
         brief,
@@ -83,6 +92,7 @@ def _section_key_points(brief: JobBrief, notes: Footnotes) -> list[str]:
         kp.recent_issue,
         "근거가 되는 리스크·사업 방향·공시가 없습니다.",
         notes,
+        prefix=False,
     )
     return out + [""]
 
@@ -104,6 +114,8 @@ def _section_company(brief: JobBrief, notes: Footnotes) -> list[str]:
         out += ["", format_financials_table(c.financials)]
         basis = {"CFS": "연결", "OFS": "별도"}.get(c.fs_basis or "", "")
         out.append(f"\n(기준: {basis}재무제표, 금액은 사업보고서 기준)")
+        if note := debt_ratio_note(c):
+            out.append(f"\n※ {note}")
         if c.talking_points:
             out += ["", "**활용 포인트**", *[f"- {p}" for p in c.talking_points]]
     return out + [""]

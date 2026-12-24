@@ -12,7 +12,7 @@ from pydantic import BaseModel, Field
 
 from jobbrief.analysis.amounts import humanize_amounts
 from jobbrief.data.dart.corp_codes import pick_unique_candidate, search_company
-from jobbrief.db.metrics import get_key_metrics
+from jobbrief.db.metrics import get_key_metrics, is_financial_industry
 from jobbrief.llm.client import LLMClient
 from jobbrief.llm.prompt_loader import load_prompt
 from jobbrief.schemas.citation import Citation
@@ -61,6 +61,23 @@ def _pct(value: float | None) -> str:
 
 def _ratio(value: float | None) -> str:
     return NO_DATA if value is None else f"{value:.1f}%"
+
+
+HOLDING_INDUSTRY_CODE = "64992"  # 지주회사: 금융·일반 지주가 같은 코드를 쓴다
+DEBT_RATIO_NOTE = (
+    "금융업은 예금·보험부채가 부채에 잡혀 부채비율을 비금융 회사와 비교할 수 없습니다."
+)
+
+
+def debt_ratio_note(company: CompanySnapshot) -> str | None:
+    """금융업이면 부채비율 옆에 붙일 주석. 지주회사는 순이자이익이 있을 때만 금융업으로 본다."""
+    code = (company.profile.get("업종코드") or "").strip()
+    years = company.financials
+    if not is_financial_industry(code) or all(y.debt_ratio is None for y in years):
+        return None
+    if code == HOLDING_INDUSTRY_CODE and all(y.net_interest_income is None for y in years):
+        return None
+    return DEBT_RATIO_NOTE
 
 
 def format_financials_table(financials: list[FinancialYear]) -> str:

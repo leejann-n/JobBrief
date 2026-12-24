@@ -16,6 +16,7 @@ from pydantic import BaseModel, Field
 
 from jobbrief.analysis.news_policy import without_news
 from jobbrief.documents.context import build_brief_summary, experiences_json
+from jobbrief.interview.premise import unverified_premise
 from jobbrief.llm.client import LLMClient
 from jobbrief.llm.prompt_loader import load_prompt
 from jobbrief.schemas.brief import STRENGTH_LABEL, GapItem, JobBrief
@@ -306,6 +307,9 @@ def generate_questions(
 
     ordered = sorted(kept, key=lambda q: CATEGORIES.index(q.category))
     questions = [q.model_copy(update={"id": f"iq-{i:02d}"}) for i, q in enumerate(ordered, 1)]
+    flagged = [q.id for q in questions if unverified_premise(q, experiences, brief.posting)]
+    if flagged:
+        notes.append(f"경험 기록에서 확인되지 않는 전제가 있을 수 있는 질문: {', '.join(flagged)}")
     for note in notes:
         logger.warning("%s", note)
     return QuestionSet(questions=questions, notes=notes)

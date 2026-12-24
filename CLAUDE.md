@@ -111,6 +111,7 @@ uv run python scripts/run_eval.py --suite review_run        # E7 (유료, --all 
 uv run python scripts/phase18.py run --raw-dir data/processed/phase18_raw/run1 [--corp 이름:회사코드 ...]   # Phase 18 한 회차(유료): 생성(A)→근거 검증(B)→judge. 기본 E4 4개사. 비용 상한 --max-cost(기본 $2.2)·--verify-cap(기본 $0.6). 원본은 git 제외 폴더에만
 uv run python scripts/phase18.py dev --raw-dir data/processed/phase18_raw/dev --corp SK하이닉스:<코드> ...   # 검증기 개발(유료, judge 없음, E4 4개사 거부, 상한 $1.5, `--reuse-generation`으로 저장된 생성 재사용)
 uv run python scripts/phase18.py judge2 --raw-dir <회차 폴더>   # 다른 모델 judge(JUDGE_LLM_MODEL, 유료, 평가 전용). 무료: `sheet --runs <회차 폴더...> --out-dir <비공개> --ids-out <커밋용 CSV>`(사람 판정 시트 30개), `analyze --runs <회차 폴더...> --human <ID 시트>`(사전 등록 규칙 계산)
+uv run python scripts/phase15.py questions             # Phase 15 J6(유료): 데모 브리프 2개 × 2세트 질문 생성. 이어서 `b2`(유료, E9-b2 48건), 무료 `sheet`(사람 판정 15건), `analyze --human <채운 시트>`. 두 유료 명령 합산 상한 $4, 원본은 git 제외 폴더
 ```
 
 (스크립트는 해당 단계에서 만든다. 아직 없으면 만들고 이 목록을 최신으로 유지할 것.)

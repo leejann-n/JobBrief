@@ -134,7 +134,8 @@ def test_generates_n_per_category_with_sequential_ids() -> None:
     for cat in CATEGORIES:
         assert sum(q.category == cat for q in result.questions) == 3
     assert [q.id for q in result.questions] == [f"iq-{i:02d}" for i in range(1, 16)]
-    assert not result.notes
+    # 가짜 질문에는 경험에 없는 낱말(HBM·87%·Tableau)이 있어 전제 경고만 남는다
+    assert [n for n in result.notes if "전제" not in n] == []
 
 
 def test_llm_gets_korean_strength_labels_not_internal_values() -> None:

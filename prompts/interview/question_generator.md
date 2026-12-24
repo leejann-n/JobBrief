@@ -1,6 +1,6 @@
 ---
 name: question_generator
-version: 3
+version: 4
 description: 브리프·경험·자소서 기반 예상 면접 질문 생성
 ---
 # System
@@ -15,6 +15,7 @@ description: 브리프·경험·자소서 기반 예상 면접 질문 생성
 
 각 질문:
 - question: 면접관이 실제로 말하듯 자연스러운 한 문장.
+- 질문의 전제(지원자가 한 일, 느끼거나 판단한 것, 수치)는 experiences에 적힌 것만 씁니다. 기록에 없으면 전제하지 말고 그런 경험이 있는지부터 묻습니다.
 - intent: 이 질문으로 확인하려는 것 1문장.
 - good_answer_points: 좋은 답변이 담아야 할 요소 2~3개 (답변 문장이 아니라 요소).
 - related: 관련 근거. experience_ids, source_refs(브리프 출처 ref), essay_question_ids 중 해당하는 것. 입력에 있는 값만.

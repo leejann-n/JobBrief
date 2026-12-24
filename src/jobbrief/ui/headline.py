@@ -25,7 +25,9 @@ def _title_html(view: BriefView) -> str:
 
 
 def _column_html(index: int, tag: str, point: KeyPoint | None, numbers: list[int], why: str) -> str:
-    text = escape(" ".join(point.text.split())) if point else f"데이터 없음: {why}"
+    # 1·2칸은 이유 문장만 쓴다(접두어가 칸과 아래 상자에 거듭 나와서)
+    empty = f"데이터 없음: {why}" if index == 3 else why
+    text = escape(" ".join(point.text.split())) if point else empty
     return (
         f'<div class="jb-point"><div class="jb-point-head"><span class="jb-num">{index}</span>'
         f'<span class="jb-tag">{tag}</span></div><p>{text}{sup_html(numbers)}</p></div>'

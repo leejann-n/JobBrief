@@ -6,7 +6,7 @@ from html import escape
 
 import streamlit as st
 
-from jobbrief.analysis.company import format_amount, growth_percent
+from jobbrief.analysis.company import debt_ratio_note, format_amount, growth_percent
 from jobbrief.schemas.company import CompanySnapshot, FinancialYear
 from jobbrief.schemas.news import DisclosureItem
 from jobbrief.ui.components import citation_list, company_skip_reason, md_safe, no_data
@@ -120,9 +120,12 @@ def render_company(view: BriefView) -> None:
             or "재무 데이터가 적재되어 있지 않습니다."
         )
     basis = FS_BASIS.get(c.fs_basis or "", "")
+    note = debt_ratio_note(c)
+    note_html = f'<p class="jb-footnote">{escape(note)}</p>' if note else ""
     st.markdown(
         f'<p class="jb-profile">{escape(_profile_line(c.profile))}</p>'
         f'<div class="jb-fin-wrap">{financial_table_html(c.financials)}</div>'
+        f"{note_html}"
         f'<p class="jb-footnote">자료: DART 사업보고서 {basis}재무제표. '
         "숫자와 전년비는 코드가 계산하며 LLM은 숫자를 만들지 않습니다.</p>",
         unsafe_allow_html=True,
