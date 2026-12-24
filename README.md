@@ -48,7 +48,7 @@
 
 <img src="docs/screenshots/demo_b_no_data.png" alt="1면: DART에 없는 회사는 경제면·해설·공시 단신이 '데이터 없음'으로 표시됩니다" width="760">
 
-*가상 공고(실제 채용 공고 아님). 가상 회사라 DART 데이터가 없는 경우입니다. 2026-12-17 커밋 `064e060`로 생성(`posting_parser` v1, `gap_analyzer` v3, `key_summary` v3). 회사 정보가 없는 칸은 추정하지 않고 "데이터 없음"으로 둡니다.*
+*가상 공고(실제 채용 공고 아님). 가상 회사라 DART 데이터가 없는 경우입니다. 브리프는 2026-12-21에 생성해 저장한 데모 예시(`posting_parser` v1, `gap_analyzer` v3, `key_summary` v3)이고, 캡처는 커밋 `5a5dc02`의 데모 모드 화면입니다. 회사 정보가 없는 칸은 추정하지 않고 "데이터 없음"과 그 이유를 적습니다.*
 
 **⑥ 1면 경제면 아래 "숫자로 물어보기" — 재무 숫자를 자연어로 묻기** (Phase 12)
 
@@ -301,3 +301,5 @@ uv sync --system-certs --extra local-embedding
 ## 개발 방식
 
 이 저장소는 Claude Code(Anthropic의 코딩 에이전트)와 함께 개발했습니다. 작업 규칙은 [`CLAUDE.md`](CLAUDE.md), 목표와 판정 기록은 [`docs/`](docs/)에 있습니다.
+
+공개 이전 개발 기록(사전 등록 동결 커밋 `c4097b9` 등 9개)은 비공개 보관 저장소에 있으며 요청 시 확인 가능합니다.
