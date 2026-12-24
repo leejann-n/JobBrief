@@ -77,8 +77,13 @@ def test_sheet_hides_warnings_and_verdict_needs_every_human_answer(
     paths = build_sheet(sets, ROOT, tmp_path)
     with paths["sheet"].open(encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f))
-    assert len(rows) == 15 and set(rows[0]) == {"no", "question", "premise_yes_no"}
+    assert len(rows) == 15
+    assert list(rows[0]) == ["no", "question", "기준 경험", "premise_yes_no"]
     assert "경고" not in paths["sheet"].read_text("utf-8-sig")
+    basis = rows[0]["기준 경험"].splitlines()
+    assert len(basis) == 6 and {r["기준 경험"] for r in rows} == {rows[0]["기준 경험"]}
+    for part in ("산업공학", "2021.03 - 2025.02", "팀장 (4인)", "87%", "40%", "12회", "820"):
+        assert part in rows[0]["기준 경험"]
     assert paths["experiences"].exists()
 
     def answered(values: list[str]) -> Path:

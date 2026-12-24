@@ -164,8 +164,25 @@ def human_sample(sets: list[dict[str, Any]], size: int = SAMPLE_SIZE) -> list[di
     return picked
 
 
+def experience_summary(experiences: list[Experience]) -> str:
+    """판정 근거: 항목당 1줄(제목·역할·수치·전공·기간). 수치는 숫자가 든 행동·결과 문장이다."""
+    lines = []
+    for e in experiences:
+        numbers = [t for t in (*e.actions, *e.results) if any(c.isdigit() for c in t)]
+        parts = [e.title]
+        if e.role:
+            parts.append(f"역할: {e.role}")
+        if numbers:
+            parts.append(f"수치: {', '.join(numbers)}")
+        if e.type == "education" and e.skills:
+            parts.append(f"전공: {', '.join(e.skills)}")
+        parts.append(f"기간: {e.period or '기록 없음'}")
+        lines.append(" · ".join(parts))
+    return "\n".join(lines)
+
+
 def build_sheet(sets: list[dict[str, Any]], root: Path, out_dir: Path) -> dict[str, Path]:
-    """사람 판정 시트(질문만), 경험 전체, 대응표를 만든다. 코드 경고는 시트에 넣지 않는다."""
+    """사람 판정 시트(질문·기준 경험), 경험 전체, 대응표를 만든다. 코드 경고는 넣지 않는다."""
     out_dir.mkdir(parents=True, exist_ok=True)
     paths = {
         "sheet": out_dir / "j6_sheet.csv",
@@ -174,10 +191,13 @@ def build_sheet(sets: list[dict[str, Any]], root: Path, out_dir: Path) -> dict[s
     }
     sample = human_sample(sets)
     with paths["sheet"].open("w", encoding="utf-8-sig", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=["no", "question", "premise_yes_no"])
+        writer = csv.DictWriter(f, fieldnames=["no", "question", "기준 경험", "premise_yes_no"])
         writer.writeheader()
+        basis = experience_summary(_experiences(root))  # 두 데모 브리프의 인물은 같다
         for no, item in enumerate(sample, 1):
-            writer.writerow({"no": no, "question": item["question"], "premise_yes_no": ""})
+            writer.writerow(
+                {"no": no, "question": item["question"], "기준 경험": basis, "premise_yes_no": ""}
+            )
     paths["experiences"].write_text(
         (root / "data" / "demo" / "experiences.json").read_text("utf-8-sig"), "utf-8"
     )
