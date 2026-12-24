@@ -1,0 +1,1151 @@
+[
+  {
+    "brief": 0,
+    "brief_id": "가상식품-브랜드-마케팅-담당자-20261221",
+    "rep": 1,
+    "questions": [
+      {
+        "id": "iq-01",
+        "category": "job",
+        "question": "신제품 출시 캠페인이 끝났다고 가정하면, 성공 여부를 판단하기 위해 어떤 지표를 어떤 순서로 확인하시겠습니까?",
+        "intent": "브랜드 캠페인의 성과 분석 구조를 지표 중심으로 설계할 수 있는지 확인한다.",
+        "good_answer_points": [
+          "캠페인 목표(인지도, 반응, 구매 연결 등)에 맞춰 지표를 구분함",
+          "도달·반응·전환처럼 단계별로 지표를 배치하고 비교 기준을 정함",
+          "분석 결과를 다음 캠페인 개선으로 연결함"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-03"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "medium"
+      },
+      {
+        "id": "iq-02",
+        "category": "job",
+        "question": "공정 불량 예측 프로젝트에서 쓰신 데이터 분석 방식을 브랜드 마케팅 성과 분석에 적용한다면 어떤 문제에 먼저 쓰시겠습니까?",
+        "intent": "지원자의 데이터 분석 역량을 마케팅 업무 맥락으로 옮겨 설명할 수 있는지 확인한다.",
+        "good_answer_points": [
+          "Python, SQL 등 실제로 사용한 도구와 마케팅 데이터를 구체적으로 연결함",
+          "적용할 문제(예: 콘텐츠 반응 비교, 고객 반응 패턴)를 명확히 정함",
+          "마케팅 도메인 지식이 부족한 부분을 인정하고 보완 계획을 말함"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-02"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "medium"
+      },
+      {
+        "id": "iq-03",
+        "category": "job",
+        "question": "SNS 채널에 올린 신제품 콘텐츠의 반응이 기대보다 낮다면 원인을 어떤 순서로 점검하고 어떻게 개선하시겠습니까?",
+        "intent": "콘텐츠 운영 중 문제를 데이터로 진단하고 개선안을 낼 수 있는지 확인한다.",
+        "good_answer_points": [
+          "게시물별 반응 데이터를 비교해 가설을 세움",
+          "소재, 게시 시점, 형식 등 변수를 나눠 점검함",
+          "작은 단위로 테스트하고 결과를 다음 운영에 반영함"
+        ],
+        "related": {
+          "experience_ids": [],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "hard"
+      },
+      {
+        "id": "iq-04",
+        "category": "behavioral",
+        "question": "공정 불량 예측 프로젝트에서 4인 팀의 팀장을 맡으셨는데, 팀원들 사이에 의견이 갈린 적이 있었다면 어떻게 조율하셨습니까?",
+        "intent": "팀장으로서 의견 차이를 다루는 방식과 협업 태도를 확인한다.",
+        "good_answer_points": [
+          "의견이 갈린 구체적 상황과 본인의 역할을 밝힘",
+          "근거를 바탕으로 합의에 이르는 과정을 설명함",
+          "그 경험에서 배운 점을 말함"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-02"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "medium"
+      },
+      {
+        "id": "iq-05",
+        "category": "behavioral",
+        "question": "데이터 분석 동아리에서 신입 부원 15명을 교육하셨는데, 부원마다 이해 수준이 달랐다면 어떻게 진행하셨는지 말씀해 주시겠어요?",
+        "intent": "상대 수준에 맞춰 소통하고 가르치는 태도를 지원자의 실제 경험으로 확인한다.",
+        "good_answer_points": [
+          "교육 대상과 목표를 구체적으로 설명함",
+          "수준 차이에 맞춰 진행 방식을 조정한 사례를 듦",
+          "교육 이후 확인한 변화나 피드백을 덧붙임"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-04"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "easy"
+      },
+      {
+        "id": "iq-06",
+        "category": "behavioral",
+        "question": "산업공학을 전공하고 데이터 직무 인턴까지 경험하셨는데, 브랜드 마케팅 직무를 선택하게 된 계기는 무엇인가요?",
+        "intent": "직무 전환 동기의 진정성과 지속 가능성을 확인한다.",
+        "good_answer_points": [
+          "마케팅에 관심을 갖게 된 구체적인 계기를 밝힘",
+          "기존 경험 중 마케팅과 이어지는 지점을 연결함",
+          "입사 후 쌓고 싶은 역량을 현실적으로 말함"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-01",
+            "exp-02",
+            "exp-03"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "medium"
+      },
+      {
+        "id": "iq-07",
+        "category": "essay_based",
+        "question": "불량 예측 모델에서 예측 정확도 87%와 불량 탐지 시간 40% 단축은 각각 어떤 기준과 방법으로 측정하신 건가요?",
+        "intent": "이력서에 적힌 성과 수치의 근거와 지원자의 이해도를 검증한다.",
+        "good_answer_points": [
+          "정확도와 시간 단축을 각각 어떤 데이터와 비교 대상으로 측정했는지 설명함",
+          "본인이 직접 맡은 부분(전처리, SQL 추출, 모델 구현 등)을 구분함",
+          "수치의 한계나 개선할 점도 인정함"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-02"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "medium"
+      },
+      {
+        "id": "iq-08",
+        "category": "essay_based",
+        "question": "인턴 때 주간 리포트를 자동화하셨는데, 자동화 전후로 업무 방식이 어떻게 달라졌고 그 리포트를 누가 어떻게 활용했는지 설명해 주시겠어요?",
+        "intent": "자동화 경험의 구체성과 업무 기여를 확인한다.",
+        "good_answer_points": [
+          "자동화 이전의 방식과 이후의 변화를 대비해 설명함",
+          "사용한 도구와 본인의 담당 범위를 밝힘",
+          "리포트 사용자의 반응이나 활용 방식을 확인 가능한 범위에서 말함"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-03"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "medium"
+      },
+      {
+        "id": "iq-09",
+        "category": "essay_based",
+        "question": "동아리에서 스터디를 12회 기획하고 진행하셨는데, 주제는 어떤 기준으로 정하셨고 참여한 부원들에게 어떤 변화가 있었나요?",
+        "intent": "기획·운영 경험의 주도성과 결과 확인 습관을 점검한다.",
+        "good_answer_points": [
+          "주제 선정 기준과 회차별 구성 방식을 설명함",
+          "참여율, 피드백 등 확인 가능한 결과를 근거로 듦",
+          "다시 한다면 개선할 점을 말함"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-04"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "easy"
+      },
+      {
+        "id": "iq-10",
+        "category": "gap_probe",
+        "question": "이 직무는 SNS 콘텐츠 운영 비중이 큰데, 이력서에는 계정이나 콘텐츠를 직접 운영한 기록이 보이지 않습니다. 그 공백을 어떻게 메우실 계획인가요?",
+        "intent": "SNS 운영 경험 부족을 지원자가 인식하고 구체적 보완 계획을 갖고 있는지 확인한다.",
+        "good_answer_points": [
+          "운영 경험이 없다는 점을 솔직히 인정함",
+          "작은 규모의 실제 운영과 반응 데이터 정리 같은 실행 가능한 보완책을 제시함",
+          "데이터 분석 강점과 SNS 운영을 연결하는 방식을 설명함"
+        ],
+        "related": {
+          "experience_ids": [],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "hard"
+      },
+      {
+        "id": "iq-11",
+        "category": "gap_probe",
+        "question": "마케팅이나 경영 전공이 아닌데, 브랜드 마케팅에서 전공자와 비교해 어떤 점이 부족하고 그 부분을 어떻게 채우고 계신가요?",
+        "intent": "전공 공백에 대한 자기 인식과 학습 노력을 확인한다.",
+        "good_answer_points": [
+          "부족한 지식 영역(예: 마케팅 기초, 퍼포먼스 지표)을 구체적으로 짚음",
+          "현재 하고 있거나 계획 중인 학습·실습을 말함",
+          "산업공학 기반의 분석 관점을 강점으로 연결함"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-01"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "medium"
+      },
+      {
+        "id": "iq-12",
+        "category": "gap_probe",
+        "question": "인턴 때 부서 간 요청을 조율하셨다고 했는데, 어느 부서가 어떤 요청을 했고 본인이 구체적으로 무엇을 조율해서 어떤 결과가 나왔는지 말씀해 주시겠어요?",
+        "intent": "'부서 간 조율'이라는 표현을 구체적 사례로 뒷받침할 수 있는지 확인한다.",
+        "good_answer_points": [
+          "상대 부서의 요구와 본인이 취한 조율 행동을 순서대로 설명함",
+          "조율의 결과(예: 보고서 양식 통일)와의 연결을 분명히 함",
+          "소통에서 배운 점을 마케팅 협업 상황에 연결함"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-03",
+            "exp-04"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "hard"
+      }
+    ],
+    "notes": [
+      "회사 이슈 질문은 출처가 되는 리스크·사업 방향·공시가 없어 만들지 않았습니다."
+    ]
+  },
+  {
+    "brief": 1,
+    "brief_id": "삼성전자-반도체-공정-데이터-분석-신입-20261221",
+    "rep": 1,
+    "questions": [
+      {
+        "id": "iq-01",
+        "category": "job",
+        "question": "반도체 공정 중 특정 라인의 수율이 갑자기 떨어졌다는 알람이 왔을 때, 데이터를 가지고 원인을 어떤 순서로 좁혀 가시겠습니까?",
+        "intent": "불량 원인 분석을 가설 수립, 데이터 확인, 검증의 흐름으로 구조화해 접근하는지 확인한다.",
+        "good_answer_points": [
+          "변경점(설비, 레시피, 자재, 시점)을 기준으로 범위를 좁히는 접근",
+          "데이터로 확인할 가설과 필요한 변수를 구분하는 방식",
+          "분석 결과를 공정·설비 담당자와 함께 검증하겠다는 태도"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-02"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "medium"
+      },
+      {
+        "id": "iq-02",
+        "category": "job",
+        "question": "공정 로그 데이터를 SQL로 추출하고 pandas로 전처리할 때, 결측치나 이상치 때문에 분석 결과가 왜곡되지 않도록 어떤 점을 확인하시나요?",
+        "intent": "데이터 추출·전처리 단계에서 품질을 점검하는 실무 감각이 있는지 확인한다.",
+        "good_answer_points": [
+          "결측·이상치가 생기는 원인을 먼저 파악하고 처리 기준을 정하는 과정",
+          "추출한 데이터의 기간, 조인 조건, 건수 등을 점검하는 습관",
+          "처리 방식이 결과에 미치는 영향을 확인하는 방법"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-02",
+            "exp-03"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "easy"
+      },
+      {
+        "id": "iq-03",
+        "category": "job",
+        "question": "머신러닝 모델이 불량 가능성이 높은 변수를 찾아냈다고 해도 공정 엔지니어가 그 결과를 믿지 않을 수 있는데, 어떻게 설득하고 현장에서 쓰이게 하시겠습니까?",
+        "intent": "모델 결과를 현업이 이해하고 쓸 수 있는 형태로 해석·전달하는 능력을 확인한다.",
+        "good_answer_points": [
+          "변수 중요도 등 모델 결과를 공정 지식과 대조해 해석하는 방법",
+          "엔지니어가 쓰는 용어와 기준에 맞춘 설명 방식",
+          "현장 피드백을 받아 모델이나 분석을 보완하는 반복 과정"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-02"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "hard"
+      },
+      {
+        "id": "iq-04",
+        "category": "behavioral",
+        "question": "공정 불량 예측 프로젝트에서 4명 팀의 팀장을 맡으셨는데, 팀원들과 접근 방식이나 의견이 달랐던 적이 있다면 어떻게 정리하셨나요?",
+        "intent": "팀장 경험에서 의견 조율과 의사결정 방식이 드러나는지 확인한다. 의견 차이가 없었다면 그 사실도 있는 그대로 말할 수 있는지 본다.",
+        "good_answer_points": [
+          "의견이 갈린 지점과 판단 기준을 구체적으로 설명",
+          "팀원 의견을 듣고 결정을 내린 과정",
+          "그 결정이 프로젝트에 미친 결과"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-02"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "medium"
+      },
+      {
+        "id": "iq-05",
+        "category": "behavioral",
+        "question": "데이터 분석 동아리에서 신입 부원 15명을 교육하셨는데, 이해 속도가 서로 다른 사람들에게 내용을 어떻게 전달하셨나요?",
+        "intent": "지식을 타인에게 설명하고 가르치는 커뮤니케이션 역량을 확인한다.",
+        "good_answer_points": [
+          "대상의 수준을 파악하고 교육 내용을 조정한 방법",
+          "이해도를 확인하고 피드백을 반영한 방식",
+          "교육을 하며 본인이 배운 점"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-04"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "easy"
+      },
+      {
+        "id": "iq-06",
+        "category": "behavioral",
+        "question": "분석을 진행하다가 기대와 다른 결과가 나왔거나 일정에 쫓겼던 경험이 있다면, 어떻게 대응하셨는지 말씀해 주시겠어요?",
+        "intent": "예상 밖 상황이나 압박에서 문제를 다루는 태도와 책임감을 확인한다.",
+        "good_answer_points": [
+          "어떤 상황이었는지 사실 중심으로 설명",
+          "원인을 점검하고 방향을 바꾼 구체적 행동",
+          "이후 비슷한 상황에 적용한 교훈"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-02",
+            "exp-03"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "medium"
+      },
+      {
+        "id": "iq-07",
+        "category": "company_issue",
+        "question": "회사는 4나노는 안정적인 수율을 바탕으로 HBM4 Base-Die 양산을 시작했고, 2나노는 1세대 제품 양산 이후 공정 안정화에 집중한다고 밝혔는데, 이런 공정에서 공정 데이터 분석 직무가 구체적으로 어떤 가치를 낼 수 있다고 보십니까?",
+        "intent": "회사의 수율·공정 안정화 방향을 이해하고 지원 직무의 역할과 연결하는지 확인한다.",
+        "good_answer_points": [
+          "첨단 공정의 수율 확보와 안정화가 사업 방향의 핵심이라는 이해",
+          "불량 원인 분석과 공정 변동 모니터링 등 직무 업무와의 연결",
+          "본인 프로젝트 경험을 근거로 든 기여 방식"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-02"
+          ],
+          "citations": [
+            {
+              "source_type": "business_report",
+              "title": "II. 사업의 내용 > 7. 기타 참고사항 > 다. 사업부문별 현황 > (영업의 개황 등)",
+              "ref": "20260310002820:6:18",
+              "date": "2026-03-10",
+              "snippet": "차량 및 논모바일 시장으로 확대하고 있습니다. 모바일 DDI는 OLED향 선도적 위치를 강화하고 패널 DDI는 랩탑, 태블릿 …"
+            },
+            {
+              "source_type": "business_report",
+              "title": "IV. 이사의 경영진단 및 분석의견 > 3. 재무상태 및 영업실적 > 나. 영업실적 > (DS 부문)",
+              "ref": "20260310002820:9:10",
+              "date": "2026-03-10",
+              "snippet": "판매 비중도 지속 늘려 나갈 예정입니다. NAND의 경우 고용량 서버 SSD 중심 수요 확대에 집중 대응하면서, PCIe Ge…"
+            }
+          ],
+          "essay_question_ids": []
+        },
+        "difficulty": "medium"
+      },
+      {
+        "id": "iq-08",
+        "category": "company_issue",
+        "question": "보고서에 따르면 Foundry의 Mature 공정은 중국 중심의 가격 경쟁으로 성장이 정체됐고 회사도 이 경쟁이 이어질 것으로 보는데, 이런 환경에서 공정 데이터 분석이 수익성 개선에 어떻게 도움이 될 수 있을까요?",
+        "intent": "회사가 인식하는 리스크를 이해하고 데이터 분석을 비용·수익성 관점으로 연결하는 사고를 확인한다.",
+        "good_answer_points": [
+          "Mature 공정의 가격 경쟁이 수익성에 부담이 된다는 사실 이해",
+          "수율 개선, 불량 감소 등 분석으로 기여할 수 있는 지점",
+          "분석 효과의 한계와 추가로 확인할 정보에 대한 인식"
+        ],
+        "related": {
+          "experience_ids": [],
+          "citations": [
+            {
+              "source_type": "business_report",
+              "title": "II. 사업의 내용 > 7. 기타 참고사항 > 다. 사업부문별 현황 > (국내외 시장여건 등)",
+              "ref": "20260310002820:6:16",
+              "date": "2026-03-10",
+              "snippet": "(국내외 시장여건 등) 2025년 4분기 메모리 시장은 AI 인프라 확보 경쟁에 따른 데이터센터 업체들의 CAPEX 확대 영향…"
+            }
+          ],
+          "essay_question_ids": []
+        },
+        "difficulty": "hard"
+      },
+      {
+        "id": "iq-09",
+        "category": "company_issue",
+        "question": "삼성전자는 2025년 첨단공정 중심으로 52.7조 원의 시설투자를 했고 동시에 투자 효율성 제고에도 집중하겠다고 했는데, 대규모 투자가 효율적으로 쓰이도록 데이터 분석가가 할 수 있는 일은 무엇이라고 생각하십니까?",
+        "intent": "대규모 설비투자와 효율성 목표를 이해하고, 신입 분석가의 역할 범위를 현실적으로 짚는지 확인한다.",
+        "good_answer_points": [
+          "첨단공정 증설·전환 투자와 효율성 제고라는 회사 방향의 이해",
+          "설비·공정 데이터를 활용한 생산 효율 개선 아이디어",
+          "신입으로서 할 수 있는 일과 배워야 할 부분의 구분"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-02"
+          ],
+          "citations": [
+            {
+              "source_type": "business_report",
+              "title": "II. 사업의 내용 > 3. 원재료 및 생산설비 > 라. 생산설비 및 투자 현황 등",
+              "ref": "20260310002820:2:11",
+              "date": "2026-03-10",
+              "snippet": "4,042,330 | 567,653 | 166,997 | 5,786,672 - 감가상각누계액 (손상 포함) | △2,061 |…"
+            }
+          ],
+          "essay_question_ids": []
+        },
+        "difficulty": "medium"
+      },
+      {
+        "id": "iq-10",
+        "category": "essay_based",
+        "question": "불량 예측 모델의 정확도가 87%라고 하셨는데, 이 수치를 어떤 데이터로 어떻게 검증하셨는지 설명해 주시겠어요?",
+        "intent": "성과 수치의 근거와 모델 검증 방식을 정확히 이해하고 있는지 확인한다.",
+        "good_answer_points": [
+          "학습·검증 데이터를 나눈 방식과 평가 기준",
+          "정확도 외에 확인한 지표가 있는지, 없다면 보완 방법",
+          "수치의 한계와 개선 방향에 대한 인식"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-02"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "hard"
+      },
+      {
+        "id": "iq-11",
+        "category": "essay_based",
+        "question": "기존 수작업 점검 대비 불량 탐지 시간이 40% 단축됐다고 적으셨는데, 무엇을 기준으로 어떻게 비교하셨는지 말씀해 주시겠어요?",
+        "intent": "성과 수치의 측정 방법과 신뢰도를 확인한다.",
+        "good_answer_points": [
+          "비교 대상과 측정 방식(기준 시점, 데이터 범위)",
+          "모델이 탐지 시간 단축에 기여한 구조",
+          "실제 현장에 적용할 때 달라질 수 있는 점"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-02"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "medium"
+      },
+      {
+        "id": "iq-12",
+        "category": "essay_based",
+        "question": "물류 데이터팀 인턴 때 주간 리포트를 자동화하셨는데, 어떤 방식으로 구현했고 그 뒤에 리포트를 쓰는 사람들의 업무가 어떻게 달라졌나요?",
+        "intent": "자동화 경험의 구체적 구현 내용과 실제 업무 변화를 확인한다.",
+        "good_answer_points": [
+          "사용한 도구와 자동화한 범위",
+          "자동화 이전과 이후 업무 방식의 차이",
+          "본인이 직접 한 부분과 팀이 함께 한 부분의 구분"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-03"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "easy"
+      },
+      {
+        "id": "iq-13",
+        "category": "gap_probe",
+        "question": "인턴 때 부서 간 요청을 조율하셨다고 했는데, 어떤 부서가 어떤 요청을 했고 의견이 어긋난 부분을 어떻게 맞추셨는지 구체적으로 말씀해 주실 수 있나요?",
+        "intent": "'부서 간 조율'이라는 기록이 실제 조율 행동과 결과로 이어지는지 확인한다.",
+        "good_answer_points": [
+          "요청 부서와 요구 사항, 충돌 지점의 구체적 설명",
+          "본인이 직접 한 조율 행동",
+          "합의 결과와 보고서 양식 통일과의 연결 여부"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-03"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "hard"
+      },
+      {
+        "id": "iq-14",
+        "category": "gap_probe",
+        "question": "공고에 대시보드가 있는데, Tableau나 Python 시각화 라이브러리로 대시보드를 만들어 본 경험이 있으신가요? 없다면 불량률 추이를 현업에 보여 줄 때 어떻게 구성하시겠습니까?",
+        "intent": "시각화·대시보드 경험이 부족한 부분을 어떻게 메우고 전달 방식을 설계할 수 있는지 확인한다.",
+        "good_answer_points": [
+          "경험 유무를 솔직하게 말하고 학습·보완 계획을 제시",
+          "보여 줄 지표(불량률 추이, 변수별 영향 등)와 대상에 맞는 화면 구성",
+          "공정 로그 분석 경험을 시각화로 확장하는 방안"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-02",
+            "exp-03"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "medium"
+      },
+      {
+        "id": "iq-15",
+        "category": "gap_probe",
+        "question": "이력서에 TOEIC 820이 있는데, 영어로 말하거나 설명해 본 경험이 있으신가요? 해외 엔지니어에게 본인 프로젝트를 영어로 1분 정도 설명해 보실 수 있나요?",
+        "intent": "점수로는 확인되지 않는 영어 말하기 역량의 현재 수준과 보완 의지를 확인한다.",
+        "good_answer_points": [
+          "말하기 경험이나 시험 여부를 정직하게 설명",
+          "프로젝트의 목적, 방법, 결과를 짧게 구조화하는 능력",
+          "말하기 역량을 높이기 위한 구체적 계획"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-06",
+            "exp-02"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "medium"
+      }
+    ],
+    "notes": [
+      "경험 기록에서 확인되지 않는 전제가 있을 수 있는 질문: iq-07, iq-08, iq-09"
+    ]
+  },
+  {
+    "brief": 0,
+    "brief_id": "가상식품-브랜드-마케팅-담당자-20261221",
+    "rep": 2,
+    "questions": [
+      {
+        "id": "iq-01",
+        "category": "job",
+        "question": "신제품 출시 캠페인이 끝났다고 가정하고, 성과를 평가하려면 어떤 지표를 정하고 어떤 순서로 분석하시겠습니까?",
+        "intent": "공고의 성과 분석 요구에 맞춰, 지원자가 캠페인 목표와 지표를 연결해 분석 순서를 설계할 수 있는지 확인한다.",
+        "good_answer_points": [
+          "캠페인 목표(인지도, 반응, 구매 등)에 맞춘 지표 선정과 그 이유",
+          "데이터를 수집·정리하고 비교하는 분석 절차",
+          "분석 결과를 다음 캠페인 개선으로 연결하는 방식"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-02",
+            "exp-03"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "medium"
+      },
+      {
+        "id": "iq-02",
+        "category": "job",
+        "question": "신제품을 알리는 SNS 콘텐츠를 올렸는데 반응이 기대보다 낮다면, 데이터를 보고 원인을 어떻게 찾아 가시겠습니까?",
+        "intent": "SNS 콘텐츠 운영 상황에서 데이터로 문제를 진단하고 개선안을 세우는 사고 과정을 확인한다.",
+        "good_answer_points": [
+          "게시물별 반응 데이터를 나눠 보는 기준(콘텐츠 유형, 게시 시점 등)",
+          "가설을 세우고 검증하는 방법",
+          "수정안을 실행하고 결과를 다시 확인하는 흐름"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-03"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "medium"
+      },
+      {
+        "id": "iq-03",
+        "category": "job",
+        "question": "브랜드 마케팅 담당자가 일할 때 불량 예측 모델 같은 데이터 분석 경험이 어떻게 쓰일 수 있다고 보시나요?",
+        "intent": "제조 데이터 분석 경험을 마케팅 업무로 옮겨 설명할 수 있는지, 직무 이해가 있는지 확인한다.",
+        "good_answer_points": [
+          "분석 경험의 핵심 역량(전처리, 모델링, 결과 해석)을 마케팅 업무와 구체적으로 연결",
+          "마케팅 데이터와 제조 데이터의 차이를 인식하고 있음",
+          "분석 결과를 비전문가에게 전달하는 방법"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-02"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "easy"
+      },
+      {
+        "id": "iq-04",
+        "category": "behavioral",
+        "question": "4인 팀의 팀장으로 프로젝트를 이끄셨는데, 팀원들 사이에 의견이 갈렸던 적이 있었나요? 있었다면 어떻게 방향을 정하셨습니까?",
+        "intent": "팀장 경험에서 의견 조율과 의사결정 방식을 확인한다.",
+        "good_answer_points": [
+          "의견 차이의 내용과 판단 기준",
+          "팀원 의견을 듣고 결정을 이끈 본인의 행동",
+          "결정 이후 팀의 실행과 결과"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-02"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "medium"
+      },
+      {
+        "id": "iq-05",
+        "category": "behavioral",
+        "question": "동아리에서 신입 부원 15명을 교육하셨는데, 교육을 진행하면서 가장 신경 쓴 점은 무엇이었나요?",
+        "intent": "타인을 가르치고 이끄는 과정에서 지원자가 중시하는 태도와 소통 방식을 확인한다.",
+        "good_answer_points": [
+          "교육 대상과 목표를 파악한 방식",
+          "전달 방법을 조정하거나 피드백을 반영한 구체적 행동",
+          "교육 이후 확인할 수 있었던 변화"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-04"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "easy"
+      },
+      {
+        "id": "iq-06",
+        "category": "behavioral",
+        "question": "프로젝트나 인턴 중에 계획대로 풀리지 않았던 경험이 있다면 말씀해 주세요. 그때 어떻게 대처하셨나요?",
+        "intent": "예상 밖 상황에서의 문제 대응 방식과 책임감을 확인한다.",
+        "good_answer_points": [
+          "상황과 어려움의 구체적 설명",
+          "본인이 취한 대응과 그 판단 근거",
+          "배운 점과 이후 달라진 행동"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-02",
+            "exp-03"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "medium"
+      },
+      {
+        "id": "iq-07",
+        "category": "essay_based",
+        "question": "불량 예측 모델에서 정확도 87%와 탐지 시간 40% 단축은 각각 어떤 기준과 비교 대상으로 측정하셨고, 그중 본인이 직접 맡은 부분은 무엇이었나요?",
+        "intent": "이력서 성과 수치의 측정 근거와 지원자 본인의 기여 범위를 검증한다.",
+        "good_answer_points": [
+          "정확도와 시간 단축의 측정 기준 및 비교 대상",
+          "팀장 역할과 직접 수행한 작업(전처리, SQL, 모델 구현 등)의 구분",
+          "수치의 한계나 보완점에 대한 인식"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-02"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "hard"
+      },
+      {
+        "id": "iq-08",
+        "category": "essay_based",
+        "question": "인턴 때 주간 리포트를 자동화하셨는데, 어떤 방식으로 만들었고 이후 리포트를 쓰는 사람들의 업무가 어떻게 달라졌나요?",
+        "intent": "자동화 경험의 구체적 실행 방식과 업무 개선 효과를 확인한다.",
+        "good_answer_points": [
+          "자동화 전 상황과 사용한 도구·절차",
+          "본인이 직접 구현하거나 판단한 부분",
+          "확인 가능한 변화와 개선 여지"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-03"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "medium"
+      },
+      {
+        "id": "iq-09",
+        "category": "essay_based",
+        "question": "데이터 분석 동아리에서 스터디를 12회 기획하고 진행하셨다고 했는데, 회차 구성은 어떤 기준으로 정하셨고 참여자에게 어떤 결과가 있었나요?",
+        "intent": "기획 경험의 설계 기준과 결과 확인 습관을 점검한다. 이력서에 결과 기록이 비어 있어 이를 보완할 수 있는지 본다.",
+        "good_answer_points": [
+          "주제·순서를 정한 기준과 참여자 수요 파악 방법",
+          "진행 중 개선한 점",
+          "참여율이나 피드백 등 확인 가능한 결과"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-04"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "medium"
+      },
+      {
+        "id": "iq-10",
+        "category": "gap_probe",
+        "question": "전공이 산업공학이라 마케팅이나 경영 쪽 수업은 직접 듣지 않으셨을 수도 있는데, 마케팅 관련해서 따로 공부하거나 경험하신 것이 있나요?",
+        "intent": "마케팅·광고·경영 전공 요건과의 차이를 어떻게 메우고 있는지 확인한다.",
+        "good_answer_points": [
+          "마케팅 학습이나 경험의 구체적 내용(없다면 없다고 인정하고 계획 제시)",
+          "산업공학 및 데이터 분석 경험과 마케팅 성과 분석의 연결",
+          "입사 후 학습 계획"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-01",
+            "exp-02"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "hard"
+      },
+      {
+        "id": "iq-11",
+        "category": "gap_probe",
+        "question": "이 직무는 SNS 콘텐츠 운영 비중이 큰데, 직접 계정이나 콘텐츠를 운영해 본 경험이 있으신가요? 없다면 입사 후 어떻게 빠르게 따라잡으실 건가요?",
+        "intent": "SNS 운영 경험 부재에 대한 인식과 보완 계획의 현실성을 확인한다.",
+        "good_answer_points": [
+          "운영 경험 유무를 솔직하게 말함",
+          "엑셀·SQL 집계 경험 등 보유 역량을 SNS 반응 분석에 연결",
+          "구체적이고 실행 가능한 학습 계획"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-03"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "hard"
+      },
+      {
+        "id": "iq-12",
+        "category": "gap_probe",
+        "question": "인턴 때 부서 간 요청을 조율하셨다고 했는데, 어느 부서의 어떤 요청을 어떻게 조율하셨고, 그것이 보고서 양식 통일로 어떻게 이어졌는지 설명해 주시겠어요?",
+        "intent": "이력서에 적힌 조율 행동과 결과 사이의 연결을 구체적 사례로 검증한다.",
+        "good_answer_points": [
+          "상대 부서의 요구와 입장",
+          "본인이 취한 조율 행동",
+          "조율 결과로 바뀐 점과 본인의 기여"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-03"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "medium"
+      }
+    ],
+    "notes": [
+      "회사 이슈 질문은 출처가 되는 리스크·사업 방향·공시가 없어 만들지 않았습니다."
+    ]
+  },
+  {
+    "brief": 1,
+    "brief_id": "삼성전자-반도체-공정-데이터-분석-신입-20261221",
+    "rep": 2,
+    "questions": [
+      {
+        "id": "iq-01",
+        "category": "job",
+        "question": "특정 공정 라인의 수율이 갑자기 떨어졌다는 알람이 들어왔다고 가정하면, 데이터를 어떤 순서로 확인하면서 불량 원인을 좁혀 가시겠습니까?",
+        "intent": "수율 저하 상황에서 가설을 세우고 데이터로 원인을 좁혀 가는 분석 접근 순서를 갖췄는지 확인한다.",
+        "good_answer_points": [
+          "변경점(설비, 레시피, 시간대, 로트) 기준으로 범위를 나누는 접근",
+          "SQL 추출과 전처리, 변수별 비교로 이어지는 구체적 분석 단계",
+          "분석 결과를 공정 엔지니어에게 확인받아 가설을 검증하는 절차"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-02"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "medium"
+      },
+      {
+        "id": "iq-02",
+        "category": "job",
+        "question": "두 설비 사이에 수율 차이가 보일 때, 그 차이가 우연이 아니라 의미 있는 차이라고 판단하려면 어떤 통계적 방법을 쓰고 무엇을 먼저 점검하시겠습니까?",
+        "intent": "산업공학 전공 기반의 통계 지식을 실제 공정 비교 상황에 적용할 수 있는지 확인한다.",
+        "good_answer_points": [
+          "가설검정 방법을 데이터 특성(표본 크기, 분포)에 맞게 선택하는 기준",
+          "설비 외 교란 요인(로트, 시간대, 투입 조건)을 통제하거나 확인하는 방법",
+          "통계적 유의성과 실무적 의미를 구분해 해석하는 태도"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-01",
+            "exp-02"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "hard"
+      },
+      {
+        "id": "iq-03",
+        "category": "job",
+        "question": "불량 예측 모델을 만들어도 현업 엔지니어가 결과를 믿고 쓰지 않으면 소용이 없는데, 모델의 판단 근거를 어떻게 설명하고 현장에 적용되도록 만드시겠습니까?",
+        "intent": "머신러닝 결과를 해석하고 현업이 활용할 수 있는 형태로 전달하는 실무 감각을 확인한다.",
+        "good_answer_points": [
+          "변수 중요도 등 해석 방법과 그 한계를 함께 설명하는 접근",
+          "오탐·미탐이 현장에 미치는 영향을 고려한 평가 기준",
+          "현업 피드백을 받아 모델과 분석을 개선하는 순환 구조"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-02"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "medium"
+      },
+      {
+        "id": "iq-04",
+        "category": "behavioral",
+        "question": "공정 불량 예측 모델 프로젝트에서 4인 팀의 팀장을 맡으셨는데, 팀을 이끌면서 가장 신경 쓴 점은 무엇이었고 실제로 어떻게 행동하셨나요?",
+        "intent": "팀장 역할명 뒤에 있는 실제 리더십 행동과 팀 운영 방식을 확인한다.",
+        "good_answer_points": [
+          "역할 분담이나 일정 관리 등 본인이 한 구체적 행동",
+          "팀원과의 소통 방식과 문제 대응",
+          "그 행동이 프로젝트 결과에 준 영향"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-02"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "easy"
+      },
+      {
+        "id": "iq-05",
+        "category": "behavioral",
+        "question": "데이터 분석 동아리에서 신입 부원 15명을 교육하셨다고 했는데, 학습 속도나 배경이 다른 사람들을 가르칠 때 교육 방식을 어떻게 설계하고 조정하셨나요?",
+        "intent": "지식을 다른 사람에게 전달하고 상대에 맞춰 방식을 조정하는 협업·소통 역량을 확인한다.",
+        "good_answer_points": [
+          "교육 목표와 커리큘럼을 정한 기준",
+          "수준 차이나 어려움에 대응한 구체적 조정 사례",
+          "교육 후 부원들의 변화를 확인한 방법"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-04"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "medium"
+      },
+      {
+        "id": "iq-06",
+        "category": "behavioral",
+        "question": "분석을 하다가 처음 세운 가설이 데이터로 틀렸다고 확인된 경험이 있나요? 있다면 그때 어떻게 대응하셨는지 말씀해 주세요.",
+        "intent": "예상과 다른 결과를 받아들이고 방향을 수정하는 태도와 정직성을 확인한다.",
+        "good_answer_points": [
+          "가설이 틀렸음을 확인한 근거와 판단 과정",
+          "원인을 다시 찾고 방향을 바꾼 구체적 행동",
+          "그 경험에서 얻은 분석 습관의 변화"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-02"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "medium"
+      },
+      {
+        "id": "iq-07",
+        "category": "company_issue",
+        "question": "삼성전자는 2나노 1세대 양산 이후 공정 안정화에 집중하고 4나노는 안정적인 수율을 바탕으로 HBM4 Base-Die 양산을 시작했다고 밝혔는데, 이런 상황에서 공정 데이터 분석 직무가 수율 안정화에 기여할 부분을 본인의 불량 예측 프로젝트와 연결해 말씀해 보시겠어요?",
+        "intent": "회사의 선단 공정 수율 안정화 방향을 이해하고 자신의 분석 경험을 직무 기여로 연결하는지 확인한다.",
+        "good_answer_points": [
+          "신규 공정 안정화 단계에서 데이터 분석이 하는 역할에 대한 이해",
+          "불량 예측 프로젝트에서 쓴 전처리·모델링 경험과의 연결",
+          "입사 후 배워야 할 공정 지식에 대한 솔직한 인식"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-02"
+          ],
+          "citations": [
+            {
+              "source_type": "business_report",
+              "title": "II. 사업의 내용 > 7. 기타 참고사항 > 다. 사업부문별 현황 > (영업의 개황 등)",
+              "ref": "20260310002820:6:18",
+              "date": "2026-03-10",
+              "snippet": "차량 및 논모바일 시장으로 확대하고 있습니다. 모바일 DDI는 OLED향 선도적 위치를 강화하고 패널 DDI는 랩탑, 태블릿 …"
+            },
+            {
+              "source_type": "business_report",
+              "title": "IV. 이사의 경영진단 및 분석의견 > 3. 재무상태 및 영업실적 > 나. 영업실적 > (DS 부문)",
+              "ref": "20260310002820:9:10",
+              "date": "2026-03-10",
+              "snippet": "판매 비중도 지속 늘려 나갈 예정입니다. NAND의 경우 고용량 서버 SSD 중심 수요 확대에 집중 대응하면서, PCIe Ge…"
+            }
+          ],
+          "essay_question_ids": []
+        },
+        "difficulty": "medium"
+      },
+      {
+        "id": "iq-08",
+        "category": "company_issue",
+        "question": "회사는 Mature 노드의 가격 경쟁이 앞으로도 이어질 것으로 보고 Specialty 공정과 고수익 제품 비중 확대로 수익성을 개선하겠다고 하는데, 이런 환경에서 불량 분석과 수율 개선이 수익성에 어떻게 연결된다고 생각하세요?",
+        "intent": "가격 경쟁 리스크와 수익성 개선 방향을 이해하고 공정 데이터 분석의 가치를 연결해 설명하는지 확인한다.",
+        "good_answer_points": [
+          "가격 경쟁 환경에서 비용·수율 관리가 중요해지는 논리",
+          "Specialty 등 고부가 제품 공정에서 분석이 할 수 있는 일에 대한 가설",
+          "자료로 확인된 사실과 본인 추론을 구분해 말하는 태도"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-01",
+            "exp-02"
+          ],
+          "citations": [
+            {
+              "source_type": "business_report",
+              "title": "II. 사업의 내용 > 7. 기타 참고사항 > 다. 사업부문별 현황 > (국내외 시장여건 등)",
+              "ref": "20260310002820:6:16",
+              "date": "2026-03-10",
+              "snippet": "(국내외 시장여건 등) 2025년 4분기 메모리 시장은 AI 인프라 확보 경쟁에 따른 데이터센터 업체들의 CAPEX 확대 영향…"
+            },
+            {
+              "source_type": "business_report",
+              "title": "II. 사업의 내용 > 7. 기타 참고사항 > 다. 사업부문별 현황 > (국내외 시장여건 등)",
+              "ref": "20260310002820:6:8",
+              "date": "2026-03-10",
+              "snippet": "(국내외 시장여건 등) 1) TV산업TV 시장 수요는 보호무역 기조 확산 등 글로벌 경기 불확실성이 확대되면서 전년과 동등 수…"
+            }
+          ],
+          "essay_question_ids": []
+        },
+        "difficulty": "hard"
+      },
+      {
+        "id": "iq-09",
+        "category": "company_issue",
+        "question": "삼성전자는 2025년 52.7조 원의 시설투자를 집행하면서 동시에 투자 효율성 제고에 집중하겠다고 밝혔는데, 데이터 분석 담당자가 투자 효율성에 기여할 수 있는 방식은 무엇이라고 보시나요?",
+        "intent": "대규모 투자와 효율성이라는 회사의 과제를 이해하고 신입 분석가의 역할로 구체화할 수 있는지 확인한다.",
+        "good_answer_points": [
+          "증설·전환 이후 설비 가동과 수율을 데이터로 점검하는 관점",
+          "분석으로 불량 손실과 재작업을 줄이는 방향",
+          "신입으로서 현실적으로 기여할 수 있는 범위에 대한 인식"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-02"
+          ],
+          "citations": [
+            {
+              "source_type": "business_report",
+              "title": "II. 사업의 내용 > 3. 원재료 및 생산설비 > 라. 생산설비 및 투자 현황 등",
+              "ref": "20260310002820:2:11",
+              "date": "2026-03-10",
+              "snippet": "4,042,330 | 567,653 | 166,997 | 5,786,672 - 감가상각누계액 (손상 포함) | △2,061 |…"
+            },
+            {
+              "source_type": "business_report",
+              "title": "IV. 이사의 경영진단 및 분석의견 > 3. 재무상태 및 영업실적 > 나. 영업실적 > (DS 부문)",
+              "ref": "20260310002820:9:10",
+              "date": "2026-03-10",
+              "snippet": "판매 비중도 지속 늘려 나갈 예정입니다. NAND의 경우 고용량 서버 SSD 중심 수요 확대에 집중 대응하면서, PCIe Ge…"
+            }
+          ],
+          "essay_question_ids": []
+        },
+        "difficulty": "medium"
+      },
+      {
+        "id": "iq-10",
+        "category": "essay_based",
+        "question": "불량 탐지 시간을 기존 수작업 점검 대비 40% 단축했다고 적으셨는데, 이 수치는 무엇을 기준으로 어떻게 측정하셨나요?",
+        "intent": "성과 수치의 측정 기준과 신뢰성을 확인한다.",
+        "good_answer_points": [
+          "비교 대상(기존 수작업 점검)과 측정 방법",
+          "수치가 나온 데이터 범위와 조건",
+          "측정의 한계를 인정하는 정직한 설명"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-02"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "medium"
+      },
+      {
+        "id": "iq-11",
+        "category": "essay_based",
+        "question": "예측 정확도 87%를 달성하셨는데, 불량 예측에서 정확도 하나만으로 모델이 충분히 좋다고 말할 수 있을까요? 다른 지표나 다른 모델과 비교해 보셨는지도 궁금합니다.",
+        "intent": "랜덤 포레스트 모델 선택과 평가 과정을 지원자가 이해하고 있는지 확인한다.",
+        "good_answer_points": [
+          "정확도 외 지표(재현율, 정밀도 등)를 고려한 평가 관점",
+          "모델 선택 이유와 비교 여부를 사실대로 설명",
+          "비교하지 않았다면 이후 개선 방향"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-02"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "hard"
+      },
+      {
+        "id": "iq-12",
+        "category": "essay_based",
+        "question": "인턴 때 주간 리포트를 자동화하셨다고 했는데, 어떤 방식으로 자동화하셨고 그 이후 리포트를 쓰는 사람들의 일이 어떻게 달라졌는지 설명해 주시겠어요?",
+        "intent": "자동화 경험의 구체적 방법과 실제 업무 개선 효과를 확인한다.",
+        "good_answer_points": [
+          "사용한 도구와 자동화 구조",
+          "자동화 전후 달라진 점",
+          "본인이 직접 한 부분과 팀이 한 부분의 구분"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-03"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "easy"
+      },
+      {
+        "id": "iq-13",
+        "category": "gap_probe",
+        "question": "인턴 때 부서 간 요청을 조율하셨다고 하셨는데, 어떤 부서의 어떤 요청이 서로 달랐고 그걸 어떻게 풀어서 보고서 양식 통일까지 이어졌는지 구체적으로 말씀해 주세요.",
+        "intent": "'부서 간 요청 조율'이라는 기록 뒤에 실제 갈등 지점과 본인의 조율 행동이 있었는지 확인한다.",
+        "good_answer_points": [
+          "요청 부서, 요구 사항, 충돌 지점의 구체적 설명",
+          "본인이 한 조율 행동과 합의 방식",
+          "양식 통일이 조율 결과였는지 여부를 정직하게 구분"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-03"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "hard"
+      },
+      {
+        "id": "iq-14",
+        "category": "gap_probe",
+        "question": "이 직무는 대시보드로 분석 결과를 공유하는 일이 많은데, 시각화 도구를 직접 써서 결과를 전달해 본 경험이 있으신가요? 없다면 입사 후 어떻게 보완하시겠어요?",
+        "intent": "시각화 경험 부족을 인정하는지와 이를 보완할 구체적인 계획이 있는지 확인한다.",
+        "good_answer_points": [
+          "시각화 경험 유무를 사실대로 답하는 태도",
+          "Tableau나 Python 시각화 라이브러리를 활용한 구체적 보완 계획",
+          "공정·품질 담당자가 이해하기 쉬운 전달 방식에 대한 생각"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-02",
+            "exp-03"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "medium"
+      },
+      {
+        "id": "iq-15",
+        "category": "gap_probe",
+        "question": "TOEIC 820 점수가 있으신데, 해외 법인이나 외국 엔지니어와 영어로 분석 결과를 설명해야 하는 상황이 오면 어느 정도까지 소화할 수 있다고 생각하시나요?",
+        "intent": "영어 회화 능력을 현실적으로 인식하고 있는지, 보완 계획이 있는지 확인한다.",
+        "good_answer_points": [
+          "말하기 능력에 대한 현재 수준의 솔직한 진단",
+          "OPic 등 보완 계획이나 영어 설명 연습 경험",
+          "영어 소통 상황에서 쓸 수 있는 대체 수단(문서, 시각 자료 등)"
+        ],
+        "related": {
+          "experience_ids": [
+            "exp-06"
+          ],
+          "citations": [],
+          "essay_question_ids": []
+        },
+        "difficulty": "easy"
+      }
+    ],
+    "notes": [
+      "경험 기록에서 확인되지 않는 전제가 있을 수 있는 질문: iq-07, iq-08, iq-09"
+    ]
+  }
+]

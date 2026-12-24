@@ -9,6 +9,7 @@ import streamlit as st
 from jobbrief.graph.experience_names import experience_titles, with_experience_titles
 from jobbrief.graph.footnotes import Footnotes
 from jobbrief.graph.interview_graph import InterviewDeps, make_interview_graph, run_interview
+from jobbrief.interview.premise import PREMISE_NOTE_PREFIX
 from jobbrief.interview.review import review_answer
 from jobbrief.schemas.brief import JobBrief
 from jobbrief.schemas.experience import Experience
@@ -172,6 +173,18 @@ def render_interview_tab() -> None:
         _render_practice(brief, experiences, result)
 
 
+def _render_notes(notes: list[str]) -> None:
+    """생성 안내. 전제 경고는 오탐이 잦을 수 있어 접힌 상세에 둔다."""
+    premise = [n for n in notes if n.startswith(PREMISE_NOTE_PREFIX)]
+    for note in notes:
+        if note not in premise:
+            st.caption(f"참고: {note}")
+    if premise:
+        with st.expander("상세: 질문 전제 확인"):
+            for note in premise:
+                st.caption(note)
+
+
 def _render_practice(
     brief: JobBrief, experiences: list[Experience], result: InterviewResult | None
 ) -> None:
@@ -195,6 +208,5 @@ def _render_practice(
     result = with_experience_titles(result, experience_titles(experiences))
     _keep_drafts(brief, result)
     render_head(len(result.questions))
-    for note in result.notes:
-        st.caption(f"참고: {note}")
+    _render_notes(result.notes)
     _render_desk(brief, result, experiences)

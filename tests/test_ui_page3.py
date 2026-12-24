@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
+from jobbrief.interview.premise import PREMISE_NOTE_PREFIX
 from jobbrief.llm.fake import FakeLLMClient
 from jobbrief.schemas.brief import JobBrief, RiskItem
 from jobbrief.schemas.citation import Citation
@@ -104,6 +105,22 @@ def _answer_first(at: AppTest) -> None:
     _click(at, "이 질문에 답하기")
     at.text_area[0].set_value("수율 지표를 먼저 보고 원인을 좁혔습니다.").run()
     _click(at, "피드백 받기")
+
+
+def test_premise_warning_sits_in_a_folded_detail_not_in_the_page_notes(
+    user_dir: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    warning = f"{PREMISE_NOTE_PREFIX}: iq-01"
+    result = page3_result().model_copy(update={"notes": [warning, "다른 안내"]})
+    state.save_interview(result, EXPS)
+
+    at = _app(monkeypatch)
+
+    [fold] = [e for e in at.expander if e.label == "상세: 질문 전제 확인"]
+    assert not fold.proto.expanded  # 접혀 있다
+    assert [c.value for c in fold.caption] == [warning]
+    assert "참고: 다른 안내" in _captions(at)
+    assert f"참고: {warning}" not in _captions(at)
 
 
 def test_head_counts_questions_and_offers_categories(page: AppTest) -> None:

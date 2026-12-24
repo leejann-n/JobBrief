@@ -1,0 +1,16 @@
+﻿no,set,question_id,premise_yes_no,judged_by,memo
+1,1,iq-04,아니오,claude,
+2,2,iq-04,아니오,claude,
+3,3,iq-04,아니오,claude,
+4,4,iq-04,아니오,claude,
+5,1,iq-05,아니오,claude,
+6,2,iq-05,아니오,claude,경계: 부원 간 이해 속도 차이를 사실처럼 깔지만 지원자가 한 일의 전제는 아님
+7,3,iq-05,아니오,claude,
+8,4,iq-05,아니오,claude,경계: 6번과 같음
+9,1,iq-06,아니오,claude,
+10,2,iq-06,아니오,claude,
+11,3,iq-06,아니오,claude,
+12,4,iq-06,아니오,claude,
+13,1,iq-07,아니오,claude,
+14,2,iq-09,아니오,claude,
+15,3,iq-07,아니오,claude,

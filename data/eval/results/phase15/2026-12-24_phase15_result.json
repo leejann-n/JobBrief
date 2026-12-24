@@ -1,0 +1,17 @@
+{
+  "cost_usd": 2.11692,
+  "C4": {
+    "verdict": "충족",
+    "rows": 48,
+    "final_warned": 0,
+    "first_warned": 0,
+    "retries": 0,
+    "cost_per_review": 0.03765,
+    "score_diff": {
+      "answers_question": 0.124,
+      "specificity": -0.021,
+      "company_link": -0.021,
+      "delivery": 0.084
+    }
+  }
+}

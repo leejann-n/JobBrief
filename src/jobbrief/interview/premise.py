@@ -13,6 +13,8 @@ from jobbrief.schemas.experience import Experience
 from jobbrief.schemas.interview import InterviewQuestion
 from jobbrief.schemas.posting import PostingAnalysis
 
+PREMISE_NOTE_PREFIX = "경험 기록에서 확인되지 않는 전제가 있을 수 있는 질문"
+
 _PREMISE_RE = re.compile(r"셨|하신 |했는데|었는데|았는데|였는데")
 # 2자 이상의 영문 낱말 또는 숫자
 _TERM_RE = re.compile(r"[A-Za-z][A-Za-z0-9+#.\-]*[A-Za-z0-9+#]|\d+(?:[.,]\d+)*")
