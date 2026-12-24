@@ -28,13 +28,13 @@ ROADMAP에는 Phase 4·5·7·8·9의 실제 데이터 확인·골든셋 항목 �
 |---|---|---|
 | E9 (모의 면접) | "미정 — 달성 불가"(C3·C4 미충족, Q1·Q2·Q4 사람 판정 4/16) | **할 일 아님.** 사용자 결정으로 이 결과에서 종료. C3은 v2(E9-a 한정), C4는 Phase 15에서 따로 충족했고 E9 판정은 바꾸지 않는다 |
 | J6 (질문 전제) | "미정"(사람 판정 0/15). Claude 판정 "예" 0/15는 보조 지표 | 사람이 15건 판정 → `uv run python scripts/phase15.py analyze --human <채운 시트>`. 시트 `data/processed/phase15_raw/sheet/j6_sheet.csv` |
-| Phase 18 S3 (사람 표본) | "판정 불가"(30건을 Claude가 채움) | 사람이 30건 판정 → `scripts/phase18.py analyze --runs <회차 폴더...> --human <ID 시트>`. 시트 `data/processed/phase18_raw/sheet/`. S1 미달이라 판정 문장은 바뀌지 않는다 |
+| Phase 18 S3 (사람 표본) | "판정 불가"(30건을 Claude가 채움) | 사람이 30건 판정 → 새 ID 시트(`sheet_id`·`run`·`item_id`·`human_verdict`·`human_note`)에 옮김 → `scripts/phase18.py analyze --runs <회차 폴더...> --human <새 ID 시트>`. 판정 시트 `data/processed/phase18_raw/sheet/human_judging_sheet.csv`(방법은 같은 폴더의 안내문). S1 미달이라 판정 문장은 바뀌지 않는다 |
 
 **사람 판정 전 주의**
 
 - 두 시트 폴더는 git에서 제외되어 **이 PC에만 있다.**
 - J6 시트에는 Claude의 답(`premise_yes_no`, `judged_by`, `memo`)이 이미 들어 있다. 사본을 만들어 세 열을 비운 뒤 판정한다. 채워진 시트를 `--human`에 넣으면 사람 판정으로 계산된다.
-- Phase 18 시트도 판정 칸이 비어 있는지 먼저 확인한다.
+- Phase 18 판정 시트도 30행 모두 Claude의 답이 들어 있다. 사본에서 `판정(1·2·3)`·`메모` 열을 비우고 판정한다. 커밋된 `data/eval/phase18_human_sheet_ids_2026-12-23.csv`는 Claude 판정(`judged_by=claude`)이라 `--human`에 넣지 않고, 덮어쓰지 않는다.
 - 판정 규칙은 `EVALUATION.md`의 사전 등록 절 그대로이며 결과를 본 뒤 바꾸지 않는다.
 
 ## 데모 (https://jobbrief-demo.streamlit.app/)
