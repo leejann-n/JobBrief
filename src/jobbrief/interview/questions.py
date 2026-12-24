@@ -307,7 +307,11 @@ def generate_questions(
 
     ordered = sorted(kept, key=lambda q: CATEGORIES.index(q.category))
     questions = [q.model_copy(update={"id": f"iq-{i:02d}"}) for i, q in enumerate(ordered, 1)]
-    flagged = [q.id for q in questions if unverified_premise(q, experiences, brief.posting)]
+    flagged = [  # 화면·저장본의 "질문 N"과 같은 번호
+        f"질문 {number}"
+        for number, q in enumerate(questions, 1)
+        if unverified_premise(q, experiences, brief.posting)
+    ]
     if flagged:
         notes.append(f"{PREMISE_NOTE_PREFIX}: {', '.join(flagged)}")
     for note in notes:

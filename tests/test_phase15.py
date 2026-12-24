@@ -15,11 +15,12 @@ from jobbrief.analysis.company import DEBT_RATIO_NOTE, debt_ratio_note
 from jobbrief.graph.render import render_markdown
 from jobbrief.interview.premise import unverified_premise
 from jobbrief.interview.questions import generate_questions
+from jobbrief.interview.render import render_questions
 from jobbrief.interview.review import review_answer
 from jobbrief.schemas.brief import KeyPoints
 from jobbrief.schemas.company import CompanySnapshot, FinancialYear
 from jobbrief.schemas.experience import Experience
-from jobbrief.schemas.interview import InterviewQuestion, InterviewRelated
+from jobbrief.schemas.interview import InterviewQuestion, InterviewRelated, InterviewResult
 from jobbrief.ui import headline, sections
 from jobbrief.ui.runner import view_from_brief
 from test_interview import EXPS, QUESTION, _brief, _full_set, _llm, _review_payload
@@ -101,7 +102,11 @@ def test_generation_notes_flagged_question_ids_and_keeps_the_questions() -> None
     result = generate_questions(_brief(), EXPS, llm=_llm({"questions": raws}))
     assert len(result.questions) == 15
     note = next(n for n in result.notes if "전제" in n)
-    assert "iq-01" in note
+    assert "질문 1," in note and "iq-" not in note  # 화면 번호로 적는다
+    markdown = render_questions(
+        InterviewResult(brief_id="b1", questions=result.questions, notes=result.notes), EXPS
+    )
+    assert note in markdown and "iq-" not in markdown
 
 
 def test_prompts_carry_the_registered_lines() -> None:
